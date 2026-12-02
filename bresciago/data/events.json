@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-30T19:41:45.404043+00:00",
-  "count": 66,
+  "generated_at": "2026-12-02T03:28:25.024585+00:00",
+  "count": 64,
   "sources": [
     {
       "name": "Comune di Brescia",
@@ -14,7 +14,7 @@
       "name": "Visit Brescia",
       "ok": true,
       "links": 66,
-      "events": 66,
+      "events": 64,
       "errors": 0
     }
   ],
@@ -260,21 +260,6 @@
       "image": "https://www.visitbrescia.it/wp-content/uploads/festival-rinascimento-culturale.jpg"
     },
     {
-      "id": "auto-d0a8140745ed1c",
-      "title": "Mese del Manzo all’Olio De.Co. 2026",
-      "date": "2026-11-01",
-      "end_date": "2026-11-30",
-      "time": "",
-      "place": "Rovato Vari ristoranti , Rovato",
-      "area": "Brescia e provincia",
-      "cat": "Altro",
-      "price": null,
-      "url": "https://www.visitbrescia.it/eventi/mese-manzo-olio-rovato/",
-      "note": "Un appuntamento imperdibile per tutti i golosi: ogni anno a novembre a Rovato torna il Mese del Manzo all’Olio DE.CO.! Scopri tutti i dettagli",
-      "source": "Visit Brescia",
-      "image": "https://www.visitbrescia.it/wp-content/uploads/manzo-olio.jpg"
-    },
-    {
       "id": "auto-00214568d77248",
       "title": "Visite alla Limonaia del Castel 2026",
       "date": "2026-11-01",
@@ -423,21 +408,6 @@
       "note": "Un mese intero di atmosfere magiche, tradizioni e appuntamenti imperdibili: a Gargnano arriva il ricco palinsesto di \"Le Magie del Natale\"! Clicca qui",
       "source": "Visit Brescia",
       "image": "https://www.visitbrescia.it/wp-content/uploads/Mercatini-Natale-a-Gargnano.jpg"
-    },
-    {
-      "id": "auto-0a1e267f7be707",
-      "title": "Festival Franciacorta a Brescia 2026",
-      "date": "2026-11-29",
-      "end_date": "2026-11-30",
-      "time": "",
-      "place": "Associazione culturale C.AR.M.E., Museo Diocesano di Brescia Brescia",
-      "area": "Brescia e provincia",
-      "cat": "Cibo",
-      "price": null,
-      "url": "https://www.visitbrescia.it/eventi/festival-franciacorta-brescia/",
-      "note": "Un weekend di degustazioni, incontri con cantine e curiosità: il 29 e 30 novembre 2026 il Festival Franciacorta arriva a Brescia!",
-      "source": "Visit Brescia",
-      "image": "https://www.visitbrescia.it/wp-content/uploads/Festival-Franciacorta-a-Brescia.jpg"
     },
     {
       "id": "auto-471e1b6197c638",
