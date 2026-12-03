@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-02T03:28:25.024585+00:00",
-  "count": 64,
+  "generated_at": "2026-12-03T08:10:33.076123+00:00",
+  "count": 68,
   "sources": [
     {
       "name": "Comune di Brescia",
@@ -13,8 +13,8 @@
     {
       "name": "Visit Brescia",
       "ok": true,
-      "links": 66,
-      "events": 64,
+      "links": 68,
+      "events": 68,
       "errors": 0
     }
   ],
@@ -324,7 +324,7 @@
       "title": "Mercatini ed eventi natalizi a Brescia e provincia 2026/2027",
       "date": "2026-11-14",
       "end_date": "2027-01-10",
-      "time": "14:00",
+      "time": "17:30",
       "place": "Brescia e provincia Varie location",
       "area": "Brescia e provincia",
       "cat": "Mercatini",
@@ -423,6 +423,21 @@
       "note": "Giovani talenti del Conservatorio di Brescia in scena all'Auditorium San Barnaba in città: mercoledì 2 dicembre 2026 è in programma il Concerto natalizio!",
       "source": "Visit Brescia",
       "image": "https://www.visitbrescia.it/wp-content/uploads/San-Barnaba-e-Conservatorio-Brescia.jpg"
+    },
+    {
+      "id": "auto-3330daac7ddbd2",
+      "title": "Natale a Borno 2026",
+      "date": "2026-12-04",
+      "end_date": "2027-01-06",
+      "time": "",
+      "place": "Borno Varie location , Borno",
+      "area": "Brescia e provincia",
+      "cat": "Mercatini",
+      "price": null,
+      "url": "https://www.visitbrescia.it/eventi/natale-a-borno/",
+      "note": "Musica, mercatini, divertimento e la grande festa di apertura di Borno Ski Area: ogni fine anno Borno si accende di luci e spettacolo con un ricco programma natalizio!",
+      "source": "Visit Brescia",
+      "image": "https://www.visitbrescia.it/wp-content/uploads/borno-natale.gif"
     },
     {
       "id": "auto-01aa291331c067",
@@ -588,6 +603,21 @@
       "note": "Ogni anno da novembre a gennaio a Gargnano tornano i tour guidati \"Limonaie d'inverno\": scopri di più!",
       "source": "Visit Brescia",
       "image": "https://www.visitbrescia.it/wp-content/uploads/Limonaie-inverno-Gargnano.jpg"
+    },
+    {
+      "id": "auto-b8c4f8a2ec6403",
+      "title": "Il Battello di Babbo Natale",
+      "date": "2026-12-05",
+      "end_date": "2026-12-08",
+      "time": "11:00",
+      "place": "Pontile 3 (partenza e arrivo) Piazza Matteotti , Desenzano del Garda",
+      "area": "Brescia e provincia",
+      "cat": "Altro",
+      "price": null,
+      "url": "https://www.visitbrescia.it/eventi/battello-babbo-natale/",
+      "note": "La nave Andromeda si veste della magia del Natale: sul lago di Garda arriva Il Battello di Babbo Natale!",
+      "source": "Visit Brescia",
+      "image": "https://www.visitbrescia.it/wp-content/uploads/Il-Battello-di-Babbo-Natale.jpg"
     },
     {
       "id": "auto-c0122cb38185db",
@@ -785,6 +815,21 @@
       "image": "https://www.visitbrescia.it/wp-content/uploads/lonato-mercantico-1.jpg"
     },
     {
+      "id": "auto-f7cd4ef939b93d",
+      "title": "Mercato della Terra al Castello di Padernello",
+      "date": "2026-12-20",
+      "end_date": "2026-12-20",
+      "time": "",
+      "place": "Castello di Padernello Via Cavour 1, Padernello , Borgo San Giacomo",
+      "area": "Brescia e provincia",
+      "cat": "Cibo",
+      "price": null,
+      "url": "https://www.visitbrescia.it/eventi/mercato-della-terra-padernello/",
+      "note": "Ogni terza domenica del mese al Castello di Padernello torna l'appuntamento con il cibo buono, pulito e giusto di Slow Food. Scopri di più!",
+      "source": "Visit Brescia",
+      "image": "https://www.visitbrescia.it/wp-content/uploads/004-Virginio-Gilberti-e1593527566978.jpg"
+    },
+    {
       "id": "auto-54992d2aa9bb3e",
       "title": "Winter Camp per bambini e ragazzi 2026/2027",
       "date": "2026-12-23",
@@ -828,6 +873,21 @@
       "note": "Il Capodanno a Brescia e provincia si festeggia alla grande! Scopri le tante iniziative ed opportunità di svago per la notte più lunga",
       "source": "Visit Brescia",
       "image": "https://www.visitbrescia.it/wp-content/uploads/Capodanno-in-Piazza-Loggia-1.jpg"
+    },
+    {
+      "id": "auto-98f910bdef8c63",
+      "title": "Paradice Music 2027",
+      "date": "2027-01-09",
+      "end_date": "2027-04-03",
+      "time": "",
+      "place": "Paradice Dome Ghiacciaio Presena , Passo del Tonale",
+      "area": "Brescia e provincia",
+      "cat": "Musica",
+      "price": null,
+      "url": "https://www.visitbrescia.it/eventi/paradice-music-ponte-di-legno/",
+      "note": "A Ponte di Legno grande musica con strumenti di ghiaccio in un teatro-igloo sul ghiacciaio Presena, a 2600 metri di altitudine! Scopri di più",
+      "source": "Visit Brescia",
+      "image": "https://www.visitbrescia.it/wp-content/uploads/ice-music-italy-ponte-di-legno.jpg"
     },
     {
       "id": "auto-5e6d32bb50b0c5",
