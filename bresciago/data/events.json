@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-03T08:10:33.076123+00:00",
-  "count": 68,
+  "generated_at": "2026-12-04T08:46:38.235801+00:00",
+  "count": 67,
   "sources": [
     {
       "name": "Comune di Brescia",
@@ -13,8 +13,8 @@
     {
       "name": "Visit Brescia",
       "ok": true,
-      "links": 68,
-      "events": 68,
+      "links": 67,
+      "events": 67,
       "errors": 0
     }
   ],
@@ -408,21 +408,6 @@
       "note": "Un mese intero di atmosfere magiche, tradizioni e appuntamenti imperdibili: a Gargnano arriva il ricco palinsesto di \"Le Magie del Natale\"! Clicca qui",
       "source": "Visit Brescia",
       "image": "https://www.visitbrescia.it/wp-content/uploads/Mercatini-Natale-a-Gargnano.jpg"
-    },
-    {
-      "id": "auto-471e1b6197c638",
-      "title": "Serata degli auguri - Concerto natalizio 2026",
-      "date": "2026-12-02",
-      "end_date": "2026-12-02",
-      "time": "20:30",
-      "place": "Auditorium S. Barnaba Corso Magenta, 44 , Brescia",
-      "area": "Brescia e provincia",
-      "cat": "Musica",
-      "price": null,
-      "url": "https://www.visitbrescia.it/eventi/concerto-natalizio-brescia/",
-      "note": "Giovani talenti del Conservatorio di Brescia in scena all'Auditorium San Barnaba in città: mercoledì 2 dicembre 2026 è in programma il Concerto natalizio!",
-      "source": "Visit Brescia",
-      "image": "https://www.visitbrescia.it/wp-content/uploads/San-Barnaba-e-Conservatorio-Brescia.jpg"
     },
     {
       "id": "auto-3330daac7ddbd2",
