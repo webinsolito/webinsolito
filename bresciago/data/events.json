@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-05T15:55:04.183058+00:00",
-  "count": 67,
+  "generated_at": "2026-12-06T15:56:26.485264+00:00",
+  "count": 66,
   "sources": [
     {
       "name": "Comune di Brescia",
@@ -14,7 +14,7 @@
       "name": "Visit Brescia",
       "ok": true,
       "links": 67,
-      "events": 67,
+      "events": 66,
       "errors": 0
     }
   ],
@@ -213,21 +213,6 @@
       "note": "Un tuffo nei sapori tipici bresciani con protagonista lo spiedo di Gussago De.Co.: ogni anno a Gussago torna \"Lo spiedo scoppiettando\"!",
       "source": "Visit Brescia",
       "image": "https://www.visitbrescia.it/wp-content/uploads/Spiedo.jpg"
-    },
-    {
-      "id": "auto-fc2e38714c3191",
-      "title": "Settimane Barocche di Brescia 2026",
-      "date": "2026-10-04",
-      "end_date": "2026-12-04",
-      "time": "",
-      "place": "Brescia e provincia Varie location , Brescia e provincia",
-      "area": "Brescia e provincia",
-      "cat": "Altro",
-      "price": null,
-      "url": "https://www.visitbrescia.it/eventi/settimane-barocche/",
-      "note": "Ogni anno a Brescia e Bergamo torna il festival \"Settimane Barocche di Brescia\": scopri di più!",
-      "source": "Visit Brescia",
-      "image": "https://www.visitbrescia.it/wp-content/uploads/Biblioteca-Queriniana-dopo-il-restauro.jpg"
     },
     {
       "id": "auto-467c635d149016",
