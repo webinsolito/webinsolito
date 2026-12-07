@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-06T15:56:26.485264+00:00",
-  "count": 66,
+  "generated_at": "2026-12-07T20:09:30.009459+00:00",
+  "count": 64,
   "sources": [
     {
       "name": "Comune di Brescia",
@@ -14,7 +14,7 @@
       "name": "Visit Brescia",
       "ok": true,
       "links": 67,
-      "events": 66,
+      "events": 64,
       "errors": 0
     }
   ],
@@ -455,36 +455,6 @@
       "image": "https://www.visitbrescia.it/wp-content/uploads/Festival-Viator.jpg"
     },
     {
-      "id": "auto-5c76a7093b4a0f",
-      "title": "La Strada Winter 2026/2027",
-      "date": "2026-12-05",
-      "end_date": "2026-12-05",
-      "time": "",
-      "place": "Brescia Varie location , Brescia",
-      "area": "Brescia e provincia",
-      "cat": "Cultura",
-      "price": null,
-      "url": "https://www.visitbrescia.it/eventi/la-strada-winter/",
-      "note": "Con La Strada Winter ogni anno in programma a Brescia performance di teatro da strada, circo contemporaneo, clown e molto altro. Clicca qui!",
-      "source": "Visit Brescia",
-      "image": "https://www.visitbrescia.it/wp-content/uploads/strada-winter-festival-brescia.jpg"
-    },
-    {
-      "id": "auto-f566dbefe87fcd",
-      "title": "Natale con Gusto 2026",
-      "date": "2026-12-05",
-      "end_date": "2026-12-06",
-      "time": "",
-      "place": "Iseo Centro storico e lungolago , Iseo",
-      "area": "Brescia e provincia",
-      "cat": "Cibo",
-      "price": null,
-      "url": "https://www.visitbrescia.it/eventi/natale-con-gusto-iseo/",
-      "note": "Iseo ospita ogni anno Natale con Gusto, il festival dei sapori ricco di prelibatezze enogastronomiche e artigianato di qualità: scopri di più!",
-      "source": "Visit Brescia",
-      "image": "https://www.visitbrescia.it/wp-content/uploads/Iseo-a-Natale.jpg"
-    },
-    {
       "id": "auto-1798cba46b6401",
       "title": "Natale nel Borgo a Bienno 2026",
       "date": "2026-12-05",
@@ -530,36 +500,6 @@
       "image": "https://www.visitbrescia.it/wp-content/uploads/Sci-notturno-Pontedilegno-Tonale-1.jpg"
     },
     {
-      "id": "auto-d1bea16f09e0bd",
-      "title": "Tesori svelati - visite guidate alla biblioteca Queriniana 2026",
-      "date": "2026-12-05",
-      "end_date": "2026-12-05",
-      "time": "",
-      "place": "Biblioteca Queriniana Via Mazzini, 1 , Brescia",
-      "area": "Brescia e provincia",
-      "cat": "Cultura",
-      "price": null,
-      "url": "https://www.visitbrescia.it/eventi/visite-guidate-biblioteca-queriniana/",
-      "note": "Prosegue per tutto il 2026 Tesori svelati, il ciclo di appuntamenti mensili alla scoperta della Biblioteca Queriniana e dei suoi tesori!",
-      "source": "Visit Brescia",
-      "image": "https://www.visitbrescia.it/wp-content/uploads/Biblioteca-Queriniana.jpg"
-    },
-    {
-      "id": "auto-290ccc14618d5f",
-      "title": "Visite guidate e percorsi al Teatro Grande 2026",
-      "date": "2026-12-05",
-      "end_date": "2026-12-05",
-      "time": "",
-      "place": "Teatro Grande Corso Giuseppe Zanardelli, 9/A, Brescia, BS, Italia , Brescia",
-      "area": "Brescia e provincia",
-      "cat": "Cultura",
-      "price": null,
-      "url": "https://www.visitbrescia.it/eventi/visite-guidate-teatro-grande/",
-      "note": "Un mix di opportunità per conoscere bellezze e curiosità dello storico teatro di Brescia: scopri le visite guidate e i percorsi al Teatro Grande!",
-      "source": "Visit Brescia",
-      "image": "https://www.visitbrescia.it/wp-content/uploads/ridotto-teatro-grande-caffe.jpg"
-    },
-    {
       "id": "auto-e77b0acf9c7a88",
       "title": "Limonaie d'inverno e Mercato delle Qualità 2026",
       "date": "2026-12-05",
@@ -603,6 +543,21 @@
       "note": "Ogni anno a dicembre torna il Festival del Silter DOP, la rassegna interamente dedicata a una delle eccellenze casearie del territorio camuno!",
       "source": "Visit Brescia",
       "image": "https://www.visitbrescia.it/wp-content/uploads/Silter-DOP.jpg"
+    },
+    {
+      "id": "auto-2bd16d822d3db4",
+      "title": "Natale con Gusto 2026",
+      "date": "2026-12-06",
+      "end_date": "2026-12-06",
+      "time": "",
+      "place": "Iseo Centro storico e lungolago , Iseo",
+      "area": "Brescia e provincia",
+      "cat": "Cibo",
+      "price": null,
+      "url": "https://www.visitbrescia.it/eventi/natale-con-gusto-iseo/",
+      "note": "Iseo ospita ogni anno Natale con Gusto, il festival dei sapori ricco di prelibatezze enogastronomiche e artigianato di qualità: scopri di più!",
+      "source": "Visit Brescia",
+      "image": "https://www.visitbrescia.it/wp-content/uploads/Iseo-a-Natale.jpg"
     },
     {
       "id": "auto-76b0e38b1a057b",
@@ -753,6 +708,21 @@
       "note": "Un'imperdibile mostra mercato in uno dei paesi più caratteristici del lago di Garda: scopri di più su Salò Design Market!",
       "source": "Visit Brescia",
       "image": "https://www.visitbrescia.it/wp-content/uploads/Salo-©VisitBrescia-ph-Michele-Rossetti-e1608805012745.jpg"
+    },
+    {
+      "id": "auto-90cf2c6a260335",
+      "title": "La Strada Winter 2026/2027",
+      "date": "2026-12-19",
+      "end_date": "2026-12-19",
+      "time": "",
+      "place": "Brescia Varie location , Brescia",
+      "area": "Brescia e provincia",
+      "cat": "Cultura",
+      "price": null,
+      "url": "https://www.visitbrescia.it/eventi/la-strada-winter/",
+      "note": "Con La Strada Winter ogni anno in programma a Brescia performance di teatro da strada, circo contemporaneo, clown e molto altro. Clicca qui!",
+      "source": "Visit Brescia",
+      "image": "https://www.visitbrescia.it/wp-content/uploads/strada-winter-festival-brescia.jpg"
     },
     {
       "id": "auto-6d34cc9b05cc2d",
