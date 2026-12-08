@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-07T20:09:30.009459+00:00",
-  "count": 64,
+  "generated_at": "2026-12-08T19:00:07.165184+00:00",
+  "count": 59,
   "sources": [
     {
       "name": "Comune di Brescia",
@@ -14,7 +14,7 @@
       "name": "Visit Brescia",
       "ok": true,
       "links": 67,
-      "events": 64,
+      "events": 59,
       "errors": 0
     }
   ],
@@ -183,21 +183,6 @@
       "note": "Colazione o aperitivo tra le sale affrescate del Ridotto del Teatro Grande? Scopri di più su orari e aperture del Caffè Berlucchi!",
       "source": "Visit Brescia",
       "image": "https://www.visitbrescia.it/wp-content/uploads/ridotto-teatro-grande-caffe.jpg"
-    },
-    {
-      "id": "auto-f997906101ca1e",
-      "title": "Mostra \"Magnifica Eleganza\"",
-      "date": "2026-09-12",
-      "end_date": "2026-12-06",
-      "time": "",
-      "place": "Casa Museo Zani Via Fantasina, 8 , Cellatica",
-      "area": "Brescia e provincia",
-      "cat": "Cultura",
-      "price": null,
-      "url": "https://www.visitbrescia.it/eventi/mostra-magnifica-eleganza/",
-      "note": "Posegue fino al 6 dicembre 2026 presso Casa Museo Zani di Cellatica la mostra \"Magnifica Eleganza. Tiepolo, Longhi e Guardi tra arte e moda\"!",
-      "source": "Visit Brescia",
-      "image": "https://www.visitbrescia.it/wp-content/uploads/Pietro-Longhi-Pietro-Falca-detto-Venezia-1701-----1785-Il-Ridotto-in-Venezia-1750-ca.-olio-su-tela-2.jpg"
     },
     {
       "id": "auto-cbef3450f4bb4b",
@@ -545,51 +530,6 @@
       "image": "https://www.visitbrescia.it/wp-content/uploads/Silter-DOP.jpg"
     },
     {
-      "id": "auto-2bd16d822d3db4",
-      "title": "Natale con Gusto 2026",
-      "date": "2026-12-06",
-      "end_date": "2026-12-06",
-      "time": "",
-      "place": "Iseo Centro storico e lungolago , Iseo",
-      "area": "Brescia e provincia",
-      "cat": "Cibo",
-      "price": null,
-      "url": "https://www.visitbrescia.it/eventi/natale-con-gusto-iseo/",
-      "note": "Iseo ospita ogni anno Natale con Gusto, il festival dei sapori ricco di prelibatezze enogastronomiche e artigianato di qualità: scopri di più!",
-      "source": "Visit Brescia",
-      "image": "https://www.visitbrescia.it/wp-content/uploads/Iseo-a-Natale.jpg"
-    },
-    {
-      "id": "auto-76b0e38b1a057b",
-      "title": "Verolanuova inaspettata 2026/2027",
-      "date": "2026-12-06",
-      "end_date": "2026-12-06",
-      "time": "",
-      "place": "Verolanuova Varie location , Verolanuova",
-      "area": "Brescia e provincia",
-      "cat": "Cultura",
-      "price": null,
-      "url": "https://www.visitbrescia.it/eventi/verolanuova-inaspettata/",
-      "note": "Un viaggio tra arte, storia e tradizione locale: al via il palinsesto 2026/2027 di Verolanuova inaspettata! Scopri di più",
-      "source": "Visit Brescia",
-      "image": "https://www.visitbrescia.it/wp-content/uploads/Basilica-San-Lorenzo-Martire-Verolanuova.jpg"
-    },
-    {
-      "id": "auto-60ca6c77897029",
-      "title": "Visita guidata alle limonaie di Maderno 2026",
-      "date": "2026-12-06",
-      "end_date": "2026-12-06",
-      "time": "",
-      "place": "Limonaia Madernina (ritrovo Piazza Salvo d'Acquisto , Toscolano Maderno",
-      "area": "Brescia e provincia",
-      "cat": "Cultura",
-      "price": 0,
-      "url": "https://www.visitbrescia.it/eventi/visite-limonaia-maderno/",
-      "note": "Riaprono eccezionalmente la Limonaia Madernina e quella di Palazzo Bulgheroni a Maderno, con visite guidate gratuite: scopri di più!",
-      "source": "Visit Brescia",
-      "image": "https://www.visitbrescia.it/wp-content/uploads/Limonaia-Palazzo-BulgheroniMaderno.jpeg"
-    },
-    {
       "id": "auto-5fc70b280f5553",
       "title": "Voci dalle Pievi 2026/2027",
       "date": "2026-12-06",
@@ -603,21 +543,6 @@
       "note": "Una rassegna che offre un dialogo tra i grandi classici musicali natalizi e brani originali in dialetto bresciano: ogni fine anno torna Voci dalle Pievi!",
       "source": "Visit Brescia",
       "image": "https://www.visitbrescia.it/wp-content/uploads/chiesa-santandrea-toscolano.jpg"
-    },
-    {
-      "id": "auto-9c65c38e68fde7",
-      "title": "Winter Opening Party 2026",
-      "date": "2026-12-06",
-      "end_date": "2026-12-06",
-      "time": "17:30",
-      "place": "Ponte di Legno Piazza XXVII Settembre , Ponte di Legno",
-      "area": "Brescia e provincia",
-      "cat": "Altro",
-      "price": null,
-      "url": "https://www.visitbrescia.it/eventi/winter-opening-party-ponte-di-legno/",
-      "note": "La grande festa che apre ufficialmente la stagione sciistica sul comprensorio Pontedilegno-Tonale: ogni anno a dicembre torna il Winter Opening Party!",
-      "source": "Visit Brescia",
-      "image": "https://www.visitbrescia.it/wp-content/uploads/Winter-Opening-Party-Pontedilegno-Tonale.webp"
     },
     {
       "id": "auto-77df5857a6ec38",
