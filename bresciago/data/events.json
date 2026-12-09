@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-08T19:00:07.165184+00:00",
+  "generated_at": "2026-12-09T21:38:42.886359+00:00",
   "count": 59,
   "sources": [
     {
@@ -13,7 +13,7 @@
     {
       "name": "Visit Brescia",
       "ok": true,
-      "links": 67,
+      "links": 59,
       "events": 59,
       "errors": 0
     }
@@ -339,7 +339,7 @@
       "title": "Buon Natale Brescia 2026",
       "date": "2026-11-21",
       "end_date": "2027-01-10",
-      "time": "18:00",
+      "time": "20:00",
       "place": "Brescia Varie location , Brescia",
       "area": "Brescia e provincia",
       "cat": "Altro",
@@ -380,6 +380,21 @@
       "image": "https://www.visitbrescia.it/wp-content/uploads/Mercatini-Natale-a-Gargnano.jpg"
     },
     {
+      "id": "auto-79d1b9d5c3506c",
+      "title": "Inverno a Bagolino 2026/2027",
+      "date": "2026-11-28",
+      "end_date": "2027-01-24",
+      "time": "16:00",
+      "place": "Bagolino Varie location , Bagolino",
+      "area": "Brescia e provincia",
+      "cat": "Altro",
+      "price": null,
+      "url": "https://www.visitbrescia.it/eventi/inverno-a-bagolino/",
+      "note": "Una stagione che illumina di nuovo fascino uno dei Borghi più Belli d'Italia: ogni annoi torna il palinsesto di Inverno a Bagolino!",
+      "source": "Visit Brescia",
+      "image": "https://www.visitbrescia.it/wp-content/uploads/Bagolino-innevata----Laura-Gatta.jpg"
+    },
+    {
       "id": "auto-3330daac7ddbd2",
       "title": "Natale a Borno 2026",
       "date": "2026-12-04",
@@ -393,66 +408,6 @@
       "note": "Musica, mercatini, divertimento e la grande festa di apertura di Borno Ski Area: ogni fine anno Borno si accende di luci e spettacolo con un ricco programma natalizio!",
       "source": "Visit Brescia",
       "image": "https://www.visitbrescia.it/wp-content/uploads/borno-natale.gif"
-    },
-    {
-      "id": "auto-01aa291331c067",
-      "title": "Ére da Nadal dal Mut 2026",
-      "date": "2026-12-04",
-      "end_date": "2026-12-08",
-      "time": "",
-      "place": "Monte di Berzo Demo Borgo storico , Monte di Berzo Demo",
-      "area": "Brescia e provincia",
-      "cat": "Altro",
-      "price": null,
-      "url": "https://www.visitbrescia.it/eventi/ere-nadal-mut/",
-      "note": "La magia del Natale trasforma in incanto Monte di Berzo Demo: ogni anno a dicembre torna Ére da Nadal dal Mut!",
-      "source": "Visit Brescia",
-      "image": "https://www.visitbrescia.it/wp-content/uploads/Ere-da-Nadal-dal-Mut.jpg"
-    },
-    {
-      "id": "auto-1452fa267ac41b",
-      "title": "Eventi natalizi a Ponte di Legno 2026/2027",
-      "date": "2026-12-05",
-      "end_date": "2026-12-08",
-      "time": "",
-      "place": "Ponte di Legno",
-      "area": "Brescia e provincia",
-      "cat": "Mercatini",
-      "price": null,
-      "url": "https://www.visitbrescia.it/eventi/natale-ponte-di-legno/",
-      "note": "La magia delle feste accende l'alta Valle Camonica di un'atmosfera speciale: fino al 6 gennaio 2027 a Ponte di Legno arrivano i Mercatini di Natale e il Villaggio di Babbo Natale!",
-      "source": "Visit Brescia",
-      "image": "https://www.visitbrescia.it/wp-content/uploads/Mercatini-Natale-a-Ponte-di-Legno-scaled.jpeg"
-    },
-    {
-      "id": "auto-c7c10fd36925a7",
-      "title": "Festival Viator 2026",
-      "date": "2026-12-05",
-      "end_date": "2026-12-08",
-      "time": "",
-      "place": "Sala delle Tele Via Edmondo De Amicis, 1 , Calvisano",
-      "area": "Brescia e provincia",
-      "cat": "Altro",
-      "price": null,
-      "url": "https://www.visitbrescia.it/eventi/festival-viator/",
-      "note": "Ogni anno a novembre e dicembre in provincia di Brescia torna il Festival Viator. Menti, cuori e corpi sulle Vie Francigene del sud: scopri di più!",
-      "source": "Visit Brescia",
-      "image": "https://www.visitbrescia.it/wp-content/uploads/Festival-Viator.jpg"
-    },
-    {
-      "id": "auto-1798cba46b6401",
-      "title": "Natale nel Borgo a Bienno 2026",
-      "date": "2026-12-05",
-      "end_date": "2026-12-08",
-      "time": "",
-      "place": "Bienno Centro storico , Bienno",
-      "area": "Brescia e provincia",
-      "cat": "Mercatini",
-      "price": null,
-      "url": "https://www.visitbrescia.it/eventi/natale-nel-borgo-bienno/",
-      "note": "La magia del Natale in scena ogni anno a Bienno, borgo medievale della Valle Camonica, tra mercatini, spettacoli, caldarroste e tanto altro!",
-      "source": "Visit Brescia",
-      "image": "https://www.visitbrescia.it/wp-content/uploads/natale-nel-borgo-bienno.jpg"
     },
     {
       "id": "auto-cc5b9a63c1e479",
@@ -485,51 +440,6 @@
       "image": "https://www.visitbrescia.it/wp-content/uploads/Sci-notturno-Pontedilegno-Tonale-1.jpg"
     },
     {
-      "id": "auto-e77b0acf9c7a88",
-      "title": "Limonaie d'inverno e Mercato delle Qualità 2026",
-      "date": "2026-12-05",
-      "end_date": "2026-12-08",
-      "time": "10:30",
-      "place": "Chiostro di San Francesco Via Roma, 45 , Gargnano",
-      "area": "Brescia e provincia",
-      "cat": "Mercatini",
-      "price": null,
-      "url": "https://www.visitbrescia.it/eventi/tour-limonaie-inverno-gargnano/",
-      "note": "Ogni anno da novembre a gennaio a Gargnano tornano i tour guidati \"Limonaie d'inverno\": scopri di più!",
-      "source": "Visit Brescia",
-      "image": "https://www.visitbrescia.it/wp-content/uploads/Limonaie-inverno-Gargnano.jpg"
-    },
-    {
-      "id": "auto-b8c4f8a2ec6403",
-      "title": "Il Battello di Babbo Natale",
-      "date": "2026-12-05",
-      "end_date": "2026-12-08",
-      "time": "11:00",
-      "place": "Pontile 3 (partenza e arrivo) Piazza Matteotti , Desenzano del Garda",
-      "area": "Brescia e provincia",
-      "cat": "Altro",
-      "price": null,
-      "url": "https://www.visitbrescia.it/eventi/battello-babbo-natale/",
-      "note": "La nave Andromeda si veste della magia del Natale: sul lago di Garda arriva Il Battello di Babbo Natale!",
-      "source": "Visit Brescia",
-      "image": "https://www.visitbrescia.it/wp-content/uploads/Il-Battello-di-Babbo-Natale.jpg"
-    },
-    {
-      "id": "auto-c0122cb38185db",
-      "title": "Festival del Silter DOP 2026",
-      "date": "2026-12-06",
-      "end_date": "2026-12-07",
-      "time": "",
-      "place": "Sala Polifunzionale Via Salimmo, 1 , Ponte di Legno",
-      "area": "Brescia e provincia",
-      "cat": "Altro",
-      "price": null,
-      "url": "https://www.visitbrescia.it/eventi/festival-silter-dop/",
-      "note": "Ogni anno a dicembre torna il Festival del Silter DOP, la rassegna interamente dedicata a una delle eccellenze casearie del territorio camuno!",
-      "source": "Visit Brescia",
-      "image": "https://www.visitbrescia.it/wp-content/uploads/Silter-DOP.jpg"
-    },
-    {
       "id": "auto-5fc70b280f5553",
       "title": "Voci dalle Pievi 2026/2027",
       "date": "2026-12-06",
@@ -543,21 +453,6 @@
       "note": "Una rassegna che offre un dialogo tra i grandi classici musicali natalizi e brani originali in dialetto bresciano: ogni fine anno torna Voci dalle Pievi!",
       "source": "Visit Brescia",
       "image": "https://www.visitbrescia.it/wp-content/uploads/chiesa-santandrea-toscolano.jpg"
-    },
-    {
-      "id": "auto-77df5857a6ec38",
-      "title": "Festa della Polenta a Tremosine sul Garda 2026",
-      "date": "2026-12-07",
-      "end_date": "2026-12-07",
-      "time": "",
-      "place": "Pieve di Tremosine sul Garda Borgo storico , Tremosine sul Garda",
-      "area": "Brescia e provincia",
-      "cat": "Altro",
-      "price": null,
-      "url": "https://www.visitbrescia.it/eventi/festa-polenta-tremosine/",
-      "note": "Ogni anno Tremosine sul Garda ospita la Festa della Polenta, arricchita dall’imperdibile sfilata dei Krampus!",
-      "source": "Visit Brescia",
-      "image": "https://www.visitbrescia.it/wp-content/uploads/Polenta-Cusa-Tremosine.jpg"
     },
     {
       "id": "auto-4347e2a157b39a",
@@ -590,21 +485,6 @@
       "image": "https://www.visitbrescia.it/wp-content/uploads/natale-a-cemmo.jpeg"
     },
     {
-      "id": "auto-2113946d3bc2aa",
-      "title": "Taglio del Bré 2026",
-      "date": "2026-12-08",
-      "end_date": "2026-12-08",
-      "time": "",
-      "place": "Chiesa di Sant'Antonio Piazza Sant'Antonio , Breno",
-      "area": "Brescia e provincia",
-      "cat": "Cibo",
-      "price": null,
-      "url": "https://www.visitbrescia.it/eventi/taglio-del-bre/",
-      "note": "L’8 dicembre 2026 a Breno torna il Taglio del Bré, l'appuntamento che celebra uno dei formaggi più caratteristici della tradizione casearia della Valle Camonica!",
-      "source": "Visit Brescia",
-      "image": "https://www.visitbrescia.it/wp-content/uploads/Stagionatura-Bre.jpg"
-    },
-    {
       "id": "auto-83d7e19c8b8375",
       "title": "Mostra \"Adoremus\" 2026/2027",
       "date": "2026-12-10",
@@ -617,7 +497,82 @@
       "url": "https://www.visitbrescia.it/eventi/mostra-adoremus-museo-diocesano/",
       "note": "Ogni anno in concomitanza con le festività natalizie il Museo Diocesano di Brescia ospita la mostra \"Adoremus\": scopri di più!",
       "source": "Visit Brescia",
-      "image": "https://www.visitbrescia.it/wp-content/uploads/Chiostro-maggiore-del-Museo-Diocesano-di-Brescia.jpg"
+      "image": "https://www.visitbrescia.it/wp-content/uploads/Carlo-Crivelli-La-Madonna-col-Bambino.jpeg"
+    },
+    {
+      "id": "auto-26ce45d7770243",
+      "title": "La Strada Winter 2026/2027",
+      "date": "2026-12-11",
+      "end_date": "2026-12-11",
+      "time": "",
+      "place": "Brescia Varie location , Brescia",
+      "area": "Brescia e provincia",
+      "cat": "Cultura",
+      "price": null,
+      "url": "https://www.visitbrescia.it/eventi/la-strada-winter/",
+      "note": "Con La Strada Winter ogni anno in programma a Brescia performance di teatro da strada, circo contemporaneo, clown e molto altro. Clicca qui!",
+      "source": "Visit Brescia",
+      "image": "https://www.visitbrescia.it/wp-content/uploads/strada-winter-festival-brescia.jpg"
+    },
+    {
+      "id": "auto-a765b7e279d766",
+      "title": "Eventi natalizi a Ponte di Legno 2026/2027",
+      "date": "2026-12-12",
+      "end_date": "2026-12-13",
+      "time": "",
+      "place": "Ponte di Legno",
+      "area": "Brescia e provincia",
+      "cat": "Mercatini",
+      "price": null,
+      "url": "https://www.visitbrescia.it/eventi/natale-ponte-di-legno/",
+      "note": "La magia delle feste accende l'alta Valle Camonica di un'atmosfera speciale: fino al 6 gennaio 2027 a Ponte di Legno arrivano i Mercatini di Natale e il Villaggio di Babbo Natale!",
+      "source": "Visit Brescia",
+      "image": "https://www.visitbrescia.it/wp-content/uploads/Mercatini-Natale-a-Ponte-di-Legno-scaled.jpeg"
+    },
+    {
+      "id": "auto-899aacfc3f37f7",
+      "title": "Natale con Gusto 2026",
+      "date": "2026-12-12",
+      "end_date": "2026-12-13",
+      "time": "",
+      "place": "Iseo Centro storico e lungolago , Iseo",
+      "area": "Brescia e provincia",
+      "cat": "Cibo",
+      "price": null,
+      "url": "https://www.visitbrescia.it/eventi/natale-con-gusto-iseo/",
+      "note": "Iseo ospita ogni anno Natale con Gusto, il festival dei sapori ricco di prelibatezze enogastronomiche e artigianato di qualità: scopri di più!",
+      "source": "Visit Brescia",
+      "image": "https://www.visitbrescia.it/wp-content/uploads/Iseo-a-Natale.jpg"
+    },
+    {
+      "id": "auto-46b7fbe31b8d8e",
+      "title": "Limonaie d'inverno e Mercato delle Qualità 2026",
+      "date": "2026-12-12",
+      "end_date": "2026-12-13",
+      "time": "10:30",
+      "place": "Chiostro di San Francesco Via Roma, 45 , Gargnano",
+      "area": "Brescia e provincia",
+      "cat": "Mercatini",
+      "price": null,
+      "url": "https://www.visitbrescia.it/eventi/tour-limonaie-inverno-gargnano/",
+      "note": "Ogni anno da novembre a gennaio a Gargnano tornano i tour guidati \"Limonaie d'inverno\": scopri di più!",
+      "source": "Visit Brescia",
+      "image": "https://www.visitbrescia.it/wp-content/uploads/Limonaie-inverno-Gargnano.jpg"
+    },
+    {
+      "id": "auto-25ce8a50d3c861",
+      "title": "Il Battello di Babbo Natale 2026",
+      "date": "2026-12-12",
+      "end_date": "2026-12-13",
+      "time": "11:00",
+      "place": "Pontile 3 (partenza e arrivo) Piazza Matteotti , Desenzano del Garda",
+      "area": "Brescia e provincia",
+      "cat": "Altro",
+      "price": null,
+      "url": "https://www.visitbrescia.it/eventi/battello-babbo-natale/",
+      "note": "La nave Andromeda si veste della magia del Natale: sul lago di Garda arriva Il Battello di Babbo Natale!",
+      "source": "Visit Brescia",
+      "image": "https://www.visitbrescia.it/wp-content/uploads/Il-Battello-di-Babbo-Natale.jpg"
     },
     {
       "id": "auto-e643a85aabd363",
@@ -635,19 +590,34 @@
       "image": "https://www.visitbrescia.it/wp-content/uploads/Salo-©VisitBrescia-ph-Michele-Rossetti-e1608805012745.jpg"
     },
     {
-      "id": "auto-90cf2c6a260335",
-      "title": "La Strada Winter 2026/2027",
+      "id": "auto-3406616ee7b960",
+      "title": "Camminata gastronomica di Natale a Cevo 2026",
       "date": "2026-12-19",
       "end_date": "2026-12-19",
       "time": "",
-      "place": "Brescia Varie location , Brescia",
+      "place": "Cevo Spazio feste (ritrovo) , Cevo",
       "area": "Brescia e provincia",
-      "cat": "Cultura",
+      "cat": "Cibo",
       "price": null,
-      "url": "https://www.visitbrescia.it/eventi/la-strada-winter/",
-      "note": "Con La Strada Winter ogni anno in programma a Brescia performance di teatro da strada, circo contemporaneo, clown e molto altro. Clicca qui!",
+      "url": "https://www.visitbrescia.it/eventi/camminata-gastronomica-natale-cevo/",
+      "note": "Un itinerario gastronomico di 5 km tra sapori, natura e scorci unici: ogni anno a dicembre a Cevo torna la Camminata di Natale!",
       "source": "Visit Brescia",
-      "image": "https://www.visitbrescia.it/wp-content/uploads/strada-winter-festival-brescia.jpg"
+      "image": "https://www.visitbrescia.it/wp-content/uploads/Camminata-di-Natale-a-Cevo.jpg"
+    },
+    {
+      "id": "auto-bbedd40d96a5c1",
+      "title": "Festival Viator 2026",
+      "date": "2026-12-19",
+      "end_date": "2026-12-19",
+      "time": "",
+      "place": "Sala delle Tele Via Edmondo De Amicis, 1 , Calvisano",
+      "area": "Brescia e provincia",
+      "cat": "Altro",
+      "price": null,
+      "url": "https://www.visitbrescia.it/eventi/festival-viator/",
+      "note": "Ogni anno a novembre e dicembre in provincia di Brescia torna il Festival Viator. Menti, cuori e corpi sulle Vie Francigene del sud: scopri di più!",
+      "source": "Visit Brescia",
+      "image": "https://www.visitbrescia.it/wp-content/uploads/Festival-Viator.jpg"
     },
     {
       "id": "auto-6d34cc9b05cc2d",
@@ -708,6 +678,21 @@
       "note": "Winter Camp a Brescia: proposte per bambini e ragazzi durante le feste natalizie. Scopri di più",
       "source": "Visit Brescia",
       "image": "https://www.visitbrescia.it/wp-content/uploads/camp-e-laboratori.jpg"
+    },
+    {
+      "id": "auto-0101ebd9b11ffb",
+      "title": "Ciaspulenta 2026",
+      "date": "2026-12-27",
+      "end_date": "2026-12-27",
+      "time": "",
+      "place": "Palestra comunale (ritrovo) Via San Marco, 19 , Saviore dell'Adamello",
+      "area": "Brescia e provincia",
+      "cat": "Altro",
+      "price": null,
+      "url": "https://www.visitbrescia.it/eventi/ciaspulenta/",
+      "note": "Ogni fine anno a Saviore dell'Adamello torna Ciaspulenta, la camminata non competitiva con cena che anima il cuore della Valsaviore!",
+      "source": "Visit Brescia",
+      "image": "https://www.visitbrescia.it/wp-content/uploads/Ciaspulenta-Saviore-dell-Adamello.jpg"
     },
     {
       "id": "auto-4d0169b515781e",
@@ -783,6 +768,21 @@
       "note": "Una sfida estrema in semi-autosufficienza, tra i paesaggi innevati dei parchi dello Stelvio e dell’Adamello: ogni anno torna la Grande Corsa Bianca!",
       "source": "Visit Brescia",
       "image": "https://www.visitbrescia.it/wp-content/uploads/La-Grande-Corsa-Bianca.jpg"
+    },
+    {
+      "id": "auto-c50e5f2f37acb6",
+      "title": "Verolanuova inaspettata 2026/2027",
+      "date": "2027-02-14",
+      "end_date": "2027-02-14",
+      "time": "",
+      "place": "Verolanuova Varie location , Verolanuova",
+      "area": "Brescia e provincia",
+      "cat": "Cultura",
+      "price": null,
+      "url": "https://www.visitbrescia.it/eventi/verolanuova-inaspettata/",
+      "note": "Un viaggio tra arte, storia e tradizione locale: al via il palinsesto 2026/2027 di Verolanuova inaspettata! Scopri di più",
+      "source": "Visit Brescia",
+      "image": "https://www.visitbrescia.it/wp-content/uploads/Basilica-San-Lorenzo-Martire-Verolanuova.jpg"
     },
     {
       "id": "auto-ff4d99d9865525",
