@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-09T21:38:42.886359+00:00",
-  "count": 59,
+  "generated_at": "2026-12-10T23:29:00.595605+00:00",
+  "count": 58,
   "sources": [
     {
       "name": "Comune di Brescia",
@@ -14,7 +14,7 @@
       "name": "Visit Brescia",
       "ok": true,
       "links": 59,
-      "events": 59,
+      "events": 58,
       "errors": 0
     }
   ],
@@ -63,21 +63,6 @@
       "note": "Ogni anno da gennaio a dicembre torna l'iniziativa Passeggiando tra i capolavori | Visite guidate ai Musei Civici di Brescia: scopri di più!",
       "source": "Visit Brescia",
       "image": "https://www.visitbrescia.it/wp-content/uploads/Capitolium-Brixia.-Parco-Archeologico-di-Brescia-Romana.jpg"
-    },
-    {
-      "id": "auto-cf6edc52576ec5",
-      "title": "Teatro Grande, stagione 2026",
-      "date": "2026-01-23",
-      "end_date": "2026-12-09",
-      "time": "",
-      "place": "Teatro Grande Corso Zanardelli 9/A , Brescia",
-      "area": "Brescia e provincia",
-      "cat": "Musica",
-      "price": null,
-      "url": "https://www.visitbrescia.it/eventi/teatro-grande-stagione/",
-      "note": "Un ricco calendario che intreccia musica, danza, grandi orchestre e progetti culturali: al via la stagione 2026 del Teatro Grande di Brescia! Clicca qui",
-      "source": "Visit Brescia",
-      "image": "https://www.visitbrescia.it/wp-content/uploads/Jordi_Savall©Barbara-Rigon-Teatro-Grande.jpg"
     },
     {
       "id": "auto-b87f072928d709",
