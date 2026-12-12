@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-11T23:53:56.766058+00:00",
-  "count": 58,
+  "generated_at": "2026-12-12T22:41:40.364406+00:00",
+  "count": 57,
   "sources": [
     {
       "name": "Comune di Brescia",
@@ -14,7 +14,7 @@
       "name": "Visit Brescia",
       "ok": true,
       "links": 59,
-      "events": 58,
+      "events": 57,
       "errors": 0
     }
   ],
@@ -168,21 +168,6 @@
       "note": "Colazione o aperitivo tra le sale affrescate del Ridotto del Teatro Grande? Scopri di più su orari e aperture del Caffè Berlucchi!",
       "source": "Visit Brescia",
       "image": "https://www.visitbrescia.it/wp-content/uploads/ridotto-teatro-grande-caffe.jpg"
-    },
-    {
-      "id": "auto-cbef3450f4bb4b",
-      "title": "Lo Spiedo Scoppiettando 2026",
-      "date": "2026-09-24",
-      "end_date": "2026-12-10",
-      "time": "",
-      "place": "Vari ristoranti Gussago",
-      "area": "Brescia e provincia",
-      "cat": "Cibo",
-      "price": null,
-      "url": "https://www.visitbrescia.it/eventi/lo-spiedo-scoppiettando/",
-      "note": "Un tuffo nei sapori tipici bresciani con protagonista lo spiedo di Gussago De.Co.: ogni anno a Gussago torna \"Lo spiedo scoppiettando\"!",
-      "source": "Visit Brescia",
-      "image": "https://www.visitbrescia.it/wp-content/uploads/Spiedo.jpg"
     },
     {
       "id": "auto-467c635d149016",
