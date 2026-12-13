@@ -1,6 +1,6 @@
 {
-  "deployment": "dpl_8kV4Qz8Pdnyf9BDrMPfghZEdFft4",
-  "archiveSHA256": "148ac63982aef0f24a1d0ea1b025b4f46f0dc387f82ef32bb2790c18eaec4e5d",
+  "deployment": "dpl_3EC4inymx5b33RwZU3y7aTQPcF5k",
+  "archiveSHA256": "b13c31d9f2056a7e7b9f3f36ebb376cbcdf49799532ceb0d172c5ffe6711d0d3",
   "files": [
     {
       "path": "assets/app-en.js",
@@ -60,7 +60,7 @@
     },
     {
       "path": "assets/offline.js",
-      "sha256": "1b1ee64254f6b034057cb677a8b37354112688284eee3c016736121715de3eab"
+      "sha256": "25ebb348f2d08e37447855ac998255adc4a566d9f71d18050a99788a79c7118e"
     },
     {
       "path": "assets/search.js",
@@ -68,7 +68,7 @@
     },
     {
       "path": "assets/style.css",
-      "sha256": "efab538be7198b2b57e5f79828dbec941503e58edfb5eab0975a19d2a134706b"
+      "sha256": "7dcba510c3bef3cf37b72586ca2e1858feff8261f9fd4467ca717d88e2e0c36f"
     },
     {
       "path": "assets/ui.js",
@@ -76,7 +76,7 @@
     },
     {
       "path": "browser-test.mjs",
-      "sha256": "7cfdfff1732e012c2dbe808d1a1dbbd0f16bfbf12655699f829f22b3c1b606dc"
+      "sha256": "60532401835defac577b9057701544998c698ab4a76e7062549ed23f74cb95c0"
     },
     {
       "path": "build-next-libs.mjs",
@@ -268,7 +268,7 @@
     },
     {
       "path": "package.json",
-      "sha256": "6d1a9b3dc79160b0b26c2f45727bf56211ec6a5fa6cc6bb0c18801a9e85d507a"
+      "sha256": "1cecff6c1565f1ef591c2773176910d7389f5f39a58233d0f74ce8ea9f1169b0"
     },
     {
       "path": "preferiti/index.html",
@@ -368,11 +368,11 @@
     },
     {
       "path": "studio-source.js",
-      "sha256": "c8d48541918d9ae2a49335dc6f67e130b4686edf9af7b482063b9af4cae1f753"
+      "sha256": "4b8304b41506060250a99170918a4a7a0f72afcb6c5b9cba01c472f6925d5aa7"
     },
     {
       "path": "sw.js",
-      "sha256": "3603be93d8eb3b7124298fc767636aaa324b6aad0414ed884d246cdabf3e522d"
+      "sha256": "4c5c1b017bad1d36931110c0e9e128d2e25fc94111c3a9284a4e0ed6805e30d6"
     },
     {
       "path": "vercel.json",

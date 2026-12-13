@@ -1,6 +1,6 @@
 {
-  "deployment": "dpl_DmLwfskRYHziXxSPXVhnzgmBb278",
-  "archiveSHA256": "b6dd995d20f44deaad9668d95cccda0d3c78fe49a5275006143cb2e626618fcb",
+  "deployment": "dpl_8kV4Qz8Pdnyf9BDrMPfghZEdFft4",
+  "archiveSHA256": "148ac63982aef0f24a1d0ea1b025b4f46f0dc387f82ef32bb2790c18eaec4e5d",
   "files": [
     {
       "path": "assets/app-en.js",
@@ -60,7 +60,7 @@
     },
     {
       "path": "assets/offline.js",
-      "sha256": "70ae998add99ffdd366440acd8a81329dd00cfbe20ae4604f05b9364bdccbbf5"
+      "sha256": "1b1ee64254f6b034057cb677a8b37354112688284eee3c016736121715de3eab"
     },
     {
       "path": "assets/search.js",
@@ -68,7 +68,7 @@
     },
     {
       "path": "assets/style.css",
-      "sha256": "307192c0a8f78d3733c26bc60a4b82321493abab87b8c33a1edc8102cca011f6"
+      "sha256": "efab538be7198b2b57e5f79828dbec941503e58edfb5eab0975a19d2a134706b"
     },
     {
       "path": "assets/ui.js",
@@ -76,7 +76,7 @@
     },
     {
       "path": "browser-test.mjs",
-      "sha256": "354cc280e8540eb7bbf6084af9514c9a2fc1eee7d4f351d68882e9195e0e8623"
+      "sha256": "7cfdfff1732e012c2dbe808d1a1dbbd0f16bfbf12655699f829f22b3c1b606dc"
     },
     {
       "path": "build-next-libs.mjs",
@@ -84,7 +84,7 @@
     },
     {
       "path": "build-next-prev.mjs",
-      "sha256": "1fbc0f8d2733315f9391079097fb7602cee266391a3170c5d8e83ad7e649b25f"
+      "sha256": "9671f4b6a8ddb52d88c03afdaf7946758f95a5911e28ea5ad7e832052fee156e"
     },
     {
       "path": "build-next.mjs",
@@ -256,7 +256,7 @@
     },
     {
       "path": "index.html",
-      "sha256": "f2d33f0b30b9d883b1542d905784024bac0becb3fa452d521f42e599f91d4bb0"
+      "sha256": "64a5e210aec79d23729f17f55cc51dbc5bb632c793a3f813c827f76ae89d2bee"
     },
     {
       "path": "lab-source.js",
@@ -268,7 +268,7 @@
     },
     {
       "path": "package.json",
-      "sha256": "3065d7489fffd44e5299a3badb0766afcacaddf79544675390d7af90b23df4fc"
+      "sha256": "6d1a9b3dc79160b0b26c2f45727bf56211ec6a5fa6cc6bb0c18801a9e85d507a"
     },
     {
       "path": "preferiti/index.html",
@@ -288,7 +288,7 @@
     },
     {
       "path": "search-index.json",
-      "sha256": "9387693a06ba212d81225520f90c52504ce5321563288d648df605f00ccf7b8a"
+      "sha256": "e81990c23d2ddd2e017d7430f4fcb5ea4e6c3e51c7996b750343729dd540e662"
     },
     {
       "path": "sicurezza/index.html",
@@ -344,7 +344,7 @@
     },
     {
       "path": "strumenti/index.html",
-      "sha256": "4f6a29a539492d4acf6476a3a480f54d23c0f69920fadac664ce6524d776fbb7"
+      "sha256": "267c6422e5aed38224a1573cc49fa7da06064906a64dc8fc9dff0d9d07935698"
     },
     {
       "path": "strumenti/lab/index.html",
@@ -360,7 +360,7 @@
     },
     {
       "path": "strumenti/studio/index.html",
-      "sha256": "39673dfa5df405679f80d8120b420051ba6f48e0556ef7c00dcd937437f3ec13"
+      "sha256": "e049ab527748b25a7d47f7edc1e5af145a3bc587b824545a173e605a051ad7b1"
     },
     {
       "path": "strumenti/text/index.html",
@@ -368,11 +368,11 @@
     },
     {
       "path": "studio-source.js",
-      "sha256": "2ee4261d6232dd4b50dd6b8fa51afb9368cc6d61a4a104df7f886e42a4553a63"
+      "sha256": "c8d48541918d9ae2a49335dc6f67e130b4686edf9af7b482063b9af4cae1f753"
     },
     {
       "path": "sw.js",
-      "sha256": "d9046b920a23a88fea450e453579c28fdab15664e7d8fb81ce3f5a93928eac92"
+      "sha256": "3603be93d8eb3b7124298fc767636aaa324b6aad0414ed884d246cdabf3e522d"
     },
     {
       "path": "vercel.json",
