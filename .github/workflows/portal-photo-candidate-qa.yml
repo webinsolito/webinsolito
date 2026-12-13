@@ -1,0 +1,29 @@
+name: Portal photo candidate QA
+on:
+  push:
+    branches:
+      - candidate/portal-photo-geometry-20261214
+    paths:
+      - 'portal/**'
+      - '.github/workflows/portal-photo-candidate-qa.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Photo geometry regression
+        run: node portal/tests/photo-geometry.test.mjs
+      - name: Install existing portal dependencies
+        working-directory: portal/current
+        run: npm install --no-audit --no-fund
+      - name: Production build and existing browser gate
+        working-directory: portal/current
+        run: npm run build
