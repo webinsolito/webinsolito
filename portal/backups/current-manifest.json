@@ -1,0 +1,386 @@
+{
+  "deployment": "dpl_8EbZA52bdMEHdKauyAUjYS5o2rLG",
+  "archiveSHA256": "51f6f9a0d18ec04fda363fed1cd5c4ae15c95db180d8eb334027b8d10ce2054f",
+  "files": [
+    {
+      "path": "assets/app-en.js",
+      "sha256": "0e2cf401a03954cdb6397e26d9cf3c57d30ba0e7380d813095b308aefa81541a"
+    },
+    {
+      "path": "assets/app.js",
+      "sha256": "5c9a636f4bffb55c72da6147cf94087b457a1cad25b3be1628d873e6297c84c4"
+    },
+    {
+      "path": "assets/catalog.js",
+      "sha256": "986ac13a6091b96835e9f68836e1191ff8f3ada6349ef18f790828471bb436ca"
+    },
+    {
+      "path": "assets/channel.css",
+      "sha256": "4c9d5eafc6678a1f4b5ed80a6a8eb0ff0464312f6f35a859ea778e31fa2faad1"
+    },
+    {
+      "path": "assets/favicon.svg",
+      "sha256": "6bbd35dccd78e5b97d3f338aabf92a70150f2bdd2d778217241f0216ef920b39"
+    },
+    {
+      "path": "assets/fonts/OFL.txt",
+      "sha256": "3b0a5fca3d17942cde889069889dedbbbd075e9b599968c82a95f4d944e9b345"
+    },
+    {
+      "path": "assets/fonts/inter-latin-400.woff2",
+      "sha256": "8909904ab6c872eb994093482a88a28eca2cd95912d7b6fecd72103b0dc07edc"
+    },
+    {
+      "path": "assets/fonts/inter-latin-600.woff2",
+      "sha256": "f9a06e79cd3a2a20951c0f0e28f66dd0e6d3fda73911d640a2125c8fcb78f21a"
+    },
+    {
+      "path": "assets/guide-reader.css",
+      "sha256": "996814266299756ebb212055004a1b35ee1121a3055614a19b7d6d6b8bf122c8"
+    },
+    {
+      "path": "assets/guide-search.css",
+      "sha256": "318a5f3fe01211aa8640dbfcca7d5e970a24bdd9d4299e650b6f89d0c1dfa29f"
+    },
+    {
+      "path": "assets/guide-search.js",
+      "sha256": "9093411777c95d742b4eb3ac6d11a14e622e330c25c176463a225735557aacd5"
+    },
+    {
+      "path": "assets/local-tools.js",
+      "sha256": "8dea3a0a7e524975645cfb9771a9fc5b4bed0802ce9845515a58b3ca49f5bdd4"
+    },
+    {
+      "path": "assets/mascotte-webinsolito-320.webp",
+      "sha256": "87bb5c2cb35be731072db4d657448a32746a312ff2b0929e25153c9c867e054e"
+    },
+    {
+      "path": "assets/mascotte-webinsolito.jpg",
+      "sha256": "0123ff07aee40f4bf0b78ff537e1e84f48f7de827ada9b347b55c9895708972d"
+    },
+    {
+      "path": "assets/offline.js",
+      "sha256": "d6e260969e45528f1890d1b21dd10d292a69577ecdd792f06651dcf506fb2e04"
+    },
+    {
+      "path": "assets/search.js",
+      "sha256": "ea34b65842ce390e920a9dc47e7c01723648a4647056f556184cc69578764c49"
+    },
+    {
+      "path": "assets/style.css",
+      "sha256": "a16f2d8d79d50de829c04ba532e7f28618f8d7e71606ef164e615ba0cf63ea0a"
+    },
+    {
+      "path": "assets/ui.js",
+      "sha256": "6c5d56294f8b4ac0e50850304e398a2bf90a8af4787e200ee9c04d010a0fa00b"
+    },
+    {
+      "path": "browser-test.mjs",
+      "sha256": "933b01e138012ad100182a0b7e79a44810d6a708579817d1433ed78b8b07fd96"
+    },
+    {
+      "path": "build-next-libs.mjs",
+      "sha256": "7b7d0319d73e41012d705821d03158e8eaf0313c86368df8c2a459a4d3979697"
+    },
+    {
+      "path": "build-next-prev.mjs",
+      "sha256": "1fbc0f8d2733315f9391079097fb7602cee266391a3170c5d8e83ad7e649b25f"
+    },
+    {
+      "path": "build-next.mjs",
+      "sha256": "2b62130a2a08363525b0eb05240cc52fd1712127b3fb20ba2eb961850e4725b3"
+    },
+    {
+      "path": "build.mjs",
+      "sha256": "a153231a68945ee1d188e882f24e3c2aca69e7d3a2e5336c00af9e2cfec38fd0"
+    },
+    {
+      "path": "catalog.json",
+      "sha256": "423e4f388dffc9b7147643919f5de2bb835c164eca36b1581e3d5aa077714f61"
+    },
+    {
+      "path": "cerca/index.html",
+      "sha256": "f7a63a445e459fb98ad4eb9c02c8bb318803b79f070fd0c2c3276e62fe7280ee"
+    },
+    {
+      "path": "en/about/index.html",
+      "sha256": "7eec0ada65f749a044fc8ed0c81396649a44ce4a84b8da1c33885f22c48b5100"
+    },
+    {
+      "path": "en/guides/backup/index.html",
+      "sha256": "9b70f23216dbc2e592f2b0a23c2e97a0c9e2aa49946eae508fe145dd79c1e6ee"
+    },
+    {
+      "path": "en/guides/download/index.html",
+      "sha256": "ad045f83546135b92662eea353afd8780e728bbfcbf2f79ca926d9354c2b699f"
+    },
+    {
+      "path": "en/guides/index.html",
+      "sha256": "9fbe88c53d9d3f3ad5a439817962bbf73e6af57408b9cc8575f4dad8a709ef67"
+    },
+    {
+      "path": "en/guides/password-guide/index.html",
+      "sha256": "6f5358fecd7a57a287c32dda463c75ae1cf5642c8d86fa2094bbe917edfdf929"
+    },
+    {
+      "path": "en/index.html",
+      "sha256": "1057a6778aa7282af3eb03a84c2c88fc9945ab81a1e556f321a45ebc45a4d916"
+    },
+    {
+      "path": "en/privacy/index.html",
+      "sha256": "32f9d01418916058ee00205c3e86f96b26143b57e70581c5f6f1110bee0ccd94"
+    },
+    {
+      "path": "en/security/index.html",
+      "sha256": "3f369f2654fbf7f403491d1ada14aa62b83868b91eaf9f98d23fffeedf9f9942"
+    },
+    {
+      "path": "en/software/index.html",
+      "sha256": "7dff826e0dc0e1c7a393667b1d96831d5b3e28a6231d69ed1d9832040003a169"
+    },
+    {
+      "path": "en/software/patente/index.html",
+      "sha256": "d574e19dbcd506265f89faf96673372e05ff5b780edf27716d6036e99933e228"
+    },
+    {
+      "path": "en/tools/hash/index.html",
+      "sha256": "b2e3e575dce264b2f8f6fe031cd6d628c37b530da0664306ee42c456b808b2c3"
+    },
+    {
+      "path": "en/tools/image/index.html",
+      "sha256": "b8b9fb189e7e1b3035de9237e1bc75454b3d13b3df28729cd5e32f074391fd78"
+    },
+    {
+      "path": "en/tools/index.html",
+      "sha256": "e1ba78c3f223dd83c6ed8d136f7117207b7de1894b55f777c001848dd8716c8c"
+    },
+    {
+      "path": "en/tools/password/index.html",
+      "sha256": "a62e61a2dad0f1a56f2c39f772b45275865437cc2add8bb88f85a45ea20e0e59"
+    },
+    {
+      "path": "en/tools/text/index.html",
+      "sha256": "89893dc698bb7f7af0a1ea28af74c397e85489172985f2ba54c99e8243d644af"
+    },
+    {
+      "path": "guide/backup/index.html",
+      "sha256": "734088e0fc613cc82fd4586f6225b8c22b51f32936f66de3b948a3abb6046c66"
+    },
+    {
+      "path": "guide/bloccare-pop-up-safari/index.html",
+      "sha256": "3bca3e9acdfede5c63e1d4ca59701cb32c0333ec1ca379a6bea5cc2b0e4f4cba"
+    },
+    {
+      "path": "guide/cookie-quali-rifiutare/index.html",
+      "sha256": "469fb6c91034ac3e575abb9baeec1fb76b04fe0b0e58ea3bc737d0a361dbcf37"
+    },
+    {
+      "path": "guide/dieci-siti-utili-weekend/index.html",
+      "sha256": "ef50bf7d79052d6e5a6eda8dee6962e445c14a59aeba76d085293f9dce07e8d0"
+    },
+    {
+      "path": "guide/download/index.html",
+      "sha256": "440137733308a44090eef4aee3c13b623219baf77769eae12b78e9d4522cae15"
+    },
+    {
+      "path": "guide/email-fuga-di-dati/index.html",
+      "sha256": "fac2ebd81660bc1194c6e5fe73653e26193b59e107a32ff5a466179ac01269d4"
+    },
+    {
+      "path": "guide/foto-icloud-non-si-sincronizzano/index.html",
+      "sha256": "0f8499d22576451ae84a8c9d95557ba9d1e0aeab23da85e41cd63c4e79373ba1"
+    },
+    {
+      "path": "guide/gmail-inoltro-filtri-sospetti/index.html",
+      "sha256": "1f14b80d7f54253207d3aa5e58f14d5eb911d5658a1192801ea4a254f403888c"
+    },
+    {
+      "path": "guide/index.html",
+      "sha256": "37d4afed32571212df3370e974225683cb285a5b9b7ee627208816c00960c352"
+    },
+    {
+      "path": "guide/instagram-hackerato-recuperare-account/index.html",
+      "sha256": "f2a7914a60e9264baac17329198a4b6339dea0829d430d59eb503cbd12431a31"
+    },
+    {
+      "path": "guide/liberare-spazio-iphone-senza-perdere-foto/index.html",
+      "sha256": "a3991d77e329f98b5c6893c0b62d6c5b1ef1cc9d9f5685023a54908a193ac570"
+    },
+    {
+      "path": "guide/passkey-configurare-cambio-telefono/index.html",
+      "sha256": "0959418feb48404e9a7c88aede845625770aed4649090d927f31b4fe8977941f"
+    },
+    {
+      "path": "guide/password-guide/index.html",
+      "sha256": "378b860ae2f5334583a671992fb9673e514c15b544ab10f25e2256a18b0acc87"
+    },
+    {
+      "path": "guide/riconoscere-negozio-online-falso/index.html",
+      "sha256": "0cdc5a1b8f3a94175648783454a18d38f6f749027d6b6521d897db393dabe989"
+    },
+    {
+      "path": "guide/scheda/index.html",
+      "sha256": "04adacfad4338d1cc64724ac4001aaf8c2c2ac0be9559c0f75354623c964fb83"
+    },
+    {
+      "path": "guide/telefono-ti-ascolta-microfono/index.html",
+      "sha256": "718e5e1019d65eea7cd13c57021e197e4140b0b4c2dcbafb2ae00325c3c2ecc4"
+    },
+    {
+      "path": "guide/truffa-ballerina-whatsapp/index.html",
+      "sha256": "943733d44df99642f8e4b9fb143cd95007113a467b3425d1c28e42f3d34f16b4"
+    },
+    {
+      "path": "guide/truffa-sms-finta-chiamata-banca/index.html",
+      "sha256": "67797f14e19a838cb6e0e9c77b839871e3ef3100c806fbd95130bc30f057502c"
+    },
+    {
+      "path": "guide/truffa-voce-clonata/index.html",
+      "sha256": "9ba2bb766e36bcc7e2d50bbadc78b7eb77712d4e90260627df7d19e7694c23c0"
+    },
+    {
+      "path": "guide/whatsapp-cambiare-numero-senza-perdere-chat/index.html",
+      "sha256": "0431a1cdf97b37fb29f28880e89fefae42b1c21ace4c67ecb51fef92ce49afbb"
+    },
+    {
+      "path": "guide/whatsapp-controllare-dispositivi-collegati/index.html",
+      "sha256": "abd303adae10c3799dfa6eec2423a74ac49b6f305fd151771c31abf4a66fbf19"
+    },
+    {
+      "path": "guide/windows-11-avvio-lento-app/index.html",
+      "sha256": "5ecc360abf5b42e83ac8ef60b834985c9e984ea0c04ca7f7488bcc4dd125d32c"
+    },
+    {
+      "path": "guide/windows-11-impostazioni-utili/index.html",
+      "sha256": "c1384438165cbb53f5853d6c59335d1bfbf468fe6ed273fe7076bc31add3f5b0"
+    },
+    {
+      "path": "index.html",
+      "sha256": "4506ea1f98b436acb4dfc6745d9008a7a687e03d29d2af5f46210714ec3f8112"
+    },
+    {
+      "path": "lab-source.js",
+      "sha256": "e89138ab3bf7e3cccf6124c05742a74dc25770d1f9c5ced4bdda6063b76cebda"
+    },
+    {
+      "path": "offline/index.html",
+      "sha256": "e96818b7ff4522d4a6b141a8616cb945022e144d5ffb15228f0ba5fc2d5eb43d"
+    },
+    {
+      "path": "package.json",
+      "sha256": "90ca65e0d3ac9e22588ca22407e6063ae9dddcdfdbb1f5ca3e0016746acbfe50"
+    },
+    {
+      "path": "preferiti/index.html",
+      "sha256": "d8f86e584fec76657b6ad0a0e5d0e2ac3122b924cd936e11d1741997cba7e439"
+    },
+    {
+      "path": "privacy/index.html",
+      "sha256": "f42ce151752ed090a6ed04471e57d86d53c1e87956b432e2c0a471e55d0df515"
+    },
+    {
+      "path": "progetto/index.html",
+      "sha256": "5cd61ce045881ddf6072eac1adc56eda1a313acc42cf5c22e063babf57235b4b"
+    },
+    {
+      "path": "robots.txt",
+      "sha256": "065f63c59575145f0c92dcaed43245655fbbb5d956bc0ce90bc98e3e9e572308"
+    },
+    {
+      "path": "search-index.json",
+      "sha256": "202a1c76554d2dc2dc75b136da6688049f021c522def7c0a16baf8a297872e48"
+    },
+    {
+      "path": "sicurezza/index.html",
+      "sha256": "c3be8a1b3ea518cffced48e893f299027aa4d6a0f97d704db0e20e5cc7e96357"
+    },
+    {
+      "path": "sitemap.xml",
+      "sha256": "b8ccc899edcf8f943cb130793245ed5234f19859edb8392cb501e1c4659c5ef7"
+    },
+    {
+      "path": "software/docfix/index.html",
+      "sha256": "d5363cb5038c301d36878a019a8e005e770a7722e52d25653f81ef3409da1672"
+    },
+    {
+      "path": "software/health/index.html",
+      "sha256": "691ec6836e9b12ac9952b9fa41ff2699fd585ccf67dfc5db7407411695cc3c04"
+    },
+    {
+      "path": "software/index.html",
+      "sha256": "7456824e927d951e1fe763460e5a709231ee8b17f2e24a1f4cc636e300153ed5"
+    },
+    {
+      "path": "software/ocr/index.html",
+      "sha256": "6a02ed14bc54180f413d7d693e446904b51bf6bf8c5e122b943a93c8572074f0"
+    },
+    {
+      "path": "software/patente/index.html",
+      "sha256": "ddbbea7b1ac91c5e28c4031f3bc3d5d99762ba5bde264468c64fcf972a8dfecd"
+    },
+    {
+      "path": "software/pratica/index.html",
+      "sha256": "002e179b6749333e576a4eb1721aa0b0e5d0aa0c01006f55b1a09c14a6ffdd98"
+    },
+    {
+      "path": "software/scheda/index.html",
+      "sha256": "b871d30a7e6b3327d4c848abb9c0b9b885ca2020e77db46069b7e91578d69fcf"
+    },
+    {
+      "path": "strumenti/foto/index.html",
+      "sha256": "9f079d07f146f07e8e55ee1dc3d51210119eec6dfbd847218c0fd761b8feae74"
+    },
+    {
+      "path": "strumenti/foto-pdf/index.html",
+      "sha256": "e914803ce99c7d7921bfc0efdce38474394a5cf18b9be3a53a42af7c41bc5e1d"
+    },
+    {
+      "path": "strumenti/hash/index.html",
+      "sha256": "0d53b499e4649f3ebf6b820c5e1fc4df1f6b4e2c4c2d5ab6497594b22ea24a9a"
+    },
+    {
+      "path": "strumenti/image/index.html",
+      "sha256": "ec1e558058b402888600c7d46b584870ad7a1c7077d345021b96977b172e6b66"
+    },
+    {
+      "path": "strumenti/index.html",
+      "sha256": "48a04d3685216315ee8b08b145a3a73695b450b718ed460f25b70954c5451b08"
+    },
+    {
+      "path": "strumenti/lab/index.html",
+      "sha256": "e3f2529605ae7b1643ef4c26e44adba7d9d2ffebbeb1c2e7fec38a93d98d9ad3"
+    },
+    {
+      "path": "strumenti/link/index.html",
+      "sha256": "f6af4cbd44f1f9559751d960266c6c29135ed8429ab81c16c5afcfad167881f8"
+    },
+    {
+      "path": "strumenti/password/index.html",
+      "sha256": "956762014cbfbde9c79e5d0ccf83dd95f3a3bfe9c35c4476466f624d674f9c97"
+    },
+    {
+      "path": "strumenti/studio/index.html",
+      "sha256": "ddd94f4c48abde136ceaac10f2d0557ec446fba30d9066fcc97a2f1ee2ad9585"
+    },
+    {
+      "path": "strumenti/text/index.html",
+      "sha256": "2bad47964f95258bbfa1334fa253e78f684c75a7fba1e1b3f840169e1fd40c7f"
+    },
+    {
+      "path": "studio-source.js",
+      "sha256": "f19351e4aee4ddb333ddbfadb1ed1f86608aa027b35a2592db58ca0397332e96"
+    },
+    {
+      "path": "sw.js",
+      "sha256": "582f89308d1e725d6e0919c4c65bc1ee17a196101bd5d51dcf6b866d520f77e0"
+    },
+    {
+      "path": "vercel.json",
+      "sha256": "ad456deb2130fe5319a664d46469fd44128988bdf2a0ddd03eeadbc4d679e8c3"
+    },
+    {
+      "path": "video/index.html",
+      "sha256": "27808bef8fdd6edd8031221fc1f182982b17632e1bf2cb33e626c478bf0243e7"
+    }
+  ]
+}
