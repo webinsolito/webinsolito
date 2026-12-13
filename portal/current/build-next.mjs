@@ -1,5 +1,10 @@
 
 import fs from 'node:fs/promises';
+
+let source=await fs.readFile('studio-source.js','utf8');
+source=source.replace("import {PDFDocument,degrees,StandardFonts,rgb} from 'pdf-lib';","import {PDFDocument,degrees,StandardFonts,rgb,PDFTextField,PDFCheckBox,PDFDropdown,PDFRadioGroup} from 'pdf-lib';").replace("const type=fld.constructor.name;","const type=fld instanceof PDFTextField?'PDFTextField':fld instanceof PDFCheckBox?'PDFCheckBox':fld instanceof PDFDropdown?'PDFDropdown':fld instanceof PDFRadioGroup?'PDFRadioGroup':'unsupported';").replace("Math.max(...[0,1,2].map(j=>Math.abs(x.data[k+j]-y.data[k+j])))","Math.max(Math.abs(x.data[k]-y.data[k]),Math.abs(x.data[k+1]-y.data[k+1]),Math.abs(x.data[k+2]-y.data[k+2]))");
+await fs.writeFile('studio-source.js',source);
+
 let t=await fs.readFile('browser-test.mjs','utf8');
 t=t.replace("args:chromium.args","args:chromium.args.filter(a=>a!=='--disable-web-security')"); // overwritten only if exact original launch string remains
 t=t.replace(/async function output\([^\n]+/,"async function output(click='#run'){await page.locator(click).click();const link=page.locator('.wi-download').last();await link.waitFor({timeout:20000});const [dl]=await Promise.all([page.waitForEvent('download'),link.click()]);return new Uint8Array(await fs.readFile(await dl.path()))}");
