@@ -1,6 +1,6 @@
 {
-  "deployment": "dpl_8EbZA52bdMEHdKauyAUjYS5o2rLG",
-  "archiveSHA256": "51f6f9a0d18ec04fda363fed1cd5c4ae15c95db180d8eb334027b8d10ce2054f",
+  "deployment": "dpl_DmLwfskRYHziXxSPXVhnzgmBb278",
+  "archiveSHA256": "b6dd995d20f44deaad9668d95cccda0d3c78fe49a5275006143cb2e626618fcb",
   "files": [
     {
       "path": "assets/app-en.js",
@@ -60,7 +60,7 @@
     },
     {
       "path": "assets/offline.js",
-      "sha256": "d6e260969e45528f1890d1b21dd10d292a69577ecdd792f06651dcf506fb2e04"
+      "sha256": "70ae998add99ffdd366440acd8a81329dd00cfbe20ae4604f05b9364bdccbbf5"
     },
     {
       "path": "assets/search.js",
@@ -68,7 +68,7 @@
     },
     {
       "path": "assets/style.css",
-      "sha256": "a16f2d8d79d50de829c04ba532e7f28618f8d7e71606ef164e615ba0cf63ea0a"
+      "sha256": "307192c0a8f78d3733c26bc60a4b82321493abab87b8c33a1edc8102cca011f6"
     },
     {
       "path": "assets/ui.js",
@@ -76,7 +76,7 @@
     },
     {
       "path": "browser-test.mjs",
-      "sha256": "933b01e138012ad100182a0b7e79a44810d6a708579817d1433ed78b8b07fd96"
+      "sha256": "354cc280e8540eb7bbf6084af9514c9a2fc1eee7d4f351d68882e9195e0e8623"
     },
     {
       "path": "build-next-libs.mjs",
@@ -88,7 +88,7 @@
     },
     {
       "path": "build-next.mjs",
-      "sha256": "2b62130a2a08363525b0eb05240cc52fd1712127b3fb20ba2eb961850e4725b3"
+      "sha256": "6ddbb5a54f4a1fc7a4953f12d7376ec646b124317c1fdbca20c58722d7796221"
     },
     {
       "path": "build.mjs",
@@ -256,7 +256,7 @@
     },
     {
       "path": "index.html",
-      "sha256": "4506ea1f98b436acb4dfc6745d9008a7a687e03d29d2af5f46210714ec3f8112"
+      "sha256": "f2d33f0b30b9d883b1542d905784024bac0becb3fa452d521f42e599f91d4bb0"
     },
     {
       "path": "lab-source.js",
@@ -268,7 +268,7 @@
     },
     {
       "path": "package.json",
-      "sha256": "90ca65e0d3ac9e22588ca22407e6063ae9dddcdfdbb1f5ca3e0016746acbfe50"
+      "sha256": "3065d7489fffd44e5299a3badb0766afcacaddf79544675390d7af90b23df4fc"
     },
     {
       "path": "preferiti/index.html",
@@ -288,7 +288,7 @@
     },
     {
       "path": "search-index.json",
-      "sha256": "202a1c76554d2dc2dc75b136da6688049f021c522def7c0a16baf8a297872e48"
+      "sha256": "9387693a06ba212d81225520f90c52504ce5321563288d648df605f00ccf7b8a"
     },
     {
       "path": "sicurezza/index.html",
@@ -344,7 +344,7 @@
     },
     {
       "path": "strumenti/index.html",
-      "sha256": "48a04d3685216315ee8b08b145a3a73695b450b718ed460f25b70954c5451b08"
+      "sha256": "4f6a29a539492d4acf6476a3a480f54d23c0f69920fadac664ce6524d776fbb7"
     },
     {
       "path": "strumenti/lab/index.html",
@@ -360,7 +360,7 @@
     },
     {
       "path": "strumenti/studio/index.html",
-      "sha256": "ddd94f4c48abde136ceaac10f2d0557ec446fba30d9066fcc97a2f1ee2ad9585"
+      "sha256": "39673dfa5df405679f80d8120b420051ba6f48e0556ef7c00dcd937437f3ec13"
     },
     {
       "path": "strumenti/text/index.html",
@@ -368,11 +368,11 @@
     },
     {
       "path": "studio-source.js",
-      "sha256": "f19351e4aee4ddb333ddbfadb1ed1f86608aa027b35a2592db58ca0397332e96"
+      "sha256": "2ee4261d6232dd4b50dd6b8fa51afb9368cc6d61a4a104df7f886e42a4553a63"
     },
     {
       "path": "sw.js",
-      "sha256": "582f89308d1e725d6e0919c4c65bc1ee17a196101bd5d51dcf6b866d520f77e0"
+      "sha256": "d9046b920a23a88fea450e453579c28fdab15664e7d8fb81ce3f5a93928eac92"
     },
     {
       "path": "vercel.json",
