@@ -189,3 +189,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 #studio-result>textarea{width:100%;margin:12px 0;padding:12px;border:1px solid var(--line);border-radius:8px}.wi-signature{overscroll-behavior:contain}.wi-workspace{box-shadow:0 12px 32px #00000014}.wi-page-tile{transition:border-color .15s,background .15s}.wi-page-tile:hover{border-color:var(--ink)}
 .wi-workspace{border-color:rgba(132,163,220,.25);box-shadow:0 12px 40px rgba(0,0,0,.16)}.wi-page-tile:hover{border-color:#7298ef}.wi-models input,.wi-models select{min-width:0}.wi-workspace input[type=file]{padding:12px;border:1px dashed #647aa5;border-radius:12px}.wi-workspace select{min-height:44px}.wi-workspace output{display:block;min-height:24px;padding-top:8px}.wi-workspace #studio-result textarea{min-height:85px}
 .wi-first-step .wi-start-search{max-width:680px}.wi-extra-card strong{letter-spacing:-.015em}.wi-workspace{box-shadow:0 12px 40px #0002}.wi-workspace img.wi-qr-preview{max-height:520px;object-fit:contain;display:block;margin:12px auto}
+/* Studio: prevent intrinsic widths of native controls from expanding grid tracks. */
+#studio.wi-workspace{width:100%;min-width:0;grid-template-columns:minmax(0,1fr)}
+#studio>*,#studio-fields>*,#studio-result>*,#studio .wi-models>*{min-width:0;max-width:100%}
+#studio-fields,#studio label,#studio .wi-models{grid-template-columns:minmax(0,1fr);min-width:0}
+#studio select,#studio input:not([type=checkbox]):not([type=radio]),#studio textarea{width:100%;min-width:0;max-width:100%}
+#studio input[type=file]{font-size:.875rem}
+#studio .wi-download{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+#studio button,#studio output{max-width:100%;white-space:normal;overflow-wrap:anywhere}

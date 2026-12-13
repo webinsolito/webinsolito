@@ -5,7 +5,7 @@ let src=await fs.readFile('studio-source.js','utf8');src=src.replace("const p=d.
 await build({stdin:{contents:"export {heicTo,isHeic} from 'heic-to/csp';",resolveDir:process.cwd()},bundle:true,format:'esm',platform:'browser',target:'es2022',minify:true,outfile:'public/assets/vendor/heic.js'});
 await fs.mkdir('public/assets/vendor/licenses',{recursive:true});for(const f of await fs.readdir('node_modules/heic-to'))if(/^licen[cs]e/i.test(f))await fs.copyFile('node_modules/heic-to/'+f,'public/assets/vendor/licenses/heic-to-'+f);
 await build({entryPoints:['studio-source.js'],bundle:true,format:'esm',platform:'browser',target:'es2022',minify:true,outdir:'public/assets',entryNames:'studio',chunkNames:'chunks/[name]-[hash]',splitting:true,external:['/assets/vendor/pdf.mjs','/assets/vendor/heic.js']});
-for(const f of ['studio-source.js','build-next.mjs','browser-test.mjs'])await fs.rm('public/'+f,{force:true});
+for(const f of ['studio-source.js','photo-geometry.mjs','build-next.mjs','browser-test.mjs'])await fs.rm('public/'+f,{force:true});
 async function walk(dir){let a=[];for(const x of await fs.readdir(dir,{withFileTypes:true})){const p=path.join(dir,x.name);if(x.isDirectory())a.push(...await walk(p));else a.push(p)}return a}
 const files=(await walk('public')).filter(p=>!p.endsWith('build-verification.json')&&!p.endsWith('offline-manifest.json')).map(p=>'/'+p.slice(7)).map(p=>p.endsWith('/index.html')?p.slice(0,-10):p);
 await fs.writeFile('public/offline-manifest.json',JSON.stringify(files));
