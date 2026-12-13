@@ -107,7 +107,7 @@
     telefono: 'bloccare-pop-up-safari foto-icloud-non-si-sincronizzano whatsapp-cambiare-numero-senza-perdere-chat telefono-ti-ascolta-microfono whatsapp-controllare-dispositivi-collegati liberare-spazio-iphone-senza-perdere-foto',
     truffe: 'truffa-voce-clonata truffa-ballerina-whatsapp truffa-sms-finta-chiamata-banca riconoscere-negozio-online-falso',
     account: 'gmail-inoltro-filtri-sospetti passkey-configurare-cambio-telefono email-fuga-di-dati instagram-hackerato-recuperare-account password-guide whatsapp-controllare-dispositivi-collegati',
-    computer: 'windows-11-avvio-lento-app dieci-siti-utili-weekend cookie-quali-rifiutare windows-11-impostazioni-utili download backup bloccare-pop-up-safari'
+    computer: 'comprimere-pdf-senza-perdere-testo windows-11-avvio-lento-app dieci-siti-utili-weekend cookie-quali-rifiutare windows-11-impostazioni-utili download backup bloccare-pop-up-safari'
   };
   const membership = Object.fromEntries(Object.entries(choices).map(([id,list])=>[id,new Set(list.split(' '))]));
   const valid = id => Object.prototype.hasOwnProperty.call(membership,id);
