@@ -35,13 +35,13 @@ async function previewRed(file){
   for(const b of [prev,next,undo,exportBtn])b.type='button';
   prev.textContent='Precedente';next.textContent='Successiva';undo.textContent='Annulla ultimo rettangolo';exportBtn.textContent='Esporta PDF oscurato';
   canvas.className='wi-redaction-canvas';canvas.setAttribute('aria-label','Anteprima pagina da oscurare mediante trascinamento');
-  summary.setAttribute('aria-live','polite');summary.setAttribute('aria-label','Riepilogo oscuramenti');controls.className='wi-lab-actions';controls.append(prev,label,next,undo,exportBtn);out.append(controls,summary,canvas);
+  summary.id='redaction-summary';summary.setAttribute('role','status');summary.setAttribute('aria-live','polite');summary.setAttribute('aria-label','Riepilogo oscuramenti');controls.className='wi-lab-actions';controls.append(prev,label,next,undo,exportBtn);out.append(controls,summary,canvas);
   let image,start=null,rectPreview=null,pointer=null,loading=false,exportLink=null;
   const invalidate=()=>{if(exportLink){const url=exportLink.href;URL.revokeObjectURL(url);urls=urls.filter(x=>x!==url);exportLink.remove();exportLink=null;note('Modifiche non esportate. Genera nuovamente il PDF oscurato.')}};
   function updateSummary(){const marked=Object.values(session.rects).filter(a=>a.length).length,total=Object.values(session.rects).reduce((n,a)=>n+a.length,0);summary.textContent=total+' zone su '+marked+' / '+d.numPages+' pagine. '+(marked<d.numPages?'Le altre '+(d.numPages-marked)+' pagine manterranno il contenuto visibile.':'Verifica visivamente tutte le zone prima di condividere.')}
   function paint(){if(!image)return;const ctx=canvas.getContext('2d',{alpha:false});ctx.drawImage(image,0,0);ctx.fillStyle='#000';for(const r of [...(session.rects[session.page]||[]),...(rectPreview?[rectPreview]:[])])ctx.fillRect(r[0]*canvas.width,r[1]*canvas.height,r[2]*canvas.width,r[3]*canvas.height)}
   function setControls(locked){prev.disabled=locked||session.page<=1;next.disabled=locked||session.page>=d.numPages;undo.disabled=locked;exportBtn.disabled=locked}
-  function cancelPointer(){if(pointer!==null&&canvas.hasPointerCapture(pointer))canvas.releasePointerCapture(pointer);start=rectPreview=null;pointer=null}
+  function cancelPointer(){const id=pointer;start=rectPreview=null;pointer=null;if(id!==null&&canvas.hasPointerCapture(id))canvas.releasePointerCapture(id)}
   async function show(target=session.page){
     loading=true;setControls(true);cancelPointer();let item;
     try{item=await render(d,target,1300);if(red!==session){item.c.width=item.c.height=1;return}
@@ -79,7 +79,7 @@ async function previewRed(file){
       }
       exportLink=link(await savePDF(result),'oscurato.pdf','Scarica PDF ricostruito');
       const unmarked=d.numPages-Object.values(session.rects).filter(a=>a.length).length;
-      note('Controlla tutte le pagine esportate: solo le zone selezionate sono state oscurate. '+(unmarked?unmarked+' pagine senza oscuramenti.':'Tutte le pagine hanno almeno un oscuramento.'));
+      note('Controlla tutte le pagine esportate: solo le zone selezionate sono state oscurate. '+(unmarked?unmarked+(unmarked===1?' pagina senza oscuramenti.':' pagine senza oscuramenti.'):'Tutte le pagine hanno almeno un oscuramento.'));
     }catch(e){invalidate();note('Errore: '+e.message)}
     finally{busy=false;run.disabled=reset.disabled=op.disabled=false;setControls(false)}
   };
