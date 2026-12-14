@@ -223,14 +223,19 @@ body[data-route^="strumenti/"] main.wrap,body[data-route^="en/tools/"] main.wrap
 .wi-workspace .primary{padding:13px 22px;font-weight:700}
 .wi-workspace #studio-run{justify-self:start;min-width:min(100%,200px)}
 .wi-workspace output:not(:empty){border:1px solid #506989;background:#101a2b;border-radius:12px;padding:12px 14px;min-height:44px}
-.wi-workspace #studio-result:not(:empty),.wi-workspace #lab-result:not(:empty){padding:clamp(12px,2vw,22px);border:1px solid #3c506f;border-radius:16px;background:#121b2a;min-width:0;overflow-wrap:anywhere;animation:wi-tool-in .2s ease-out}
+.wi-workspace #studio-result:not(:empty),.wi-workspace #lab-result:not(:empty){padding:clamp(12px,2vw,22px);border:1px solid #3c506f;border-radius:16px;background:#121b2a;min-width:0;overflow-wrap:anywhere;}
 .wi-workspace .wi-page-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:14px}
 .wi-workspace .wi-page-tile{background:#1b273b;padding:12px;border-radius:14px}
 .wi-workspace .wi-page-thumb{height:clamp(150px,22vw,250px)}
 .wi-workspace .wi-download{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 18px;background:#2861c8;border:1px solid #719cf0;border-radius:12px;max-width:100%;overflow-wrap:anywhere;white-space:normal;transition:background .18s,box-shadow .18s}
 .wi-workspace .wi-download:hover{background:#3778df;box-shadow:0 4px 16px #2b67d344}
 .wi-workspace .wi-redaction-canvas,.wi-workspace .wi-signature{border-radius:10px;max-width:100%;height:auto}
-@keyframes wi-tool-in{from{opacity:.85;transform:translateY(4px)}to{opacity:1;transform:none}}
+@keyframes wi-tool-in{from{opacity:.75}to{opacity:1}}
+.wi-workspace #studio-result:not(:has(.wi-page-grid))>.wi-download,.wi-workspace #lab-result>.wi-download{animation:wi-tool-in .2s ease-out}
+.wi-workspace .wi-page-grid{max-width:880px}
+.wi-page-drag-handle{display:flex;align-items:center;gap:8px;min-height:44px;padding:8px;border:1px solid #485d80;border-radius:8px;cursor:grab;user-select:none;touch-action:pan-y}
+.wi-page-drag-handle::before{content:'⋮⋮';color:#b6c8ee;letter-spacing:-.16em;font-size:1.15rem}
+.wi-page-tile[data-drag-over=true]{outline:2px solid #a9c5ff;outline-offset:2px}
 @media(min-width:840px){.wi-workspace #lab-fields,.wi-workspace #studio-fields{grid-template-columns:repeat(2,minmax(0,1fr))!important}.wi-workspace #lab-fields>label:has(input[type=file]),.wi-workspace #studio-fields>label:has(input[type=file]),.wi-workspace #studio-fields>details,.wi-workspace #studio-fields>.wi-models,.wi-workspace #lab-fields>label:has(textarea),.wi-workspace #studio-fields>label:has(textarea),.wi-workspace #studio-fields>p{grid-column:1/-1}.wi-workspace #studio-fields:has(#second)>label:has(input[type=file]){grid-column:auto}}
 @media(max-width:600px){body[data-route^="strumenti/"] main.wrap,body[data-route^="en/tools/"] main.wrap{width:calc(100% - 24px)}.wi-workspace{padding:14px;gap:14px;border-radius:17px;margin:12px 0}.wi-workspace>label:first-child{padding:12px}.wi-local-form .wi-file-zone{padding:12px;gap:8px}.wi-local-form input:not([type=file]):not([type=checkbox]):not([type=radio]),.wi-local-form select,.wi-local-form textarea{font-size:16px}.wi-workspace #studio-run,.wi-workspace .wi-lab-actions button,.wi-workspace .wi-download{width:100%}.wi-workspace .wi-lab-actions{display:grid;grid-template-columns:minmax(0,1fr)}.wi-workspace .wi-page-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.wi-workspace .wi-page-tile{padding:8px}.wi-workspace .wi-page-thumb{height:clamp(105px,38vw,180px)}.wi-workspace #studio-result:not(:empty),.wi-workspace #lab-result:not(:empty){padding:10px}}
 @media(max-width:360px){.wi-workspace .wi-page-grid{grid-template-columns:minmax(0,1fr)}}
