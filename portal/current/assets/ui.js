@@ -73,7 +73,7 @@ setTimeout(dismiss,2450);
  }
 })();
 
-/* Preview one local file per input, with explicit PDF rendering and bounded thumbnails. */
+/* Preview one local file per input; bounded raster and first-page PDF thumbnails. */
 (()=>{
  const route=document.body.dataset.route||'';
  if(!/^(strumenti\/|en\/tools\/)/.test(route))return;
@@ -101,6 +101,25 @@ setTimeout(dismiss,2450);
      visual.textContent=isPDF?'PDF':isImage?'IMG':ext;
      const detail=(files.length>1?(en?'First of ':'Primo di ')+files.length+' · ':'')+fmt(total)+(files.length>1?(en?' total':' totali'):'');
      meta.textContent=detail;
+     // PDF preview is independent of the main engine, cancellable, and local.
+     if(isPDF){
+      if(file.size>4*1024*1024||!file.size)return;
+      let local=null;
+      try{
+       const pdf=await import('/assets/vendor/pdf.mjs');
+       if(token!==version||!input.isConnected)return;
+       const data=new Uint8Array(await file.arrayBuffer());if(token!==version||!input.isConnected)return;
+       pdf.GlobalWorkerOptions.workerSrc='/assets/vendor/pdf.worker.mjs';
+       local=pdf.getDocument({data,isEvalSupported:false,maxImageSize:4000000,stopAtErrors:true});task=local;
+       const doc=await local.promise;if(token!==version||!input.isConnected)return;
+       const page=await doc.getPage(1),v=page.getViewport({scale:1}),s=Math.min(1,112/Math.max(v.width,v.height)),vp=page.getViewport({scale:s});
+       const c=document.createElement('canvas');c.width=Math.max(1,Math.ceil(vp.width));c.height=Math.max(1,Math.ceil(vp.height));
+       await page.render({canvasContext:c.getContext('2d',{alpha:false}),viewport:vp,background:'#fff'}).promise;
+       if(token!==version||!input.isConnected)return;
+       visual.replaceChildren(c);visual.dataset.kind='pdf';meta.textContent=detail+' · '+doc.numPages+(en?' pages':' pagine');
+      }catch{if(token===version)visual.textContent='PDF'}finally{if(local&&task===local){task=null;await local.destroy().catch(()=>{})}}
+      return;
+     }
      // Small raster files only; do not activate SVG/HTML or HEIC decoders for a thumbnail.
      if(!isImage||file.size>8*1024*1024||!file.size||typeof createImageBitmap!=='function')return;
      try{
@@ -119,6 +138,7 @@ setTimeout(dismiss,2450);
    }
   };
   enhance();new MutationObserver(enhance).observe(form,{childList:true,subtree:true});
+  form.addEventListener('submit',()=>{for(const [input,job] of jobs)if(form.contains(input))job.cancel()},true);
   form.addEventListener('reset',()=>queueMicrotask(()=>{for(const input of form.querySelectorAll('input[type=file]'))input.dispatchEvent(new Event('change'))}));
  }
  addEventListener('pagehide',()=>{for(const job of jobs.values())job.cancel()});
@@ -137,7 +157,7 @@ setTimeout(dismiss,2450);
    const d=e.detail||{};if(d.state==='reset'){reset();return}
    panel.hidden=false;panel.dataset.state=d.state||'running';
    if(d.state==='error'){label.textContent='Elaborazione non completata';count.textContent='';bar.removeAttribute('value');return}
-   if(d.state==='done'){label.textContent='Operazione completata';count.textContent='100%';bar.value=100;return}
+   if(d.state==='done'){label.textContent=d.label||'Operazione completata';count.textContent='100%';bar.value=100;return}
    label.textContent=d.label||'Elaborazione in corso';
    if(Number.isFinite(d.done)&&Number.isFinite(d.total)&&d.total>0&&d.done>=0&&d.done<=d.total){
     const percent=Math.round(d.done/d.total*100);count.textContent=d.done+' / '+d.total+' · '+percent+'% fase';bar.value=percent;
