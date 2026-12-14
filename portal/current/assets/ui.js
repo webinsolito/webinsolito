@@ -30,3 +30,45 @@ setTimeout(dismiss,2450);
 })();
 
 (()=>{if(document.documentElement.lang!=='it')return;const key='wi-favorites-v1';function read(){try{const a=JSON.parse(localStorage.getItem(key)||'[]');return Array.isArray(a)?a.filter(x=>x&&typeof x.path==='string'&&/^\/(guide|strumenti|software)\//.test(x.path)&&!x.path.startsWith('//')&&typeof x.title==='string'):[]}catch{return []}}function write(a){localStorage.setItem(key,JSON.stringify(a.slice(0,100)))}const path=location.pathname+location.search;const nav=document.querySelector('.head nav');if(nav&&!nav.querySelector('[href="/preferiti/"]')){const a=document.createElement('a');a.href='/preferiti/';a.textContent='Preferiti';nav.append(a);const m=document.querySelector('.wi-phone-links');if(m)m.append(a.cloneNode(true))}if(/^\/(guide|strumenti|software)\/.+/.test(location.pathname)){const h=document.querySelector('main h1');if(h){const b=document.createElement('button');b.type='button';b.className='wi-fav-action';function show(){const on=read().some(x=>x.path===path);b.textContent=on?'★ Salvato nei preferiti':'☆ Salva nei preferiti';b.setAttribute('aria-pressed',String(on))}b.onclick=()=>{try{const a=read();write(a.some(x=>x.path===path)?a.filter(x=>x.path!==path):[{path,title:h.textContent.trim()},...a]);show()}catch{b.textContent='Archivio locale non disponibile'}};show();h.after(b)}}const list=document.querySelector('#wi-favorites-list');if(list){function render(){list.replaceChildren();const a=read();if(!a.length){list.textContent='Nessun preferito salvato.';return}for(const item of a){const row=document.createElement('div'),link=document.createElement('a'),b=document.createElement('button');row.className='wi-extra-card';link.href=item.path;link.textContent=item.title;b.type='button';b.textContent='Rimuovi';b.onclick=()=>{try{write(read().filter(x=>x.path!==item.path));render()}catch{b.textContent='Rimozione non riuscita'}};row.append(link,b);list.append(row)}}render()}const f=document.querySelector('#wi-universal-search');if(f){const input=document.querySelector('#wi-query'),results=document.querySelector('#wi-search-list');const normalize=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');const synonyms={foto:'immagini iphone icloud jpeg',sparite:'perdere sincronizza recuperare',grande:'comprimi spazio ridimensiona',unire:'unisci combina',dividere:'dividi estrai',truffa:'sospetto falso sicurezza',lento:'prestazioni avvio windows',testo:'ocr estrai documento',scansione:'ocr pdf immagini'};async function search(){results.textContent='Ricerca…';try{const r=await fetch('/search-index.json');if(!r.ok)throw Error();const data=await r.json();let terms=normalize(input.value).match(/[a-z0-9]+/g)||[];terms=terms.filter(t=>t.length>2&&!['come','con','per','una','del','della','che','non','nel'].includes(t));const score=x=>{const s=normalize(x.title+' '+x.desc+' '+x.href);return terms.reduce((n,t)=>n+(s.includes(t)?5:0)+(synonyms[t]||'').split(' ').filter(k=>k&&s.includes(k)).length,0)};const items=data.map(x=>[x,score(x)]).filter(x=>x[1]>0||!terms.length).sort((a,b)=>b[1]-a[1]).slice(0,24);results.replaceChildren();if(!items.length){results.textContent='Nessun risultato. Prova con altre parole.';return}for(const [x] of items){const a=document.createElement('a'),t=document.createElement('strong'),p=document.createElement('p');a.href=x.href;a.className='wi-extra-card';t.textContent=x.title;p.textContent=x.desc;a.append(t,p);results.append(a)}}catch{results.textContent='Ricerca non disponibile.'}}f.onsubmit=e=>{e.preventDefault();search()};input.value=new URLSearchParams(location.search).get('q')||'';search()}})();
+
+/* Local file drop enhancement. Native file inputs remain visible and keyboard accessible. */
+(()=>{
+ const route=document.body.dataset.route||'';
+ if(!/^(strumenti\/|en\/tools\/)/.test(route))return;
+ const en=document.documentElement.lang==='en';
+ const messages=en?{hint:'Choose files or drop them here. Files stay on this device.',none:'No files selected.',single:'Choose one file only.',type:'Unsupported file type.',large:'A file exceeds 50 MB.',busy:'Wait for the current operation to finish.',fallback:'Use the file picker on this device.',count:n=>n+' files selected',more:n=>'+'+n+' more'}:{hint:'Scegli i file o trascinali qui. Restano sul tuo dispositivo.',none:'Nessun file selezionato.',single:'Seleziona un solo file.',type:'Formato file non supportato.',large:'Un file supera 50 MB.',busy:'Attendi il termine dell’elaborazione.',fallback:'Usa il selettore file del dispositivo.',count:n=>n+' file selezionati',more:n=>'+'+n+' altri'};
+ let seq=0;
+ const matches=(file,accept)=>!accept||accept.split(',').some(raw=>{const t=raw.trim().toLowerCase(),name=file.name.toLowerCase(),mime=file.type.toLowerCase();return t==='*/*'||(t.startsWith('.')?name.endsWith(t):t.endsWith('/*')?mime.startsWith(t.slice(0,-1)):mime===t||(t==='application/pdf'&&!mime&&name.endsWith('.pdf')))});
+ const format=n=>n<1024?n+' B':n<1048576?(n/1024).toFixed(1)+' KB':(n/1048576).toFixed(1)+' MB';
+ for(const form of document.querySelectorAll('form.wi-local-form')){
+  const enhance=()=>{
+   for(const input of form.querySelectorAll('input[type=file]')){
+    if(input.dataset.wiEnhanced)continue;
+    const zone=input.closest('label');if(!zone)continue;
+    input.dataset.wiEnhanced='true';zone.classList.add('wi-file-zone');
+    const hint=document.createElement('span'),summary=document.createElement('span');hint.className='wi-file-hint';summary.className='wi-file-summary';
+    hint.id='wi-file-hint-'+(++seq);hint.textContent=messages.hint;summary.setAttribute('role','status');
+    input.setAttribute('aria-describedby',[input.getAttribute('aria-describedby'),hint.id].filter(Boolean).join(' '));
+    zone.append(hint,summary);
+    const update=()=>{const files=Array.from(input.files||[]);zone.dataset.selected=String(files.length>0);delete zone.dataset.error;summary.textContent=files.length?[messages.count(files.length),...files.slice(0,3).map(f=>f.name+' · '+format(f.size)),...(files.length>3?[messages.more(files.length-3)]:[])].join('\n'):messages.none};
+    const reject=msg=>{zone.dataset.error='true';summary.textContent=msg};
+    const busy=()=>input.disabled||Boolean(form.querySelector('button[type=submit]:disabled'));
+    input.addEventListener('change',update);
+    zone.addEventListener('dragover',e=>{if(!Array.from(e.dataTransfer?.types||[]).includes('Files'))return;e.preventDefault();e.dataTransfer.dropEffect=busy()?'none':'copy';if(!busy())zone.dataset.drag='true'});
+    zone.addEventListener('dragleave',e=>{if(!zone.contains(e.relatedTarget))delete zone.dataset.drag});
+    zone.addEventListener('drop',e=>{
+     if(!e.dataTransfer?.files?.length)return;e.preventDefault();delete zone.dataset.drag;
+     if(busy())return reject(messages.busy);
+     const files=Array.from(e.dataTransfer.files);
+     if(!input.multiple&&files.length!==1)return reject(messages.single);
+     if(files.some(f=>!matches(f,input.accept)))return reject(messages.type);
+     if(form.classList.contains('wi-workspace')&&files.some(f=>f.size>50*1024*1024))return reject(messages.large);
+     try{const dt=new DataTransfer();files.forEach(f=>dt.items.add(f));input.files=dt.files;input.dispatchEvent(new Event('input',{bubbles:true}));input.dispatchEvent(new Event('change',{bubbles:true}))}catch{reject(messages.fallback)}
+    });
+    input.form?.addEventListener('reset',()=>queueMicrotask(()=>{if(input.isConnected)update()}),{once:true});
+    update();
+   }
+  };
+  enhance();new MutationObserver(enhance).observe(form,{childList:true,subtree:true});
+ }
+})();

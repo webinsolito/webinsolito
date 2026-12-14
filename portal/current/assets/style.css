@@ -197,3 +197,41 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 #studio input[type=file]{font-size:.875rem}
 #studio .wi-download{max-width:100%;white-space:normal;overflow-wrap:anywhere}
 #studio button,#studio output{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+
+/* Tool workspace: responsive, native keyboard/file controls and restrained motion. */
+body[data-route^="strumenti/"] main.wrap,body[data-route^="en/tools/"] main.wrap{width:min(1200px,calc(100% - 48px))}
+.wi-local-form,.wi-workspace{min-width:0;width:100%;grid-template-columns:minmax(0,1fr)}
+.wi-workspace{max-width:1120px;padding:clamp(18px,3vw,34px);gap:20px;border-radius:22px;background:linear-gradient(160deg,#1d293b 0%,var(--surface) 44%);box-shadow:0 18px 48px #080d1855}
+.wi-workspace>*,.wi-local-form>*,#lab-fields>*,#studio-fields>*{min-width:0;max-width:100%}
+.wi-workspace>label:first-child{padding:14px 16px;border:1px solid #526686;border-radius:14px;background:#101a2b}
+.wi-workspace #lab-desc,.wi-workspace #studio-desc{color:var(--muted);font-size:.95rem;line-height:1.55;padding:0 2px}
+.wi-workspace #lab-fields,#studio #studio-fields{gap:16px;grid-template-columns:minmax(0,1fr)}
+.wi-local-form label{font-weight:600;gap:8px;min-width:0}
+.wi-local-form input:not([type=checkbox]):not([type=radio]),.wi-local-form select,.wi-local-form textarea{width:100%;min-width:0;border-radius:12px;padding:12px 14px;background:#101827;font-weight:400}
+.wi-local-form label:has(input[type=checkbox]),.wi-local-form label:has(input[type=radio]){display:flex;align-items:center;gap:10px}
+.wi-local-form input[type=checkbox],.wi-local-form input[type=radio]{flex:none;width:20px;height:20px;min-height:20px;accent-color:#779aff}
+.wi-local-form .wi-file-zone{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;padding:18px;border:1px dashed #8298be;border-radius:16px;background:#101a2c;transition:background .18s,border-color .18s,box-shadow .18s;overflow-wrap:anywhere;cursor:default}
+.wi-local-form .wi-file-zone:focus-within,.wi-local-form .wi-file-zone[data-drag="true"]{border-color:#b1c6ff;background:#25395c;box-shadow:0 0 0 3px #739bff35}
+.wi-local-form .wi-file-zone[data-selected="true"]{border-style:solid;border-color:#629a90}
+.wi-local-form .wi-file-zone input[type=file]{padding:6px;border:0;background:transparent;min-height:48px;max-width:100%;font-size:.85rem;cursor:pointer}
+.wi-file-zone input::file-selector-button{border:1px solid #7899df;border-radius:10px;background:#294a87;color:white;font:600 .88rem/1.3 var(--font);padding:11px 14px;margin:0 10px 0 0;cursor:pointer;min-height:44px}
+.wi-file-zone input::file-selector-button:hover{background:#3861a7}
+.wi-file-zone .wi-file-hint,.wi-file-zone .wi-file-summary{font-size:.82rem;line-height:1.45;font-weight:400;color:#b9c9e5}
+.wi-file-zone .wi-file-summary{color:#bbebdc;white-space:pre-line}
+.wi-file-zone[data-error="true"] .wi-file-summary{color:#ffb5ad}
+.wi-workspace .primary,.wi-workspace .secondary,.wi-workspace button:not(.wi-fav-action){min-height:46px;max-width:100%;border-radius:11px;white-space:normal;overflow-wrap:anywhere;transition:background .16s,border-color .16s,box-shadow .16s}
+.wi-workspace .primary{padding:13px 22px;font-weight:700}
+.wi-workspace #studio-run{justify-self:start;min-width:min(100%,200px)}
+.wi-workspace output:not(:empty){border:1px solid #506989;background:#101a2b;border-radius:12px;padding:12px 14px;min-height:44px}
+.wi-workspace #studio-result:not(:empty),.wi-workspace #lab-result:not(:empty){padding:clamp(12px,2vw,22px);border:1px solid #3c506f;border-radius:16px;background:#121b2a;min-width:0;overflow-wrap:anywhere;animation:wi-tool-in .2s ease-out}
+.wi-workspace .wi-page-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:14px}
+.wi-workspace .wi-page-tile{background:#1b273b;padding:12px;border-radius:14px}
+.wi-workspace .wi-page-thumb{height:clamp(150px,22vw,250px)}
+.wi-workspace .wi-download{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 18px;background:#2861c8;border:1px solid #719cf0;border-radius:12px;max-width:100%;overflow-wrap:anywhere;white-space:normal;transition:background .18s,box-shadow .18s}
+.wi-workspace .wi-download:hover{background:#3778df;box-shadow:0 4px 16px #2b67d344}
+.wi-workspace .wi-redaction-canvas,.wi-workspace .wi-signature{border-radius:10px;max-width:100%;height:auto}
+@keyframes wi-tool-in{from{opacity:.85;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media(min-width:840px){.wi-workspace #lab-fields,.wi-workspace #studio-fields{grid-template-columns:repeat(2,minmax(0,1fr))!important}.wi-workspace #lab-fields>label:has(input[type=file]),.wi-workspace #studio-fields>label:has(input[type=file]),.wi-workspace #studio-fields>details,.wi-workspace #studio-fields>.wi-models,.wi-workspace #lab-fields>label:has(textarea),.wi-workspace #studio-fields>label:has(textarea),.wi-workspace #studio-fields>p{grid-column:1/-1}.wi-workspace #studio-fields:has(#second)>label:has(input[type=file]){grid-column:auto}}
+@media(max-width:600px){body[data-route^="strumenti/"] main.wrap,body[data-route^="en/tools/"] main.wrap{width:calc(100% - 24px)}.wi-workspace{padding:14px;gap:14px;border-radius:17px;margin:12px 0}.wi-workspace>label:first-child{padding:12px}.wi-local-form .wi-file-zone{padding:12px;gap:8px}.wi-local-form input:not([type=file]):not([type=checkbox]):not([type=radio]),.wi-local-form select,.wi-local-form textarea{font-size:16px}.wi-workspace #studio-run,.wi-workspace .wi-lab-actions button,.wi-workspace .wi-download{width:100%}.wi-workspace .wi-lab-actions{display:grid;grid-template-columns:minmax(0,1fr)}.wi-workspace .wi-page-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.wi-workspace .wi-page-tile{padding:8px}.wi-workspace .wi-page-thumb{height:clamp(105px,38vw,180px)}.wi-workspace #studio-result:not(:empty),.wi-workspace #lab-result:not(:empty){padding:10px}}
+@media(max-width:360px){.wi-workspace .wi-page-grid{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.wi-workspace *,.wi-local-form *{animation:none!important;transition:none!important}}
