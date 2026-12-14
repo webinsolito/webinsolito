@@ -34,6 +34,7 @@ on:
       - candidate/portal-photo-tonal-guide68-20261214
       - candidate/portal-glare-review-guide68-20261214
       - candidate/portal-glare-review-guide69-20261214
+      - candidate/portal-heic-stream-guide69-20261214
     paths:
       - 'portal/**'
       - '.github/workflows/portal-photo-candidate-qa.yml'
@@ -111,6 +112,18 @@ jobs:
         run: |
           git fetch --no-tags --depth=1 origin ad29c94504164b119326ef910cef669645cd2eb2
           git diff --exit-code FETCH_HEAD HEAD -- portal/current/guide portal/current/en/guides portal/current/search-index.json portal/current/sitemap.xml
+      - name: Preserve homepage, guide 69, backups and updater services
+        if: github.ref_name == 'candidate/portal-heic-stream-guide69-20261214'
+        run: |
+          git fetch --no-tags --depth=1 origin affa1e4ef4ff66a3d282722c18325ff0cc179e81
+          git diff --name-only FETCH_HEAD HEAD | while IFS= read -r path; do
+            case "$path" in
+              .github/workflows/portal-photo-candidate-qa.yml|portal/current/studio-source.js|portal/current/browser-test.mjs) ;;
+              *) echo "Unexpected changed path: $path"; exit 1 ;;
+            esac
+          done
+          node --check portal/current/studio-source.js
+          node --check portal/current/browser-test.mjs
       - name: Photo geometry regression
         # Verify exact byte preservation for losslessly compressed page streams.
         # Verify the extended visual comparison report with cumulative regressions.
