@@ -16,7 +16,7 @@ async function download(click){
   return new Uint8Array(await fs.readFile(await dl.path()));
 }
 try{
-  for(const path of ['/offline-manifest.json','/offline-manifest.json/','/assets/offline.js','/sw.js']){
+  for(const path of ['/offline-manifest.json','/assets/offline.js','/sw.js','/assets/studio.js','/assets/lab.js','/public/offline-manifest.json','/public/assets/studio.js','/browser-verification.json']){
     for(const prepare of [false,true]){
       try{
         const r=await fetch(base+path,{headers:prepare?{'X-WI-Offline-Prepare':'1'}:{},redirect:'follow'});
