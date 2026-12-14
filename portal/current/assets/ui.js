@@ -72,3 +72,78 @@ setTimeout(dismiss,2450);
   enhance();new MutationObserver(enhance).observe(form,{childList:true,subtree:true});
  }
 })();
+
+/* Preview one local file per input, with explicit PDF rendering and bounded thumbnails. */
+(()=>{
+ const route=document.body.dataset.route||'';
+ if(!/^(strumenti\/|en\/tools\/)/.test(route))return;
+ const en=document.documentElement.lang==='en';
+ const jobs=new Map();
+ for(const form of document.querySelectorAll('form.wi-local-form')){
+  const enhance=()=>{
+   for(const [input,job] of jobs)if(!input.isConnected){job.cancel();jobs.delete(input)}
+   for(const input of form.querySelectorAll('input[type=file]')){
+    if(jobs.has(input))continue;
+    const zone=input.closest('label');if(!zone)continue;
+    const preview=document.createElement('span');preview.className='wi-file-preview';preview.hidden=true;
+    const visual=document.createElement('span');visual.className='wi-preview-visual';visual.setAttribute('aria-hidden','true');
+    const info=document.createElement('span');info.className='wi-preview-info';
+    const name=document.createElement('strong'),meta=document.createElement('span');info.append(name,meta);preview.append(visual,info);zone.append(preview);
+    let version=0,task=null,bitmap=null;
+    const cancel=()=>{version++;if(task){task.destroy().catch(()=>{});task=null}if(bitmap){bitmap.close();bitmap=null}};
+    const fmt=n=>n<1024?n+' B':n<1048576?(n/1024).toFixed(1)+' KB':(n/1048576).toFixed(1)+' MB';
+    const update=async()=>{
+     cancel();const token=version;const files=Array.from(input.files||[]),file=files[0];visual.replaceChildren();if(!file){preview.hidden=true;return}
+     preview.hidden=false;name.textContent=file.name;const total=files.reduce((n,f)=>n+f.size,0);
+     const isPDF=file.type==='application/pdf'||/\.pdf$/i.test(file.name);
+     const isImage=/^image\/(?:jpeg|png|webp|gif|bmp)$/.test(file.type)||/\.(?:jpe?g|png|webp|gif|bmp)$/i.test(file.name);
+     const ext=(file.name.split('.').pop()||'FILE').toUpperCase().slice(0,5);
+     visual.textContent=isPDF?'PDF':isImage?'IMG':ext;
+     const detail=(files.length>1?(en?'First of ':'Primo di ')+files.length+' · ':'')+fmt(total)+(files.length>1?(en?' total':' totali'):'');
+     meta.textContent=detail;
+     // Small raster files only; do not activate SVG/HTML or HEIC decoders for a thumbnail.
+     if(!isImage||file.size>8*1024*1024||!file.size||typeof createImageBitmap!=='function')return;
+     try{
+      const image=await createImageBitmap(file,{resizeWidth:112,resizeQuality:'medium'});
+      if(token!==version||!input.isConnected){image.close();return}
+      bitmap=image;
+      const c=document.createElement('canvas'),s=Math.min(1,112/Math.max(image.width,image.height));
+      c.width=Math.max(1,Math.round(image.width*s));c.height=Math.max(1,Math.round(image.height*s));
+      c.getContext('2d').drawImage(image,0,0,c.width,c.height);visual.replaceChildren(c);visual.dataset.kind='image';image.close();bitmap=null;
+     }catch{if(token===version)visual.textContent='IMG'}
+    };
+    jobs.set(input,{cancel});
+    input.addEventListener('change',()=>{delete visual.dataset.kind;void update()});
+    // Native reset clears file lists; programmatic field replacement is handled by the observer.
+    update();
+   }
+  };
+  enhance();new MutationObserver(enhance).observe(form,{childList:true,subtree:true});
+  form.addEventListener('reset',()=>queueMicrotask(()=>{for(const input of form.querySelectorAll('input[type=file]'))input.dispatchEvent(new Event('change'))}));
+ }
+ addEventListener('pagehide',()=>{for(const job of jobs.values())job.cancel()});
+})();
+
+/* Progress events are emitted by the engines, not estimated by timers. */
+(()=>{
+ for(const form of document.querySelectorAll('form.wi-workspace')){
+  const status=form.querySelector('output[role=status]');if(!status)continue;
+  const panel=document.createElement('div');panel.className='wi-operation-progress';panel.hidden=true;
+  const row=document.createElement('div');row.className='wi-progress-heading';
+  const label=document.createElement('span'),count=document.createElement('strong');row.append(label,count);
+  const bar=document.createElement('progress');bar.max=100;bar.setAttribute('aria-label','Avanzamento elaborazione');panel.append(row,bar);status.before(panel);
+  const reset=()=>{panel.hidden=true;delete panel.dataset.state;bar.removeAttribute('value');label.textContent='';count.textContent=''};
+  form.addEventListener('wi-progress',e=>{
+   const d=e.detail||{};if(d.state==='reset'){reset();return}
+   panel.hidden=false;panel.dataset.state=d.state||'running';
+   if(d.state==='error'){label.textContent='Elaborazione non completata';count.textContent='';bar.removeAttribute('value');return}
+   if(d.state==='done'){label.textContent='Operazione completata';count.textContent='100%';bar.value=100;return}
+   label.textContent=d.label||'Elaborazione in corso';
+   if(Number.isFinite(d.done)&&Number.isFinite(d.total)&&d.total>0&&d.done>=0&&d.done<=d.total){
+    const percent=Math.round(d.done/d.total*100);count.textContent=d.done+' / '+d.total+' · '+percent+'% fase';bar.value=percent;
+   }else{count.textContent='';bar.removeAttribute('value')}
+  });
+  form.addEventListener('change',e=>{if(e.target.matches('#op,#studio-op'))reset()});
+  form.querySelector('#reset-lab')?.addEventListener('click',reset);
+ }
+})();
