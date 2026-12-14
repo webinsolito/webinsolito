@@ -313,7 +313,7 @@ setTimeout(dismiss,2450);
  const sections=[...new Set(cards.map(a=>a.closest('section')).filter(Boolean))];
  function apply(){
   const terms=norm(input.value).match(/[a-z0-9]+/g)||[];let found=0;
-  for(const e of entries){const hit=(category==='all'||category===e.cat)&&terms.every(t=>e.txt.includes(t)||(aliases[t]||'').split(' ').some(k=>k&&e.txt.includes(k)));e.a.hidden=!hit;if(hit)found++}
+  for(const e of entries){const words=new Set(e.txt.match(/[a-z0-9]+/g)||[]);const hit=(category==='all'||category===e.cat)&&terms.every(t=>e.txt.includes(t)||(aliases[t]||'').split(' ').some(k=>k&&words.has(k)));e.a.hidden=!hit;if(hit)found++}
   for(const s of sections)s.hidden=!cards.some(a=>s.contains(a)&&!a.hidden);
   for(const b of controls)b.setAttribute('aria-pressed',String(b.dataset.toolCategory===category));
   status.textContent=found?lang.count(found):lang.none;reset.hidden=category==='all'&&!input.value;
