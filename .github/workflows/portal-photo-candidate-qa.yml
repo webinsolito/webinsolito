@@ -33,6 +33,7 @@ on:
       - candidate/portal-photo-tonal-guide67-20261214
       - candidate/portal-photo-tonal-guide68-20261214
       - candidate/portal-glare-review-guide68-20261214
+      - candidate/portal-glare-review-guide69-20261214
     paths:
       - 'portal/**'
       - '.github/workflows/portal-photo-candidate-qa.yml'
@@ -104,6 +105,11 @@ jobs:
         if: github.ref_name == 'candidate/portal-photo-tonal-guide68-20261214' || github.ref_name == 'candidate/portal-glare-review-guide68-20261214'
         run: |
           git fetch --no-tags --depth=1 origin 391f082a5f8571ff2249f7696be1aa627df2457c
+          git diff --exit-code FETCH_HEAD HEAD -- portal/current/guide portal/current/en/guides portal/current/search-index.json portal/current/sitemap.xml
+      - name: Preserve guide 69 editorial snapshot
+        if: github.ref_name == 'candidate/portal-glare-review-guide69-20261214'
+        run: |
+          git fetch --no-tags --depth=1 origin ad29c94504164b119326ef910cef669645cd2eb2
           git diff --exit-code FETCH_HEAD HEAD -- portal/current/guide portal/current/en/guides portal/current/search-index.json portal/current/sitemap.xml
       - name: Photo geometry regression
         # Verify exact byte preservation for losslessly compressed page streams.
