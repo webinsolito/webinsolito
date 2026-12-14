@@ -35,6 +35,7 @@ jobs:
           git fetch --no-tags --depth=1 origin e29cded07e777ab7d0c2b63c7784d67d6e6f0ccd
           git diff --exit-code FETCH_HEAD HEAD -- portal/current/guide portal/current/en/guides portal/current/search-index.json portal/current/sitemap.xml
       - name: Photo geometry regression
+        # Verify the updated security assertions with published guide 57.
         # Verify the latest published guide 56 and redaction changes together.
         # Cumulative redaction export and rotated-document checks.
         # Cumulative TIFF streaming regression.
