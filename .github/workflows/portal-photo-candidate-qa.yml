@@ -9,6 +9,10 @@ on:
       - candidate/portal-integrated-smart-form-20261214
       - candidate/portal-metadata-cleanup-20261214
       - candidate/portal-tiff-memory-20261214
+      - candidate/portal-redaction-review-20261214
+      - candidate/portal-integrated-redaction-20261214
+      - candidate/portal-redaction-guide57-20261214
+      - candidate/portal-redaction-guide58-20261214
     paths:
       - 'portal/**'
       - '.github/workflows/portal-photo-candidate-qa.yml'
@@ -27,11 +31,14 @@ jobs:
         with:
           node-version: '22'
       - name: Preserve exact editorial snapshot
-        if: github.ref_name == 'candidate/portal-integrated-smart-form-20261214' || github.ref_name == 'candidate/portal-metadata-cleanup-20261214' || github.ref_name == 'candidate/portal-tiff-memory-20261214'
+        if: github.ref_name == 'candidate/portal-redaction-guide58-20261214'
         run: |
-          git fetch --no-tags --depth=1 origin 82c436b7bbb473541643b3178cd136b730e5bbce
+          git fetch --no-tags --depth=1 origin 1d491fe87b12f0af4e564b9c3cae5f36582d2455
           git diff --exit-code FETCH_HEAD HEAD -- portal/current/guide portal/current/en/guides portal/current/search-index.json portal/current/sitemap.xml
       - name: Photo geometry regression
+        # Verify the updated security assertions with published guide 57.
+        # Verify the latest published guide 56 and redaction changes together.
+        # Cumulative redaction export and rotated-document checks.
         # Cumulative TIFF streaming regression.
         # Cumulative standard metadata cleanup verification.
         # Verify the combined editorial and technical release.
