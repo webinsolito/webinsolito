@@ -4,7 +4,7 @@ import {PDFDocument,degrees,StandardFonts,rgb} from 'pdf-lib';
 import {PDFName,PDFRawStream,PDFRef,PDFDict,PDFArray} from 'pdf-lib';
 import {zipSync,Zip,ZipPassThrough} from 'fflate';
 const $=s=>document.querySelector(s),f=$('#studio'),op=$('#studio-op'),fields=$('#studio-fields'),out=$('#studio-result'),status=$('#studio-status'),run=$('#studio-run');
-const descriptions={"pdf":"Anteprime, riordino, rotazione, eliminazione e salvataggio senza rasterizzazione.","opt":"Riscrittura con object stream, mantenendo testo e contenuti. Il peso può non diminuire. I PDF con possibili firme digitali vengono restituiti senza modifiche.","firma":"Aggiungi testo e una firma grafica a una pagina. Non è una firma digitale certificata.","confronta":"Confronto del testo estratto, non delle immagini.","etichette":"Crea PDF A4 con etichette personalizzate e misure in millimetri.","foto":"Ritaglia con quattro angoli, correggi prospettiva e contrasto, esporta JPEG senza metadati.","tiff":"Converti TIFF in PNG; per più pagine scarica uno ZIP.","moduli":"Compila i campi AcroForm esistenti senza rasterizzare.","visivo":"Confronta le pagine alla stessa scala fisica, anche se hanno dimensioni diverse. Esporta immagini e rapporto CSV delle differenze.","metadati":"Ricostruisci il PDF come immagini, senza metadati, allegati o testo originale.","pulizia":"Rimuovi metadati standard e XMP mantenendo il testo. Non elimina dati nascosti nelle pagine.","heic":"Converti la prima immagine HEIC/HEIF in JPEG o PNG, con motore locale verificato.","heic-multi":"Converti più immagini HEIC in JPEG, modalità sperimentale.","heic-batch":"Converti l’immagine principale di più file HEIC/HEIF in sequenza. Scarica un archivio ZIP JPEG o PNG, senza inviare i file.","pdf-img-opt":"Riduci le immagini JPEG incorporate senza rasterizzare testo e grafica vettoriale. Le immagini speciali e i PDF con possibili firme digitali non vengono modificati."};let resources=[],busy=false,activePdf=null,epoch=0;
+const descriptions={"pdf":"Anteprime, riordino, rotazione, eliminazione e salvataggio senza rasterizzazione.","opt":"Riscrittura con object stream e compressione senza perdita dei flussi di pagina non compressi, mantenendo testo e contenuti. Il peso può non diminuire. I PDF con possibili firme digitali vengono restituiti senza modifiche.","firma":"Aggiungi testo e una firma grafica a una pagina. Non è una firma digitale certificata.","confronta":"Confronto del testo estratto, non delle immagini.","etichette":"Crea PDF A4 con etichette personalizzate e misure in millimetri.","foto":"Ritaglia con quattro angoli, correggi prospettiva e contrasto, esporta JPEG senza metadati.","tiff":"Converti TIFF in PNG; per più pagine scarica uno ZIP.","moduli":"Compila i campi AcroForm esistenti senza rasterizzare.","visivo":"Confronta le pagine alla stessa scala fisica, anche se hanno dimensioni diverse. Esporta immagini e rapporto CSV delle differenze.","metadati":"Ricostruisci il PDF come immagini, senza metadati, allegati o testo originale.","pulizia":"Rimuovi metadati standard e XMP mantenendo il testo. Non elimina dati nascosti nelle pagine.","heic":"Converti la prima immagine HEIC/HEIF in JPEG o PNG, con motore locale verificato.","heic-multi":"Converti più immagini HEIC in JPEG, modalità sperimentale.","heic-batch":"Converti l’immagine principale di più file HEIC/HEIF in sequenza. Scarica un archivio ZIP JPEG o PNG, senza inviare i file.","pdf-img-opt":"Riduci le immagini JPEG incorporate senza rasterizzare testo e grafica vettoriale. Le immagini speciali e i PDF con possibili firme digitali non vengono modificati."};let resources=[],busy=false,activePdf=null,epoch=0;
 function note(s){status.textContent=s}
 function clean(){epoch++;for(const u of resources)URL.revokeObjectURL(u);resources=[];if(activePdf){activePdf.destroy().catch(()=>{});activePdf=null}for(const c of out.querySelectorAll('canvas'))c.width=c.height=1;out.replaceChildren();note('')}
 function el(tag,txt){let e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;return e}
@@ -30,12 +30,39 @@ function hasSignatureMarkers(d){
   return false;
 }
 function originalPDF(file,reason){download(file,'originale-non-modificato.pdf');note(reason+' Restituito il file originale.')}
+function compressPageStreamsLossless(d){
+  const key=PDFName.of,ctx=d.context,refs=new Map();
+  // Only actual page content streams; never touch images, attachments or special stream dictionaries.
+  for(const p of d.getPages()){
+    const raw=p.node.get(key('Contents'));
+    if(!raw)continue;
+    const value=raw instanceof PDFRef?ctx.lookup(raw):raw;
+    if(value instanceof PDFArray){for(const r of value.asArray())if(r instanceof PDFRef)refs.set(String(r),r)}
+    else if(raw instanceof PDFRef&&value instanceof PDFRawStream)refs.set(String(raw),raw);
+  }
+  let changed=0,saved=0,budget=0;
+  for(const ref of refs.values()){
+    const obj=ctx.lookup(ref);
+    if(!(obj instanceof PDFRawStream)||obj.dict.keys().some(k=>String(k)!=='/Length'))continue;
+    const bytes=obj.getContents();
+    if(bytes.length<128||bytes.length>8*1024*1024||budget+bytes.length>32*1024*1024)continue;
+    budget+=bytes.length;
+    const replacement=ctx.flateStream(bytes);
+    // Compare actual encoded bytes and allow room for the new filter dictionary.
+    const delta=bytes.length-replacement.getContents().length;
+    if(delta<=64)continue;
+    ctx.assign(ref,replacement);changed++;saved+=delta;
+  }
+  return {changed,saved};
+}
 async function optimizeStructure(file){
   const d=await doc(file);
   if(hasSignatureMarkers(d)){originalPDF(file,'Possibile firma digitale o certificazione: nessuna modifica.');return}
+  const r=compressPageStreamsLossless(d);
   const b=await d.save({useObjectStreams:true});
   if(b.length>=file.size){originalPDF(file,'Nessuna riduzione finale.');return}
-  download(new Blob([b],{type:'application/pdf'}),'ottimizzato.pdf');note('Originale '+file.size+' byte; risultato '+b.length+' byte.');
+  download(new Blob([b],{type:'application/pdf'}),'ottimizzato.pdf');
+  note(r.changed+' flussi di pagina compressi senza perdita. Originale '+file.size+' byte; risultato '+b.length+' byte. Testo e vettori conservati.');
 }
 function selected(id='file'){const x=$('#'+id).files[0];if(!x||x.size>50*1024*1024)throw Error('File mancante o oltre 50 MB.');return x}
 async function doc(file){const d=await PDFDocument.load(await file.arrayBuffer(),{updateMetadata:false});if(d.getPageCount()>30)throw Error('Massimo 30 pagine.');return d}
