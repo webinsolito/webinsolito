@@ -329,3 +329,38 @@ main.wrap>.section{padding-block:clamp(20px,3vw,36px)}.sectionhead h2,main.wrap>
 .wi-viewer-sync{display:inline-flex!important;align-items:center;gap:8px;min-height:44px;cursor:pointer}.wi-viewer-sync input{width:20px;height:20px;accent-color:#a8c3ff}
 .wi-preview-file-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:8px;width:100%;padding:0;list-style:none;margin:0}.wi-preview-file-list li{min-width:0;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;padding:8px;border:1px solid #3b4c66;background:#172234;border-radius:10px}.wi-preview-file-list button{min-width:0;overflow-wrap:anywhere;white-space:normal;text-align:left;justify-content:flex-start}.wi-preview-file-list span{font-size:.8rem;color:#c0d0e6;white-space:nowrap;font-variant-numeric:tabular-nums}
 @media(max-width:700px){.wi-preview-file-list{grid-template-columns:minmax(0,1fr)}}
+
+
+/* Portal visual refinement: shared identity, compact home and accessible interaction. */
+:root{--wi-polish-border:#3e5069;--wi-polish-panel:#182538;--wi-polish-text:#eaf1ff;--wi-polish-muted:#b8c8dd}
+@media screen{
+ body{font-family:'WebInsolito Inter',system-ui,-apple-system,'Segoe UI',sans-serif}
+ .header{background:#121c2c;border-bottom-color:var(--wi-polish-border)}
+ .header .head .brand{font-weight:600;letter-spacing:-.045em}
+ .header .head nav a{border-radius:8px;transition:color .18s ease,background .18s ease}
+ .header .head nav a:hover{color:#eaf1ff}
+ .clean-home .wi-first-step{position:relative;isolation:isolate;background:radial-gradient(ellipse at 92% 8%,#364b70 0%,transparent 55%),linear-gradient(145deg,#1d304b,#162338 66%);border:1px solid #536a8a;box-shadow:0 12px 36px #080f1c38}
+ .clean-home .wi-first-step h1{color:var(--wi-polish-text);letter-spacing:-.055em;font-weight:600;text-wrap:balance}
+ .clean-home .wi-first-step p{color:var(--wi-polish-muted);line-height:1.65}
+ .wi-first-step .wi-kicker{color:#b6ccff;letter-spacing:.085em}
+ .wi-first-step .wi-brand-art{border-radius:24%;border-color:#748bb5}
+ .wi-start-search input{background:#111c2c;border-color:#7890b4;box-shadow:inset 0 1px 3px #0002}
+ .wi-start-search .primary,.toolpanel .primary{background:#b4caff;color:#152039;border-radius:11px}
+ .wi-paths a,.guidecard,.toolcard,.wi-extra-card{background:var(--wi-polish-panel);border-color:var(--wi-polish-border);box-shadow:none}
+ .wi-paths a strong,.guidecard h3,.toolcard h3{color:var(--wi-polish-text);font-weight:600;letter-spacing:-.025em}
+ .wi-paths a span,.guidecard p,.toolcard p{color:var(--wi-polish-muted)}
+ .wi-paths a:hover,.guidecard:hover,.toolcard:hover,.wi-extra-card:hover{background:#22334b;border-color:#9bb8ef;box-shadow:0 8px 22px #080f1c30}
+ .wi-first-options .wi-editorial-cards a{background:#19283b;border-color:var(--wi-polish-border);border-radius:12px;padding:14px 16px}
+ .wi-first-options .wi-editorial-cards a strong{text-decoration:none;line-height:1.45}
+ .wi-first-options .wi-editorial-cards a:hover strong{text-decoration:underline;text-underline-offset:.2em}
+ .clean-home .sectionhead h2{color:var(--wi-polish-text);font-weight:600;letter-spacing:-.035em}
+ .clean-home>.wi-channel{border-radius:20px;margin-top:12px}
+ .article.article-refined{border-color:var(--wi-polish-border);box-shadow:none}
+ .toolpanel{border-color:var(--wi-polish-border);border-radius:16px}
+ .footer{border-top-color:var(--wi-polish-border)}
+ @media(min-width:1000px){.clean-home .wi-first-step{padding:42px 48px}.wi-paths a{min-height:122px}}
+ @media(max-width:700px){.clean-home .wi-first-step{padding:20px 17px}.clean-home .wi-first-step h1{font-size:clamp(1.8rem,7.4vw,2.7rem);text-wrap:initial}.wi-paths a{padding:14px;min-height:104px}.wi-first-options .wi-editorial-cards a{min-height:60px}.clean-home>.wi-channel{border-radius:15px}.wi-start-search input{font-size:16px}}
+ @media(max-width:360px){.wi-first-step .wi-brand-art{width:62px;margin-left:8px}.wi-start-search{gap:6px}.wi-start-search .primary{padding-inline:10px}}
+ @media(prefers-reduced-motion:reduce){.header .head nav a,.wi-paths a,.guidecard,.toolcard,.wi-extra-card{transition:none!important;transform:none!important}}
+ @media(forced-colors:active){.wi-paths a,.guidecard,.toolcard,.wi-extra-card,.wi-first-options .wi-editorial-cards a{border:1px solid CanvasText}}
+}
