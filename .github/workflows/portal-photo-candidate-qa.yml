@@ -29,6 +29,7 @@ on:
       - candidate/portal-design-catalog-guide66-20261214
       - candidate/portal-multi-preview-guide66-20261214
       - candidate/portal-multi-preview-guide67-20261214
+      - candidate/portal-home-focus-guide67-20261214
     paths:
       - 'portal/**'
       - '.github/workflows/portal-photo-candidate-qa.yml'
@@ -92,7 +93,7 @@ jobs:
           git fetch --no-tags --depth=1 origin ca40b530ca12abd9ab5f2fa1983915b38934b417
           git diff --exit-code FETCH_HEAD HEAD -- portal/current/guide portal/current/en/guides portal/current/search-index.json portal/current/sitemap.xml
       - name: Preserve guide 67 editorial snapshot
-        if: github.ref_name == 'candidate/portal-multi-preview-guide67-20261214'
+        if: github.ref_name == 'candidate/portal-multi-preview-guide67-20261214' || github.ref_name == 'candidate/portal-home-focus-guide67-20261214'
         run: |
           git fetch --no-tags --depth=1 origin 58f3935bc1a2817b309ada9cc459b6c00d8db614
           git diff --exit-code FETCH_HEAD HEAD -- portal/current/guide portal/current/en/guides portal/current/search-index.json portal/current/sitemap.xml
