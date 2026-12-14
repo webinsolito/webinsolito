@@ -201,15 +201,19 @@ setTimeout(dismiss,2450);
  const count=()=>Math.max(1,...keys().map(k=>documents[k]?.numPages||1));
  const updateZoom=()=>{zoom=Number(zoomSelect.value)||100;stage.style.setProperty('--wi-viewer-zoom',String(zoom/100))};
  zoomSelect.onchange=updateZoom;
- const scrollFraction=(e,axis)=>{const max=axis==='x'?e.scrollWidth-e.clientWidth:e.scrollHeight-e.clientHeight;return max>1?(axis==='x'?e.scrollLeft:e.scrollTop)/max:0};
+ const expectedScroll=new WeakMap();
+ const scrollFraction=(e,axis)=>{const max=axis==='x'?e.scrollWidth-e.clientWidth:e.scrollHeight-e.clientHeight;return max>1?(axis==='x'?e.scrollLeft:e.scrollTop)/max:null};
  function synchronize(from){
+  const expected=expectedScroll.get(from);expectedScroll.delete(from);
   if(mode!=='compare'||!sync.checked||!from.isConnected)return;
+  if(expected&&Math.abs(from.scrollLeft-expected.x)<=2&&Math.abs(from.scrollTop-expected.y)<=2)return;
   const x=scrollFraction(from,'x'),y=scrollFraction(from,'y');
   for(const other of stage.querySelectorAll('.wi-viewer-scroll')){
    if(other===from)continue;
-   const left=x*Math.max(0,other.scrollWidth-other.clientWidth),top=y*Math.max(0,other.scrollHeight-other.clientHeight);
-   if(Math.abs(other.scrollLeft-left)>2)other.scrollLeft=left;
-   if(Math.abs(other.scrollTop-top)>2)other.scrollTop=top;
+   const left=x===null?other.scrollLeft:x*Math.max(0,other.scrollWidth-other.clientWidth),top=y===null?other.scrollTop:y*Math.max(0,other.scrollHeight-other.clientHeight);
+   if(Math.abs(other.scrollLeft-left)<=2&&Math.abs(other.scrollTop-top)<=2)continue;
+   other.scrollLeft=left;other.scrollTop=top;
+   expectedScroll.set(other,{x:other.scrollLeft,y:other.scrollTop});
   }
  }
  sync.onchange=()=>{if(sync.checked){const first=stage.querySelector('.wi-viewer-scroll');if(first)synchronize(first)}};
@@ -284,7 +288,7 @@ setTimeout(dismiss,2450);
     let controls=fields.querySelector(':scope > .wi-input-preview-actions');
     const choices=[...fields.querySelectorAll('input[type=file]')].flatMap(input=>Array.from(input.files||[],file=>({input,file}))).filter(x=>can(x.file)).slice(0,20);
     if(controls&&choices.length===previous.length&&choices.every((x,i)=>x.input===previous[i].input&&x.file===previous[i].file))return;
-    if(active?.input&&active.choices&&choices.some((x,i)=>x.file!==active.choices[i]?.file)||active?.input&&active.choices&&choices.length!==active.choices.length)dismiss();
+    if(active?.input&&active.choices&&(choices.length!==active.choices.length||choices.some((x,i)=>x.file!==active.choices[i]?.file)))dismiss();
     previous=choices;
     if(!choices.length){controls?.remove();return}
     if(!controls){controls=make('div','wi-input-preview-actions');fields.append(controls)}
