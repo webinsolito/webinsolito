@@ -203,10 +203,10 @@ async function visualCompare(fa,fb){
     b=await view(fb);
     const items={},rows=[],totalPages=Math.max(a.numPages,b.numPages);let changed=0,total=0,encoded=0,firstPreview=null;
     const table=el('table');table.setAttribute('aria-label','Rapporto confronto PDF');
-    const header=el('thead'),hr=el('tr');for(const h of ['Pagina','Esito','Pixel diversi','Differenza %'])hr.append(el('th',h));header.append(hr);table.append(header);
+    const header=el('thead'),hr=el('tr');for(const h of ['Pagina','Esito','Pixel diversi','Differenza %','Area diversa (mm)'])hr.append(el('th',h));header.append(hr);table.append(header);
     const body=el('tbody');table.append(body);
     const wrapper=el('div');wrapper.style.overflowX='auto';wrapper.append(table);
-    const info=el('p','Scala fisica comune · '+resolution+' px · tolleranza '+threshold+'/255');
+    const info=el('p','Scala fisica comune · '+resolution+' px · tolleranza '+threshold+'/255 · area delimitante delle differenze, origine in alto a sinistra. Le coordinate sono stimate alla risoluzione di confronto.');
     for(let i=1;i<=totalPages;i++){
       const pa=i<=a.numPages?await a.getPage(i):null,pb=i<=b.numPages?await b.getPage(i):null;
       const va=pa?.getViewport({scale:1}),vb=pb?.getViewport({scale:1});
@@ -222,20 +222,23 @@ async function visualCompare(fa,fb){
         }
         const x=await pixels(pa,ca),y=await pixels(pb,cb);
         c.width=w;c.height=h;const ctx=c.getContext('2d',{alpha:false}),o=ctx.createImageData(w,h);
-        let n=0;const aw=va?Math.ceil(va.width*scale):0,ah=va?Math.ceil(va.height*scale):0,bw=vb?Math.ceil(vb.width*scale):0,bh=vb?Math.ceil(vb.height*scale):0;
+        let n=0,minX=w,minY=h,maxX=-1,maxY=-1;const aw=va?Math.ceil(va.width*scale):0,ah=va?Math.ceil(va.height*scale):0,bw=vb?Math.ceil(vb.width*scale):0,bh=vb?Math.ceil(vb.height*scale):0;
         const geometry=!!va&&!!vb&&(Math.abs(va.width-vb.width)>.01||Math.abs(va.height-vb.height)>.01);
         for(let py=0;py<h;py++)for(let px=0;px<w;px++){
           const k=(py*w+px)*4,coverageA=px<aw&&py<ah,coverageB=px<bw&&py<bh;
           const diff=coverageA!==coverageB||Math.max(Math.abs(x[k]-y[k]),Math.abs(x[k+1]-y[k+1]),Math.abs(x[k+2]-y[k+2]))>threshold;
-          if(diff){o.data[k]=220;o.data[k+1]=35;o.data[k+2]=60;n++}
+          if(diff){o.data[k]=220;o.data[k+1]=35;o.data[k+2]=60;n++;if(px<minX)minX=px;if(px>maxX)maxX=px;if(py<minY)minY=py;if(py>maxY)maxY=py}
           else{const gray=Math.round(180+(x[k]+x[k+1]+x[k+2])*.29/3);o.data[k]=o.data[k+1]=o.data[k+2]=gray}o.data[k+3]=255;
         }
         ctx.putImageData(o,0,0);
         const different=!!n||geometry||!pa||!pb;
         const label=!pa?'Pagina mancante nel primo PDF':!pb?'Pagina mancante nel secondo PDF':geometry?'Dimensioni diverse':n?'Contenuto diverso':'Nessuna differenza rilevata';
         const pct=(100*n/(w*h)).toFixed(3);
-        rows.push([i,label,n,pct,va?.width??'',va?.height??'',vb?.width??'',vb?.height??'']);
-        const tr=el('tr');for(const val of [i,label,n,pct+'%'])tr.append(el('td',String(val)));body.append(tr);
+        const bounds=n?[minX,minY,maxX-minX+1,maxY-minY+1]:null;
+        const physical=bounds?bounds.map(x=>(x/scale*25.4/72).toFixed(3)):null;
+        rows.push([i,label,n,pct,va?.width??'',va?.height??'',vb?.width??'',vb?.height??'',...(bounds||['','','','']),...(physical||['','','',''])]);
+        const region=physical?'x '+physical[0]+'; y '+physical[1]+'; '+physical[2]+' × '+physical[3]: '—';
+        const tr=el('tr');for(const val of [i,label,n,pct+'%',region])tr.append(el('td',String(val)));body.append(tr);
         if(different){
           changed++;total+=n;const blob=await canvasBlob(c,'image/png');encoded+=blob.size;
           if(encoded>64*1024*1024)throw Error('Rapporto oltre 64 MB. Riduci la risoluzione o dividi il PDF.');
@@ -245,7 +248,7 @@ async function visualCompare(fa,fb){
         note('Confronto pagina '+i+' / '+totalPages);
       }finally{ca.width=ca.height=cb.width=cb.height=c.width=c.height=1;pa?.cleanup();pb?.cleanup()}
     }
-    const csv=['pagina;esito;pixel_diversi;percentuale;larghezza_A_pt;altezza_A_pt;larghezza_B_pt;altezza_B_pt',...rows.map(r=>r.join(';'))].join('\n');
+    const csv=['pagina;esito;pixel_diversi;percentuale;larghezza_A_pt;altezza_A_pt;larghezza_B_pt;altezza_B_pt;x_px;y_px;larghezza_px;altezza_px;x_mm;y_mm;larghezza_mm;altezza_mm',...rows.map(r=>r.join(';'))].join('\n');
     items['rapporto.csv']=new TextEncoder().encode(csv);
     out.append(info,wrapper);if(firstPreview)out.append(firstPreview);
     download(new Blob([zipSync(items,{level:0})],{type:'application/zip'}),'differenze-visive.zip');
