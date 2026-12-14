@@ -18,7 +18,7 @@ try{
   assert.equal(res.status(),200);
   assert.equal(new URL(page.url()).origin,base);
   await page.locator('#offline-go').click();
-  await page.waitForFunction(()=>/Preparazione completata|Preparazione non completata/.test(document.querySelector('#offline-status')?.textContent||''),{},{timeout:180000});
+  await page.locator('#offline-status').filter({hasText:/Preparazione completata|Preparazione non completata/}).waitFor({timeout:180000});
   const status=await page.locator('#offline-status').innerText();console.log('PUBLIC CACHE '+status);
   assert.match(status,/Preparazione completata/);pass('public-offline-preparation');
   const cache=await page.evaluate(async()=>{const r=await fetch('/offline-manifest.json',{cache:'no-store'}),m=await r.json(),p=await (await caches.match('/__wi_offline_active__',{cacheName:'wi-offline-meta-v2'})).json(),c=await caches.open(p.active);return {expected:m.files.length,actual:(await c.keys()).length,bytes:m.files.reduce((a,f)=>a+f.bytes,0),complete:(await Promise.all(m.files.map(f=>c.match(f.url)))).every(Boolean)}});
