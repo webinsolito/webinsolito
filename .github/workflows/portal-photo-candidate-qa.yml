@@ -5,6 +5,8 @@ on:
       - candidate/portal-photo-geometry-20261214
       - candidate/portal-integrated-20261214-heic
       - candidate/portal-label-calibration-20261214
+      - candidate/portal-smart-form-20261214
+      - candidate/portal-integrated-smart-form-20261214
     paths:
       - 'portal/**'
       - '.github/workflows/portal-photo-candidate-qa.yml'
@@ -23,11 +25,12 @@ jobs:
         with:
           node-version: '22'
       - name: Preserve exact editorial snapshot
-        if: github.ref_name == 'candidate/portal-label-calibration-20261214'
+        if: github.ref_name == 'candidate/portal-integrated-smart-form-20261214'
         run: |
-          git fetch --no-tags --depth=1 origin 55e3d66f6a464ea5469772a2633f377a11fdeab3
+          git fetch --no-tags --depth=1 origin 82c436b7bbb473541643b3178cd136b730e5bbce
           git diff --exit-code FETCH_HEAD HEAD -- portal/current/guide portal/current/en/guides portal/current/search-index.json portal/current/sitemap.xml
       - name: Photo geometry regression
+        # Cumulative form and label regression.
         # Keep the existing geometry regression in the cumulative release gate.
         run: node portal/tests/photo-geometry.test.mjs
       - name: Install existing portal dependencies
