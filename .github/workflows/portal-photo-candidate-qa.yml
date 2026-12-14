@@ -35,6 +35,7 @@ on:
       - candidate/portal-glare-review-guide68-20261214
       - candidate/portal-glare-review-guide69-20261214
       - candidate/portal-heic-stream-guide69-20261214
+      - candidate/portal-reconcile-guide69-20261214
     paths:
       - 'portal/**'
       - '.github/workflows/portal-photo-candidate-qa.yml'
@@ -124,6 +125,13 @@ jobs:
           done
           node --check portal/current/studio-source.js
           node --check portal/current/browser-test.mjs
+      - name: Verify reconciled editorial and backup snapshot
+        if: github.ref_name == 'candidate/portal-reconcile-guide69-20261214'
+        run: |
+          git fetch --no-tags --depth=1 origin ad29c94504164b119326ef910cef669645cd2eb2
+          git diff --exit-code FETCH_HEAD HEAD -- portal/current/guide portal/current/en/guides portal/current/search-index.json portal/current/sitemap.xml
+          git fetch --no-tags --depth=1 origin 9d6dbd5d2fa14e81e0597dea93edc977ffbada91
+          git diff --exit-code FETCH_HEAD HEAD -- portal/backups
       - name: Photo geometry regression
         # Verify exact byte preservation for losslessly compressed page streams.
         # Verify the extended visual comparison report with cumulative regressions.
