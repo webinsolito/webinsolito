@@ -51,3 +51,62 @@ export function detectDocumentCorners(data,W,H){
   if(!candidates.length||candidates[1]?.score>candidates[0].score*.65)return null;
   return candidates[0].corners;
 }
+
+/* Conservative document tonal correction. No invented detail, no spatial filtering of ink.
+ * Work in place using one RGBA buffer and bounded tile histograms. */
+export function correctDocumentTone(data,width,height,{shadow=false,contrast=false}={}){
+ if(!Number.isSafeInteger(width)||!Number.isSafeInteger(height)||width<1||height<1||width*height>4000000||data.length!==width*height*4)throw Error('Dimensioni immagine non valide.');
+ const lum=(r,g,b)=>Math.round(.299*r+.587*g+.114*b);
+ const pct=(hist,n,p)=>{let sum=0;for(let i=0;i<256;i++){sum+=hist[i];if(sum>=n*p)return i}return 255};
+ const clamp=(v,l,h)=>Math.max(l,Math.min(h,v));
+ const stats={shadowApplied:false,contrastApplied:false,eligibleTiles:0,tiles:0};
+ if(shadow){
+  const tile=Math.max(24,Math.round(Math.max(width,height)/24)),cols=Math.ceil(width/tile),rows=Math.ceil(height/tile),bg=new Float32Array(cols*rows),valid=new Uint8Array(cols*rows),hist=new Uint32Array(256),papers=new Uint32Array(256);
+  let papersN=0,samplesN=0;
+  for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){
+   hist.fill(0);let n=0,total=0;
+   for(let y=j*tile;y<Math.min(height,(j+1)*tile);y+=3)for(let x=i*tile;x<Math.min(width,(i+1)*tile);x+=3){
+    const k=(y*width+x)*4,r=data[k],g=data[k+1],b=data[k+2],v=lum(r,g,b);total++;
+    if(v>=65&&Math.max(r,g,b)-Math.min(r,g,b)<=35){hist[v]++;papers[v]++;n++;papersN++}
+   }
+   samplesN+=total;const k=j*cols+i;
+   if(n>=Math.max(3,total*.55)){bg[k]=pct(hist,n,.82);valid[k]=1;stats.eligibleTiles++}
+  }
+  stats.tiles=cols*rows;
+  const target=papersN?pct(papers,papersN,.90):0;
+  if(target>=155&&papersN>=samplesN*.58&&stats.eligibleTiles>=stats.tiles*.65){
+   let changed=0;
+   // Missing estimates are neutral rather than guessed from text-heavy tiles.
+   for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){const k=j*cols+i;if(!valid[k])bg[k]=target}
+   for(let y=0;y<height;y++)for(let x=0;x<width;x++){
+    const gx=clamp(x/tile-.5,0,cols-1),gy=clamp(y/tile-.5,0,rows-1),i=Math.floor(gx),j=Math.floor(gy),u=gx-i,v=gy-j,ii=Math.min(cols-1,i+1),jj=Math.min(rows-1,j+1);
+    const paper=bg[j*cols+i]*(1-u)*(1-v)+bg[j*cols+ii]*u*(1-v)+bg[jj*cols+i]*(1-u)*v+bg[jj*cols+ii]*u*v;
+    const k=(y*width+x)*4,r=data[k],g=data[k+1],b=data[k+2],l=lum(r,g,b),max=Math.max(r,g,b),chroma=max-Math.min(r,g,b);
+    // Keep dark text and chromatic marks; lift paper only, never dim highlights.
+    const weight=clamp((l/Math.max(65,paper)-.35)/.50,0,1)*clamp((45-chroma)/30,0,1);
+    const gain=Math.min(1.65,target/Math.max(65,paper));
+    const effective=Math.min(255/Math.max(1,max),1+Math.max(0,gain-1)*weight);
+    if(effective>1.015){for(let c=0;c<3;c++)data[k+c]=Math.round(data[k+c]*effective);changed++}
+   }
+   stats.shadowApplied=changed>0;
+  }
+ }
+ if(contrast){
+  const hist=new Uint32Array(256);let n=0;
+  for(let k=0;k<data.length;k+=16){hist[lum(data[k],data[k+1],data[k+2])]++;n++}
+  const low=pct(hist,n,.02),high=pct(hist,n,.98),span=high-low;
+  if(span>=25&&span<225){
+   const lo=Math.max(0,low-18),hi=Math.min(248,high+Math.min(18,255-high)),slope=Math.min(1.35,(hi-lo)/span);
+   let changed=0;
+   for(let k=0;k<data.length;k+=4){
+    const r=data[k],g=data[k+1],b=data[k+2],l=lum(r,g,b),max=Math.max(r,g,b),chroma=max-Math.min(r,g,b);
+    // A shared RGB gain preserves color ratios; saturated pixels are not stretched.
+    const target=clamp(lo+(l-low)*slope,0,255),weight=clamp((70-chroma)/45,0,1);
+    const gain=Math.min(255/Math.max(1,max),1+(clamp(target/Math.max(1,l),.78,1.22)-1)*weight);
+    if(Math.abs(gain-1)>.01){for(let c=0;c<3;c++)data[k+c]=Math.round(data[k+c]*gain);changed++}
+   }
+   stats.contrastApplied=changed>0;
+  }
+ }
+ return stats;
+}
