@@ -67,6 +67,33 @@ await check('pdf-signature-marker-preserves-original',async()=>{const d=await PD
 await check('pdf-special-image-dictionary-preserved',async()=>{await page.goto(base+'/');const jpg=Buffer.from(await page.evaluate(()=>{const c=document.createElement('canvas');c.width=800;c.height=600;const x=c.getContext('2d');const d=x.createImageData(c.width,c.height);let seed=12345;for(let i=0;i<d.data.length;i+=4){seed=(Math.imul(seed,1664525)+1013904223)|0;d.data[i]=seed&255;d.data[i+1]=(seed>>>8)&255;d.data[i+2]=(seed>>>16)&255;d.data[i+3]=255}x.putImageData(d,0,0);return c.toDataURL('image/jpeg',.98).split(',')[1]}),'base64');const d=await PDFDocument.create(),p=d.addPage(),j=await d.embedJpg(jpg);await j.embed();d.context.lookup(j.ref).dict.set(PDFName.of('StructParent'),d.context.obj(0));p.drawImage(j,{x:10,y:10,width:500,height:400});const input=Buffer.from(await d.save());await studio('pdf-img-opt');await page.locator('#file').setInputFiles({name:'tagged-image.pdf',mimeType:'application/pdf',buffer:input});await page.locator('#jpeg-quality').fill('40');await page.locator('#jpeg-limit').fill('600');const b=await output('#studio-run');assert.deepEqual(Buffer.from(b),input);const o=await PDFDocument.load(b,{updateMetadata:false});assert(o.context.enumerateIndirectObjects().some(([,v])=>v instanceof PDFRawStream&&v.dict.has(PDFName.of('StructParent'))))});
 await check('tiff-total-pixel-budget',async()=>{const n=10,ifdSize=2+n*12+4,first=8,count=4,pixels=first+count*ifdSize,buf=Buffer.alloc(pixels+4);buf.write('II');buf.writeUInt16LE(42,2);buf.writeUInt32LE(first,4);for(let i=0;i<count;i++){const off=first+i*ifdSize;buf.writeUInt16LE(n,off);const tags=[[256,4,4000],[257,4,4000],[258,3,8],[259,3,1],[262,3,1],[273,4,pixels],[277,3,1],[278,4,4000],[279,4,4],[284,3,1]];for(let j=0;j<tags.length;j++){const [tag,type,value]=tags[j],p=off+2+j*12;buf.writeUInt16LE(tag,p);buf.writeUInt16LE(type,p+2);buf.writeUInt32LE(1,p+4);buf.writeUInt32LE(value,p+8)}buf.writeUInt32LE(i===count-1?0:off+ifdSize,off+2+n*12)}await studio('tiff');await page.locator('#file').setInputFiles({name:'oversize.tiff',mimeType:'image/tiff',buffer:buf});await page.locator('#studio-run').click();await page.getByText('Massimo 48 megapixel complessivi:',{exact:false}).waitFor();assert.equal(await page.locator('.wi-download').count(),0)});
 await check('offline-server-error-fallback',async()=>{await page.goto(base+'/offline/');await page.waitForFunction(()=>!!navigator.serviceWorker.controller);const request=()=>page.evaluate(async()=>{const r=await fetch('/strumenti/studio/',{cache:'no-store'});return {status:r.status,text:await r.text()}});try{forcedStudioStatus=503;const saved=await request();assert.equal(saved.status,200);assert(saved.text.includes('id="studio"'));forcedStudioStatus=404;const missing=await request();assert.equal(missing.status,404);assert.equal(missing.text,'simulated error')}finally{forcedStudioStatus=0}});
+await check('offline-atomic-integrity-rollback',async()=>{
+  await page.goto(base+'/offline/');
+  const state=()=>page.evaluate(async()=>{const r=await caches.match('/__wi_offline_active__',{cacheName:'wi-offline-meta-v2'});return {pointer:await r.json(),packs:(await caches.keys()).filter(x=>x.startsWith('wi-offline-pack-v2-')).sort()}});
+  const old=await state();
+  try{
+    forcedStudioStatus=200;
+    await page.locator('#offline-go').click();
+    await page.getByText('Integrità non verificata:',{exact:false}).waitFor({timeout:90000});
+    assert.deepEqual(await state(),old);
+    forcedStudioStatus=503;
+    await page.locator('#offline-go').click();
+    await page.getByText('Risorsa non disponibile:',{exact:false}).waitFor({timeout:90000});
+    assert.deepEqual(await state(),old);
+  }finally{forcedStudioStatus=0}
+  await context.setOffline(true);
+  try{await studio('pdf');assert(await page.locator('#file').count())}finally{await context.setOffline(false)}
+});
+await check('offline-atomic-replacement',async()=>{
+  await page.goto(base+'/offline/');
+  const state=()=>page.evaluate(async()=>{const r=await caches.match('/__wi_offline_active__',{cacheName:'wi-offline-meta-v2'});return {pointer:await r.json(),packs:(await caches.keys()).filter(x=>x.startsWith('wi-offline-pack-v2-')).sort()}});
+  const old=await state();
+  await page.locator('#offline-go').click();
+  await page.getByText('Preparazione completata.',{exact:false}).waitFor({timeout:90000});
+  const next=await state();assert.notEqual(next.pointer.active,old.pointer.active);assert.equal(next.pointer.previous,old.pointer.active);assert(next.packs.includes(old.pointer.active));assert(next.packs.includes(next.pointer.active));
+  const integrity=await page.evaluate(async()=>{const r=await fetch('/offline-manifest.json'),m=await r.json(),p=await (await caches.match('/__wi_offline_active__',{cacheName:'wi-offline-meta-v2'})).json(),c=await caches.open(p.active);return {expected:m.files.length,actual:(await c.keys()).length,complete:(await Promise.all(m.files.map(f=>c.match(f.url)))).every(Boolean)}});
+  assert.equal(integrity.expected,integrity.actual);assert(integrity.complete);
+});
 await check('mobile-layout',async()=>{for(const width of [320,360,390,430]){await page.setViewportSize({width,height:844});for(const u of ['/','/strumenti/','/strumenti/lab/?op=qr','/strumenti/studio/?op=pdf','/strumenti/studio/?op=etichette','/strumenti/studio/?op=heic','/strumenti/studio/?op=pdf-img-opt']){await page.goto(base+u);if(u.includes('/studio/'))await page.locator('#studio-fields input,#studio-fields textarea').first().waitFor();const geometry=await page.evaluate(()=>({w:document.documentElement.scrollWidth,viewport:innerWidth,over:[...document.querySelectorAll('body *')].filter(e=>e.getBoundingClientRect().right>innerWidth+2&&e.getBoundingClientRect().width>0).slice(0,8).map(e=>[e.tagName,e.id,e.className,e.getBoundingClientRect().width])}));assert(geometry.w<=geometry.viewport+2,'horizontal overflow '+width+' '+u+' '+JSON.stringify(geometry))}}});
 await context.close();
 }catch(e){report.infrastructure='FAIL: '+e.message.slice(0,400);console.log('BROWSER INFRA '+e.message.slice(0,400))}

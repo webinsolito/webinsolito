@@ -19,4 +19,4 @@ t=t.replace(/^await check\('(merge|split|compress-raster|pdf-images|qr-decode|im
 await fs.writeFile('browser-test.mjs',t);
 await import('./build-next-libs.mjs');
 for(const f of ['build-next-libs.mjs','build-next-prev.mjs'])await fs.rm('public/'+f,{force:true});
-const m=JSON.parse(await fs.readFile('public/offline-manifest.json','utf8'));await fs.writeFile('public/offline-manifest.json',JSON.stringify(m.filter(x=>!x.startsWith('/build-next-'))));
+// Offline manifest is generated from final public resources before browser checks.

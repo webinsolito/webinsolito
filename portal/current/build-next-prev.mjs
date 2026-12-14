@@ -1,14 +1,21 @@
 
 import './build.mjs';
+import {createHash} from 'node:crypto';
 import fs from 'node:fs/promises';import path from 'node:path';import {build} from 'esbuild';import {spawnSync} from 'node:child_process';import chromium from '@sparticuz/chromium';import assert from 'node:assert/strict';import {PDFDocument,StandardFonts,degrees} from 'pdf-lib';import QRCode from 'qrcode';import jsQR from 'jsqr';
 let src=await fs.readFile('studio-source.js','utf8');src=src.replace("const p=d.getPage(i),{width:w,height:h}=p.getSize()","const fresh=await doc(file),p=fresh.getPage(i),{width:w,height:h}=p.getSize()").replace("const font=await d.embedFont(StandardFonts.Helvetica);if(txt)","const font=await fresh.embedFont(StandardFonts.Helvetica);if(txt)").replace("const im=await d.embedPng(await (await canvasBlob(canvas,'image/png')).arrayBuffer())","const im=await fresh.embedPng(await (await canvasBlob(canvas,'image/png')).arrayBuffer())").replace("await save(d,'compilato.pdf')","await save(fresh,'compilato.pdf')");await fs.writeFile('studio-source.js',src);
 await build({stdin:{contents:"export {heicTo,isHeic} from 'heic-to/csp';",resolveDir:process.cwd()},bundle:true,format:'esm',platform:'browser',target:'es2022',minify:true,outfile:'public/assets/vendor/heic.js'});
 await fs.mkdir('public/assets/vendor/licenses',{recursive:true});for(const f of await fs.readdir('node_modules/heic-to'))if(/^licen[cs]e/i.test(f))await fs.copyFile('node_modules/heic-to/'+f,'public/assets/vendor/licenses/heic-to-'+f);
 await build({entryPoints:['studio-source.js'],bundle:true,format:'esm',platform:'browser',target:'es2022',minify:true,outdir:'public/assets',entryNames:'studio',chunkNames:'chunks/[name]-[hash]',splitting:true,external:['/assets/vendor/pdf.mjs','/assets/vendor/heic.js']});
-for(const f of ['studio-source.js','photo-geometry.mjs','build-next.mjs','browser-test.mjs'])await fs.rm('public/'+f,{force:true});
+for(const f of ['studio-source.js','photo-geometry.mjs','build-next.mjs','build-next-libs.mjs','build-next-prev.mjs','browser-test.mjs'])await fs.rm('public/'+f,{force:true});
 async function walk(dir){let a=[];for(const x of await fs.readdir(dir,{withFileTypes:true})){const p=path.join(dir,x.name);if(x.isDirectory())a.push(...await walk(p));else a.push(p)}return a}
-const files=(await walk('public')).filter(p=>!p.endsWith('build-verification.json')&&!p.endsWith('offline-manifest.json')).map(p=>'/'+p.slice(7)).map(p=>p.endsWith('/index.html')?p.slice(0,-10):p);
-await fs.writeFile('public/offline-manifest.json',JSON.stringify(files));
+const files=[];
+for(const p of (await walk('public')).sort()){
+  if(/(?:^|\/)(?:build|studio|browser)-verification\.json$/.test(p)||p.endsWith('/offline-manifest.json'))continue;
+  const b=await fs.readFile(p),url='/'+p.slice(7).replace(/index\.html$/,'');
+  files.push({url,bytes:b.length,sha256:createHash('sha256').update(b).digest('hex')});
+}
+await fs.writeFile('public/offline-manifest.json',JSON.stringify({version:2,files}));
+console.log('OFFLINE MANIFEST SHA256 '+files.length+' resources / '+files.reduce((a,f)=>a+f.bytes,0)+' bytes');
 const q=QRCode.create('WEBINSOLITO TEST 123',{errorCorrectionLevel:'M'}).modules, scale=8, margin=4,w=(q.size+margin*2)*scale, pixels=new Uint8ClampedArray(w*w*4);pixels.fill(255);for(let y=0;y<q.size;y++)for(let x=0;x<q.size;x++)if(q.get(y,x))for(let dy=0;dy<scale;dy++)for(let dx=0;dx<scale;dx++){const i=(((y+margin)*scale+dy)*w+(x+margin)*scale+dx)*4;pixels[i]=pixels[i+1]=pixels[i+2]=0}assert.equal(jsQR(pixels,w,w).data,'WEBINSOLITO TEST 123');
 const d=await PDFDocument.create();let font=await d.embedFont(StandardFonts.Helvetica);for(const t of ['PRIMA','SECONDA','TERZA']){const p=d.addPage([200,300]);p.drawText(t,{x:20,y:200,font})}const initial=await d.save({useObjectStreams:false});const edited=await PDFDocument.create();for(const p of await edited.copyPages(d,[2,0]))edited.addPage(p);edited.getPage(0).setRotation(degrees(90));const b=await edited.save({useObjectStreams:true}),parsed=await PDFDocument.load(b);assert.equal(parsed.getPageCount(),2);assert.equal(parsed.getPage(0).getRotation().angle,90);const compact=await d.save({useObjectStreams:true});assert.equal((await PDFDocument.load(compact)).getPageCount(),3);console.log('PASS QR independent decoding, PDF reorder/delete/rotate, PDF object stream roundtrip '+initial.length+' -> '+compact.length);
 await fs.writeFile('public/studio-verification.json',JSON.stringify({qrIndependentDecode:true,pdfPageReorderDeleteRotate:true,pdfObjectStreamRoundtrip:true,originalBytes:initial.length,optimizedBytes:compact.length,indexedLinks:47}));
