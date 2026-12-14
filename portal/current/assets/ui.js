@@ -182,10 +182,12 @@ setTimeout(dismiss,2450);
  const tabs=make('div','wi-viewer-tabs'),orig=make('button','secondary','Originale'),result=make('button','secondary','Risultato'),compare=make('button','secondary','Affianca');
  orig.type=result.type=compare.type='button';tabs.append(orig,result,compare);
  const zoomBar=make('div','wi-viewer-zoom'),zoomLabel=make('label','','Zoom'),zoomSelect=make('select');zoomSelect.setAttribute('aria-label','Zoom anteprima');for(const v of [75,100,125,150,200]){const o=make('option','',v+'%');o.value=String(v);zoomSelect.append(o)}zoomLabel.append(zoomSelect);zoomBar.append(zoomLabel,make('span','','Stesso zoom per entrambe le anteprime'));
+ const syncLabel=make('label','wi-viewer-sync','Scorrimento sincronizzato'),sync=make('input');sync.type='checkbox';sync.checked=true;syncLabel.prepend(sync);zoomBar.append(syncLabel);
+ const sourceBar=make('div','wi-viewer-source'),sourceLabel=make('label','','File selezionato'),sourceSelect=make('select');sourceSelect.setAttribute('aria-label','File selezionato');sourceLabel.append(sourceSelect);sourceBar.append(sourceLabel);sourceBar.hidden=true;
  const stage=make('div','wi-viewer-stage'),message=make('p','wi-viewer-message');message.setAttribute('role','status');
  const nav=make('div','wi-viewer-nav'),prev=make('button','secondary','← Precedente'),next=make('button','secondary','Successiva →'),page=make('span','','');
  prev.type=next.type='button';page.setAttribute('aria-live','polite');nav.append(prev,page,next);
- dialog.append(head,tabs,zoomBar,message,stage,nav);document.body.append(dialog);
+ dialog.append(head,sourceBar,tabs,zoomBar,message,stage,nav);document.body.append(dialog);
  const notice=s=>{message.textContent=s};
  const cancelRenders=()=>{renderGeneration++;for(const r of renderTasks)try{r.cancel()}catch{}renderTasks=[]};
  const clearStage=()=>{for(const c of stage.querySelectorAll('canvas'))c.width=c.height=1;stage.replaceChildren()};
@@ -199,10 +201,22 @@ setTimeout(dismiss,2450);
  const count=()=>Math.max(1,...keys().map(k=>documents[k]?.numPages||1));
  const updateZoom=()=>{zoom=Number(zoomSelect.value)||100;stage.style.setProperty('--wi-viewer-zoom',String(zoom/100))};
  zoomSelect.onchange=updateZoom;
+ const scrollFraction=(e,axis)=>{const max=axis==='x'?e.scrollWidth-e.clientWidth:e.scrollHeight-e.clientHeight;return max>1?(axis==='x'?e.scrollLeft:e.scrollTop)/max:0};
+ function synchronize(from){
+  if(mode!=='compare'||!sync.checked||!from.isConnected)return;
+  const x=scrollFraction(from,'x'),y=scrollFraction(from,'y');
+  for(const other of stage.querySelectorAll('.wi-viewer-scroll')){
+   if(other===from)continue;
+   const left=x*Math.max(0,other.scrollWidth-other.clientWidth),top=y*Math.max(0,other.scrollHeight-other.clientHeight);
+   if(Math.abs(other.scrollLeft-left)>2)other.scrollLeft=left;
+   if(Math.abs(other.scrollTop-top)>2)other.scrollTop=top;
+  }
+ }
+ sync.onchange=()=>{if(sync.checked){const first=stage.querySelector('.wi-viewer-scroll');if(first)synchronize(first)}};
  function pane(k){
   const outer=make('section','wi-viewer-pane');outer.dataset.side=k;
   if(mode==='compare')outer.append(make('h3','wi-viewer-pane-title',k==='original'?'Originale':'Risultato'));
-  const body=make('div','wi-viewer-scroll');outer.append(body);return {outer,body};
+  const body=make('div','wi-viewer-scroll');body.addEventListener('scroll',()=>synchronize(body),{passive:true});outer.append(body);return {outer,body};
  }
  async function renderOne(k,index,body,token){
   const b=source(k),d=documents[k];let canvas=null,bitmap=null,p=null;
@@ -233,7 +247,7 @@ setTimeout(dismiss,2450);
  }
  async function load(which){
   if(!active)return;stop();mode=which;const token=generation;
-  orig.setAttribute('aria-pressed',String(which==='original'));result.setAttribute('aria-pressed',String(which==='result'));compare.setAttribute('aria-pressed',String(which==='compare'));notice('Apertura anteprima locale…');dialog.dataset.mode=which;
+  orig.setAttribute('aria-pressed',String(which==='original'));result.setAttribute('aria-pressed',String(which==='result'));compare.setAttribute('aria-pressed',String(which==='compare'));notice('Apertura anteprima locale…');dialog.dataset.mode=which;syncLabel.hidden=which!=='compare';
   for(const k of keys()){
    const b=source(k);if(kind(b)!=='pdf')continue;
    try{
@@ -248,23 +262,40 @@ setTimeout(dismiss,2450);
  }
  prev.onclick=()=>{if(active&&n>1)void showPage(n-1)};next.onclick=()=>{if(active&&n<count())void showPage(n+1)};
  orig.onclick=()=>{if(active&&mode!=='original')void load('original')};result.onclick=()=>{if(active&&mode!=='result')void load('result')};compare.onclick=()=>{if(active&&mode!=='compare')void load('compare')};
- function open(d,button){if(active)dismiss();active=d;lastFocus=button;n=1;zoomSelect.value='100';updateZoom();title.textContent=d.name||d.link.download||'Anteprima documento';tabs.hidden=!can(d.original);compare.hidden=!can(d.original)||kind(d.original)!==kind(d.blob);dialog.showModal();close.focus();void load('result')}
+ sourceSelect.onchange=()=>{
+  if(!active?.choices)return;
+  const item=active.choices[Number(sourceSelect.value)];if(!item||!can(item.file))return;
+  active.input=item.input;active.blob=item.file;active.name=item.file.name;n=1;title.textContent=item.file.name;void load('result');
+ };
+ function open(d,button){
+  if(active)dismiss();active=d;lastFocus=button;n=1;zoomSelect.value='100';sync.checked=true;updateZoom();
+  sourceSelect.replaceChildren();sourceBar.hidden=!d.choices||d.choices.length<2;
+  for(const [i,item] of (d.choices||[]).entries()){const o=make('option','',(i+1)+'. '+item.file.name+' · '+fmt(item.file.size));o.value=String(i);sourceSelect.append(o)}
+  if(d.choices)sourceSelect.value=String(d.choices.findIndex(x=>x.file===d.blob));
+  title.textContent=d.name||d.link.download||'Anteprima documento';tabs.hidden=!can(d.original);compare.hidden=!can(d.original)||kind(d.original)!==kind(d.blob);dialog.showModal();close.focus();void load('result')
+ }
  for(const form of forms){
   const out=form.querySelector('#lab-result,#studio-result');if(!out)continue;
   const fields=form.querySelector('#lab-fields,#studio-fields');
   if(fields){
+   let previous=[];
    const refresh=()=>{
-    if(active?.input&&(!active.input.isConnected||active.input.files[0]!==active.blob))dismiss();
+    if(active?.input&&(!active.input.isConnected||!Array.from(active.input.files).includes(active.blob)))dismiss();
     let controls=fields.querySelector(':scope > .wi-input-preview-actions');
-    const inputs=[...fields.querySelectorAll('input[type=file]')].filter(i=>can(i.files?.[0]));
-    const signature=inputs.map(i=>i.id+'|'+i.files[0].name+'|'+i.files[0].size+'|'+i.files[0].lastModified).join('\n');
-    if(!inputs.length){controls?.remove();return}
-    if(controls?.dataset.signature===signature)return;
+    const choices=[...fields.querySelectorAll('input[type=file]')].flatMap(input=>Array.from(input.files||[],file=>({input,file}))).filter(x=>can(x.file)).slice(0,20);
+    if(controls&&choices.length===previous.length&&choices.every((x,i)=>x.input===previous[i].input&&x.file===previous[i].file))return;
+    if(active?.input&&active.choices&&choices.some((x,i)=>x.file!==active.choices[i]?.file)||active?.input&&active.choices&&choices.length!==active.choices.length)dismiss();
+    previous=choices;
+    if(!choices.length){controls?.remove();return}
     if(!controls){controls=make('div','wi-input-preview-actions');fields.append(controls)}
-    controls.dataset.signature=signature;controls.replaceChildren();
-    for(const input of inputs){
-     const b=make('button','secondary wi-view-input',inputs.length===1?'Anteprima file originale':'Anteprima: '+input.files[0].name);b.type='button';
-     b.onclick=()=>{const file=input.files?.[0];if(can(file))open({link:b,input,blob:file,name:file.name},b)};controls.append(b);
+    controls.replaceChildren();
+    const b=make('button','secondary wi-view-input',choices.length===1?'Anteprima file originale':'Anteprima file selezionati ('+choices.length+')');b.type='button';
+    b.onclick=()=>{const item=choices[0];if(item&&item.input.isConnected&&Array.from(item.input.files).includes(item.file))open({link:b,input:item.input,blob:item.file,name:item.file.name,choices},b)};
+    controls.append(b);
+    if(choices.length>1){
+     const list=make('ol','wi-preview-file-list');
+     for(const [i,item] of choices.entries()){const li=make('li'),pick=make('button','secondary wi-preview-file-choice',item.file.name),size=make('span','',fmt(item.file.size));pick.type='button';pick.onclick=()=>{if(item.input.isConnected&&Array.from(item.input.files).includes(item.file))open({link:pick,input:item.input,blob:item.file,name:item.file.name,choices},pick)};li.append(pick,size);list.append(li)}
+     controls.append(list);
     }
    };
    form.addEventListener('change',refresh);new MutationObserver(refresh).observe(fields,{childList:true});
