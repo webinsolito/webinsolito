@@ -29,6 +29,7 @@ jobs:
           git fetch --no-tags --depth=1 origin 55e3d66f6a464ea5469772a2633f377a11fdeab3
           git diff --exit-code FETCH_HEAD HEAD -- portal/current/guide portal/current/en/guides portal/current/search-index.json portal/current/sitemap.xml
       - name: Photo geometry regression
+        # Cumulative form and label regression.
         # Keep the existing geometry regression in the cumulative release gate.
         run: node portal/tests/photo-geometry.test.mjs
       - name: Install existing portal dependencies
