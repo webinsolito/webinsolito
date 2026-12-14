@@ -1,10 +1,10 @@
 import {normalizeCorners,sampleRGB} from './photo-geometry.mjs';
 
 import {PDFDocument,degrees,StandardFonts,rgb} from 'pdf-lib';
-import {PDFName,PDFRawStream,PDFRef} from 'pdf-lib';
+import {PDFName,PDFRawStream,PDFRef,PDFDict,PDFArray} from 'pdf-lib';
 import {zipSync} from 'fflate';
 const $=s=>document.querySelector(s),f=$('#studio'),op=$('#studio-op'),fields=$('#studio-fields'),out=$('#studio-result'),status=$('#studio-status'),run=$('#studio-run');
-const descriptions={"pdf":"Anteprime, riordino, rotazione, eliminazione e salvataggio senza rasterizzazione.","opt":"Riscrittura con object stream, mantenendo testo e contenuti. Il peso può non diminuire.","firma":"Aggiungi testo e una firma grafica a una pagina. Non è una firma digitale certificata.","confronta":"Confronto del testo estratto, non delle immagini.","etichette":"Crea PDF A4 con etichette personalizzate e misure in millimetri.","foto":"Ritaglia con quattro angoli, correggi prospettiva e contrasto, esporta JPEG senza metadati.","tiff":"Converti TIFF in PNG; per più pagine scarica uno ZIP.","moduli":"Compila i campi AcroForm esistenti senza rasterizzare.","visivo":"Confronta le pagine renderizzate e salva le differenze.","metadati":"Ricostruisci il PDF come immagini, senza metadati, allegati o testo originale.","pulizia":"Rimuovi metadati standard e XMP mantenendo il testo. Non elimina dati nascosti nelle pagine.","heic":"Converti la prima immagine HEIC/HEIF in JPEG o PNG, con motore locale verificato.","heic-multi":"Converti più immagini HEIC in JPEG, modalità sperimentale.","pdf-img-opt":"Riduci le immagini JPEG incorporate senza rasterizzare testo e grafica vettoriale."};let resources=[],busy=false,activePdf=null,epoch=0;
+const descriptions={"pdf":"Anteprime, riordino, rotazione, eliminazione e salvataggio senza rasterizzazione.","opt":"Riscrittura con object stream, mantenendo testo e contenuti. Il peso può non diminuire. I PDF con possibili firme digitali vengono restituiti senza modifiche.","firma":"Aggiungi testo e una firma grafica a una pagina. Non è una firma digitale certificata.","confronta":"Confronto del testo estratto, non delle immagini.","etichette":"Crea PDF A4 con etichette personalizzate e misure in millimetri.","foto":"Ritaglia con quattro angoli, correggi prospettiva e contrasto, esporta JPEG senza metadati.","tiff":"Converti TIFF in PNG; per più pagine scarica uno ZIP.","moduli":"Compila i campi AcroForm esistenti senza rasterizzare.","visivo":"Confronta le pagine renderizzate e salva le differenze.","metadati":"Ricostruisci il PDF come immagini, senza metadati, allegati o testo originale.","pulizia":"Rimuovi metadati standard e XMP mantenendo il testo. Non elimina dati nascosti nelle pagine.","heic":"Converti la prima immagine HEIC/HEIF in JPEG o PNG, con motore locale verificato.","heic-multi":"Converti più immagini HEIC in JPEG, modalità sperimentale.","pdf-img-opt":"Riduci le immagini JPEG incorporate senza rasterizzare testo e grafica vettoriale. Le immagini speciali e i PDF con possibili firme digitali non vengono modificati."};let resources=[],busy=false,activePdf=null,epoch=0;
 function note(s){status.textContent=s}
 function clean(){epoch++;for(const u of resources)URL.revokeObjectURL(u);resources=[];if(activePdf){activePdf.destroy().catch(()=>{});activePdf=null}out.replaceChildren();note('')}
 function el(tag,txt){let e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;return e}
@@ -13,6 +13,30 @@ function download(blob,name){const a=el('a', 'Scarica '+name),u=URL.createObject
 const file=(id='file',accept='application/pdf')=>'<label>File<input id="'+id+'" type="file" accept="'+accept+'" required></label>';
 const num=(id,label,min,max,val)=>'<label>'+label+'<input id="'+id+'" type="number" min="'+min+'" max="'+max+'" value="'+val+'" required></label>';
 function setup(){clean();$('#studio-desc').textContent=descriptions[op.value];let s='';switch(op.value){case 'pdf':case 'opt':case 'moduli':case 'metadati':case 'pulizia':s=file();break;case 'heic':s=file('file','.heic,.heif,image/heic,image/heif')+'<label>Formato<select id="heic-format"><option value="image/jpeg">JPEG</option><option value="image/png">PNG</option></select></label>';break;case 'heic-multi':s=file('file','.heic,.heif,image/heic,image/heif');break;case 'pdf-img-opt':s=file()+num('jpeg-quality','Qualità JPEG (%)',40,95,78)+num('jpeg-limit','Lato massimo immagini (pixel)',600,4096,1800);break;case 'visivo':s=file('file')+file('second');break;case 'firma':s=file()+num('page','Pagina',1,30,1)+'<label>Testo da aggiungere<input id="stamp-text" maxlength="160" placeholder="Nome, luogo, data…"></label>'+num('x','Posizione X dal bordo sinistro (%)',0,95,10)+num('y','Posizione dal bordo superiore (%)',0,95,75);break;case 'confronta':s=file('file')+file('second');break;case 'etichette':s='<label>Testo etichetta<textarea id="label-text" rows="4" maxlength="160" required></textarea></label>'+num('lw','Larghezza mm',25,190,70)+num('lh','Altezza mm',15,270,35)+num('count','Numero etichette',1,200,12);break;case 'foto':s=file('file','image/*,.heic,.heif')+'<label><input id="contrast" type="checkbox" checked> Migliora contrasto</label><label><input id="shadow" type="checkbox"> Attenua ombre (documenti chiari, sperimentale)</label><p>Seleziona i quattro angoli in ordine: alto sinistra, alto destra, basso destra, basso sinistra.</p>';break;case 'tiff':s=file('file','.tif,.tiff,image/tiff');break}fields.innerHTML=s;if(op.value==='etichette')labelModels()}
+// Conservatively avoid rewriting PDFs with signature-related structures.
+function hasSignatureMarkers(d){
+  const key=PDFName.of;
+  if(d.catalog.has(key('Perms')))return true;
+  const stack=d.context.enumerateIndirectObjects().map(([,obj])=>obj),seen=new Set();
+  while(stack.length){
+    let obj=stack.pop();
+    if(obj instanceof PDFRawStream)obj=obj.dict;
+    if(!(obj instanceof PDFDict)&&!(obj instanceof PDFArray))continue;
+    if(seen.has(obj))continue;seen.add(obj);
+    if(obj instanceof PDFArray){for(const v of obj.asArray())stack.push(v);continue}
+    if(String(obj.get(key('Type')))==='/Sig'||String(obj.get(key('FT')))==='/Sig'||obj.has(key('ByteRange')))return true;
+    for(const [,v] of obj.entries())stack.push(v);
+  }
+  return false;
+}
+function originalPDF(file,reason){download(file,'originale-non-modificato.pdf');note(reason+' Restituito il file originale.')}
+async function optimizeStructure(file){
+  const d=await doc(file);
+  if(hasSignatureMarkers(d)){originalPDF(file,'Possibile firma digitale o certificazione: nessuna modifica.');return}
+  const b=await d.save({useObjectStreams:true});
+  if(b.length>=file.size){originalPDF(file,'Nessuna riduzione finale.');return}
+  download(new Blob([b],{type:'application/pdf'}),'ottimizzato.pdf');note('Originale '+file.size+' byte; risultato '+b.length+' byte.');
+}
 function selected(id='file'){const x=$('#'+id).files[0];if(!x||x.size>50*1024*1024)throw Error('File mancante o oltre 50 MB.');return x}
 async function doc(file){const d=await PDFDocument.load(await file.arrayBuffer(),{updateMetadata:false});if(d.getPageCount()>30)throw Error('Massimo 30 pagine.');return d}
 async function view(file){const p=await import('/assets/vendor/pdf.mjs');p.GlobalWorkerOptions.workerSrc='/assets/vendor/pdf.worker.mjs';const d=await p.getDocument({data:new Uint8Array(await file.arrayBuffer()),isEvalSupported:false,cMapUrl:'/assets/vendor/cmaps/',cMapPacked:true,standardFontDataUrl:'/assets/vendor/standard_fonts/',wasmUrl:'/assets/vendor/wasm/'}).promise;if(d.numPages>30){await d.destroy();throw Error('Massimo 30 pagine.')}return d}
@@ -45,8 +69,41 @@ async function heic(file){const {default:convert}=await import('heic2any');const
 
 async function imageBitmapLocal(file){if(/\.(heic|heif)$/i.test(file.name||'')||/^image\/hei[cf]/i.test(file.type||'')){note('Decodifica HEIC locale…');const {heicTo}=await import('/assets/vendor/heic.js');return await heicTo({blob:file,type:'bitmap'})}return await createImageBitmap(file)}
 async function convertHEIC(file){const {heicTo}=await import('/assets/vendor/heic.js');const type=$('#heic-format').value;note('Decodifica HEIC locale…');const b=await heicTo({blob:file,type,quality:.9});if(!(b instanceof Blob))throw Error('Conversione non riuscita.');const img=el('img');img.className='wi-qr-preview';img.alt='Anteprima conversione HEIC';const u=URL.createObjectURL(b);resources.push(u);img.src=u;out.append(img);download(b,type==='image/png'?'convertito.png':'convertito.jpg');note('Immagine principale convertita. Verifica il risultato.')}
-async function optimizeImages(file){const d=await doc(file),q=Number($('#jpeg-quality').value)/100,max=Number($('#jpeg-limit').value);let changed=0,skipped=0,old=0,newSize=0;const name=PDFName.of;for(const [ref,obj] of d.context.enumerateIndirectObjects()){if(!(obj instanceof PDFRawStream))continue;const dict=obj.dict;if(String(dict.get(name('Subtype')))!=='/Image'||String(dict.get(name('Filter')))!=='/DCTDecode')continue;const cs=String(dict.get(name('ColorSpace'))),w=Number(String(dict.get(name('Width')))),h=Number(String(dict.get(name('Height'))));if(!['/DeviceRGB','/DeviceGray'].includes(cs)||!w||!h||w*h>16000000||['SMask','Mask','Decode','DecodeParms','ImageMask'].some(k=>dict.has(name(k)))){skipped++;continue}let im;try{const bytes=obj.getContents();im=await createImageBitmap(new Blob([bytes],{type:'image/jpeg'}),{imageOrientation:'none'});const c=el('canvas'),s=Math.min(1,max/Math.max(im.width,im.height));c.width=Math.max(1,Math.round(im.width*s));c.height=Math.max(1,Math.round(im.height*s));c.getContext('2d',{alpha:false}).drawImage(im,0,0,c.width,c.height);const b=await canvasBlob(c,'image/jpeg',q);c.width=c.height=1;if(b.size>=bytes.length*.97){skipped++;continue}const embedded=await d.embedJpg(await b.arrayBuffer());await embedded.embed();const replacement=d.context.lookup(embedded.ref);d.context.assign(ref,replacement);d.context.delete(embedded.ref);changed++;old+=bytes.length;newSize+=b.size;note(changed+' immagini JPEG ottimizzate')}catch{skipped++}finally{im?.close()}}
-const bytes=await d.save({useObjectStreams:true});if(bytes.length>=file.size){download(file,'originale-non-ridotto.pdf');note('Nessuna riduzione finale: restituito il file originale.');return}download(new Blob([bytes],{type:'application/pdf'}),'pdf-immagini-ottimizzate.pdf');note(changed+' immagini ricompresse, '+skipped+' non modificate. Originale '+file.size+' byte; risultato '+bytes.length+' byte. Testo e vettori non rasterizzati; qualità immagini ridotta.')}
+async function optimizeImages(file){
+  const d=await doc(file),q=Number($('#jpeg-quality').value)/100,max=Number($('#jpeg-limit').value);
+  if(hasSignatureMarkers(d)){originalPDF(file,'Possibile firma digitale o certificazione: nessuna modifica.');return}
+  let changed=0,skipped=0;const name=PDFName.of;
+  // Do not discard specialized image dictionaries, masks, tagged-PDF links or metadata.
+  const allowed=new Set(['/Type','/Subtype','/Length','/Width','/Height','/ColorSpace','/BitsPerComponent','/Filter','/Interpolate','/Intent']);
+  for(const [ref,obj] of d.context.enumerateIndirectObjects()){
+    if(!(obj instanceof PDFRawStream))continue;
+    const dict=obj.dict;
+    if(String(dict.get(name('Subtype')))!=='/Image'||String(dict.get(name('Filter')))!=='/DCTDecode')continue;
+    const cs=String(dict.get(name('ColorSpace'))),w=Number(String(dict.get(name('Width')))),h=Number(String(dict.get(name('Height'))));
+    if(!['/DeviceRGB','/DeviceGray'].includes(cs)||!Number.isSafeInteger(w)||!Number.isSafeInteger(h)||w<1||h<1||w*h>16000000||String(dict.get(name('BitsPerComponent')))!=='8'||dict.keys().some(k=>!allowed.has(String(k)))){skipped++;continue}
+    let im,c;
+    try{
+      const bytes=obj.getContents();
+      im=await createImageBitmap(new Blob([bytes],{type:'image/jpeg'}),{imageOrientation:'none'});
+      if(im.width!==w||im.height!==h){skipped++;continue}
+      c=el('canvas');const ratio=Math.min(1,max/Math.max(im.width,im.height));
+      c.width=Math.max(1,Math.round(im.width*ratio));c.height=Math.max(1,Math.round(im.height*ratio));
+      c.getContext('2d',{alpha:false}).drawImage(im,0,0,c.width,c.height);
+      const b=await canvasBlob(c,'image/jpeg',q);
+      if(b.size>=bytes.length*.97){skipped++;continue}
+      const embedded=await d.embedJpg(await b.arrayBuffer());await embedded.embed();
+      const replacement=d.context.lookup(embedded.ref);
+      for(const k of ['Interpolate','Intent'])if(dict.has(name(k)))replacement.dict.set(name(k),dict.get(name(k)));
+      d.context.assign(ref,replacement);d.context.delete(embedded.ref);changed++;
+      note(changed+' immagini JPEG ottimizzate');
+    }catch{skipped++}finally{im?.close();if(c)c.width=c.height=1}
+  }
+  if(!changed){originalPDF(file,'Nessuna immagine JPEG compatibile ridotta.');return}
+  const bytes=await d.save({useObjectStreams:true});
+  if(bytes.length>=file.size){originalPDF(file,'Nessuna riduzione finale.');return}
+  download(new Blob([bytes],{type:'application/pdf'}),'pdf-immagini-ottimizzate.pdf');
+  note(changed+' immagini ricompresse, '+skipped+' non modificate. Originale '+file.size+' byte; risultato '+bytes.length+' byte. Testo e vettori non rasterizzati; qualità immagini ridotta.');
+}
 
 
-const initial=new URLSearchParams(location.search).get('op');if(Object.hasOwn(descriptions,initial))op.value=initial;op.onchange=()=>{setup();history.replaceState(null,'','?op='+encodeURIComponent(op.value))};f.onsubmit=async e=>{e.preventDefault();if(busy)return;clean();busy=true;run.disabled=op.disabled=true;note('Elaborazione…');try{switch(op.value){case 'pdf':await edit(selected());break;case 'opt':{const x=selected(),d=await doc(x),bytes=await d.save({useObjectStreams:true});download(new Blob([bytes],{type:'application/pdf'}),'ottimizzato.pdf');note('Originale '+x.size+' byte; risultato '+bytes.length+' byte. '+(bytes.length>=x.size?'Nessuna riduzione ottenuta.':''));break}case 'firma':await signature(selected());break;case 'confronta':await compare(selected(),selected('second'));break;case 'etichette':await labels();break;case 'foto':await photo(selected());break;case 'tiff':await tiff(selected());break;case 'moduli':await fillForm(selected());break;case 'visivo':await visualCompare(selected(),selected('second'));break;case 'metadati':await stripPDF(selected());break;case 'pulizia':await cleanInfo(selected());break;case 'heic':await convertHEIC(selected());break;case 'heic-multi':await heic(selected());break;case 'pdf-img-opt':await optimizeImages(selected());break}}catch(e){note('Errore: '+e.message)}finally{busy=false;run.disabled=op.disabled=false}};setup();
+const initial=new URLSearchParams(location.search).get('op');if(Object.hasOwn(descriptions,initial))op.value=initial;op.onchange=()=>{setup();history.replaceState(null,'','?op='+encodeURIComponent(op.value))};f.onsubmit=async e=>{e.preventDefault();if(busy)return;clean();busy=true;run.disabled=op.disabled=true;note('Elaborazione…');try{switch(op.value){case 'pdf':await edit(selected());break;case 'opt':await optimizeStructure(selected());break;case 'firma':await signature(selected());break;case 'confronta':await compare(selected(),selected('second'));break;case 'etichette':await labels();break;case 'foto':await photo(selected());break;case 'tiff':await tiff(selected());break;case 'moduli':await fillForm(selected());break;case 'visivo':await visualCompare(selected(),selected('second'));break;case 'metadati':await stripPDF(selected());break;case 'pulizia':await cleanInfo(selected());break;case 'heic':await convertHEIC(selected());break;case 'heic-multi':await heic(selected());break;case 'pdf-img-opt':await optimizeImages(selected());break}}catch(e){note('Errore: '+e.message)}finally{busy=false;run.disabled=op.disabled=false}};setup();
