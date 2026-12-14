@@ -20,6 +20,7 @@ on:
       - candidate/portal-edge-contrast-guide60-20261214
       - candidate/portal-tool-workspace-guide61-20261214
       - candidate/portal-preview-progress-guide61-20261214
+      - candidate/portal-preview-progress-guide62-20261214
     paths:
       - 'portal/**'
       - '.github/workflows/portal-photo-candidate-qa.yml'
@@ -51,6 +52,11 @@ jobs:
         if: github.ref_name == 'candidate/portal-tool-workspace-guide61-20261214' || github.ref_name == 'candidate/portal-preview-progress-guide61-20261214'
         run: |
           git fetch --no-tags --depth=1 origin de8ae73676a2504c707148d90ad8fb02fd55e93f
+          git diff --exit-code FETCH_HEAD HEAD -- portal/current/guide portal/current/en/guides portal/current/search-index.json portal/current/sitemap.xml
+      - name: Preserve guide 62 editorial snapshot
+        if: github.ref_name == 'candidate/portal-preview-progress-guide62-20261214'
+        run: |
+          git fetch --no-tags --depth=1 origin 674e35636e458f3ca8171e7271d8dad7690e6479
           git diff --exit-code FETCH_HEAD HEAD -- portal/current/guide portal/current/en/guides portal/current/search-index.json portal/current/sitemap.xml
       - name: Photo geometry regression
         # Verify exact byte preservation for losslessly compressed page streams.
