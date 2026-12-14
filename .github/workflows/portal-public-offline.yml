@@ -1,0 +1,28 @@
+name: Portal public offline smoke
+on:
+  push:
+    branches:
+      - candidate/portal-photo-geometry-20261214
+    paths:
+      - '.github/workflows/portal-public-offline.yml'
+      - 'portal/current/public-offline-smoke.mjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  public-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install existing portal dependencies
+        working-directory: portal/current
+        run: npm install --no-audit --no-fund
+      - name: Check public website and offline tools
+        working-directory: portal/current
+        run: node public-offline-smoke.mjs
