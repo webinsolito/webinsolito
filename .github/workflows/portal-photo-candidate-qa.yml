@@ -3,6 +3,7 @@ on:
   push:
     branches:
       - candidate/portal-photo-geometry-20261214
+      - candidate/portal-integrated-20261214-heic
     paths:
       - 'portal/**'
       - '.github/workflows/portal-photo-candidate-qa.yml'
