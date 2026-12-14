@@ -289,3 +289,35 @@ setTimeout(dismiss,2450);
  }
  addEventListener('pagehide',dismiss);
 })();
+
+/* Filter the existing tool cards; no remote index, no hidden additional services. */
+(()=>{
+ const route=(document.body.dataset.route||'').replace(/\/$/,'');
+ if(!['strumenti','en/tools'].includes(route))return;
+ const en=document.documentElement.lang==='en',main=document.querySelector('main');
+ const cards=[...main.querySelectorAll('a.toolcard,a.wi-extra-card')];if(!cards.length)return;
+ const lang=en?{label:'Find a tool',placeholder:'PDF, images, QR…',all:'All tools',pdf:'PDF and documents',image:'Images',other:'Other tools',clear:'Clear filters',none:'No matching tools',count:n=>n+' tools found'}:{label:'Trova uno strumento',placeholder:'PDF, immagini, QR…',all:'Tutti gli strumenti',pdf:'PDF e documenti',image:'Immagini',other:'Altri strumenti',clear:'Azzera filtri',none:'Nessuno strumento corrispondente',count:n=>n+' strumenti trovati'};
+ const make=(tag,cls,txt)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(txt)el.textContent=txt;return el};
+ const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+ const aliases={unire:'unisci combina merge',dividere:'dividi estrai split',ridurre:'comprimi ottimizza ridimensiona',foto:'immagini image fotografico',scansione:'ocr scanner',password:'password sicurezza',firmare:'firma signature'};
+ const entries=cards.map(a=>{const url=new URL(a.href),op=url.searchParams.get('op')||'',path=url.pathname,txt=norm(a.textContent+' '+op);let cat='other';if(/^(pdf|opt|firma|confronta|etichette|moduli|visivo|metadati|pulizia|pdf-img-opt|unisci|dividi|comprimi|pdf-immagini|oscura|ocr)$/.test(op)||/\/foto-pdf\/$/.test(path))cat='pdf';else if(/^(foto|tiff|heic|heic-multi|heic-batch|converti)$/.test(op)||/\/(image|foto)\/$/.test(path))cat='image';return {a,txt,cat}});
+ const panel=make('section','wi-tool-catalog-filter');panel.setAttribute('aria-label',lang.label);
+ const label=make('label','',lang.label),input=make('input');input.type='search';input.placeholder=lang.placeholder;input.maxLength=160;label.append(input);
+ const buttons=make('div','wi-tool-filter-buttons');buttons.setAttribute('role','group');buttons.setAttribute('aria-label',en?'Tool categories':'Categorie strumenti');
+ const status=make('p','wi-tool-filter-count');status.setAttribute('role','status');
+ const reset=make('button','secondary wi-tool-filter-clear',lang.clear);reset.type='button';
+ let category='all';const controls=[];
+ for(const key of ['all','pdf','image','other']){
+  const b=make('button','',lang[key]);b.type='button';b.dataset.toolCategory=key;b.onclick=()=>{category=key;apply()};buttons.append(b);controls.push(b);
+ }
+ const sections=[...new Set(cards.map(a=>a.closest('section')).filter(Boolean))];
+ function apply(){
+  const terms=norm(input.value).match(/[a-z0-9]+/g)||[];let found=0;
+  for(const e of entries){const hit=(category==='all'||category===e.cat)&&terms.every(t=>e.txt.includes(t)||(aliases[t]||'').split(' ').some(k=>k&&e.txt.includes(k)));e.a.hidden=!hit;if(hit)found++}
+  for(const s of sections)s.hidden=!cards.some(a=>s.contains(a)&&!a.hidden);
+  for(const b of controls)b.setAttribute('aria-pressed',String(b.dataset.toolCategory===category));
+  status.textContent=found?lang.count(found):lang.none;reset.hidden=category==='all'&&!input.value;
+ }
+ input.addEventListener('input',apply);reset.onclick=()=>{category='all';input.value='';apply();input.focus()};
+ panel.append(label,buttons,status,reset);main.querySelector('.intro')?.after(panel);apply();
+})();
