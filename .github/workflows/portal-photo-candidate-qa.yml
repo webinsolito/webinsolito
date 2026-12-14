@@ -30,6 +30,7 @@ jobs:
           git fetch --no-tags --depth=1 origin 82c436b7bbb473541643b3178cd136b730e5bbce
           git diff --exit-code FETCH_HEAD HEAD -- portal/current/guide portal/current/en/guides portal/current/search-index.json portal/current/sitemap.xml
       - name: Photo geometry regression
+        # Verify the combined editorial and technical release.
         # Cumulative form and label regression.
         # Keep the existing geometry regression in the cumulative release gate.
         run: node portal/tests/photo-geometry.test.mjs
