@@ -222,7 +222,44 @@ async function visualCompare(fa,fb){
 async function stripPDF(file){const d=await view(file),outDoc=await PDFDocument.create();try{for(let i=1;i<=d.numPages;i++){const p=await d.getPage(i),v=p.getViewport({scale:1}),c=await render(d,i,1800),jpg=await canvasBlob(c,'image/jpeg',.92),im=await outDoc.embedJpg(await jpg.arrayBuffer()),page=outDoc.addPage([v.width,v.height]);page.drawImage(im,{x:0,y:0,width:v.width,height:v.height});c.width=c.height=1;note('Ricostruzione pagina '+i+' / '+d.numPages)}await save(outDoc,'pdf-ricostruito.pdf');note('PDF ricostruito. Testo, metadati e allegati originali non trasferiti; dati visibili restano visibili.')}finally{await d.destroy()}}
 
 
-async function cleanInfo(file){const d=await doc(file);if(hasSignatureMarkers(d)){originalPDF(file,'Possibile firma digitale o certificazione: nessuna modifica.');return}const trailer=d.context.trailerInfo;if(trailer.Info){d.context.delete(trailer.Info);delete trailer.Info}const refs=new Set();for(const node of [d.catalog,...d.getPages().map(p=>p.node)]){const k=PDFName.of('Metadata'),r=node.get(k);if(r instanceof PDFRef)refs.add(r);node.delete(k)}for(const r of refs)d.context.delete(r);const b=await d.save({useObjectStreams:true});download(new Blob([b],{type:'application/pdf'}),'pdf-metadati-rimossi.pdf');note('Metadati Info e XMP di documento e pagine rimossi. Testo conservato. Non è un oscuramento né una bonifica completa di contenuti nascosti.')}
+function cleanStandardMetadata(d){
+  const ctx=d.context,key=PDFName.of,objects=ctx.enumerateIndirectObjects(),trailer=ctx.trailerInfo;
+  const isMetadata=o=>o instanceof PDFRawStream&&String(o.dict.get(key('Type')))==='/Metadata'&&String(o.dict.get(key('Subtype')))==='/XML';
+  const candidates=new Map(),remaining=new Set();
+  const visit=(roots,onDict,onRef)=>{
+    const seen=new Set(),stack=[...roots];
+    while(stack.length){let o=stack.pop();if(o instanceof PDFRef){onRef(o);continue}
+      if(o instanceof PDFRawStream)o=o.dict;
+      if(!(o instanceof PDFDict)&&!(o instanceof PDFArray))continue;
+      if(seen.has(o))continue;seen.add(o);
+      if(o instanceof PDFArray){stack.push(...o.asArray());continue}
+      onDict(o);for(const [,v] of o.entries())stack.push(v);
+    }
+  };
+  if(trailer.Info instanceof PDFRef)candidates.set(String(trailer.Info),trailer.Info);
+  delete trailer.Info;
+  for(const [ref,o] of objects)if(isMetadata(o))candidates.set(String(ref),ref);
+  let removedLinks=0,unrecognized=0;
+  visit(objects.map(([,o])=>o),dict=>{
+    const k=key('Metadata'),value=dict.get(k);
+    if(value===undefined)return;
+    const target=value instanceof PDFRef?ctx.lookup(value):value;
+    if(!isMetadata(target)){unrecognized++;return}
+    if(value instanceof PDFRef)candidates.set(String(value),value);
+    dict.delete(k);removedLinks++;
+  },()=>{});
+  visit([...objects.map(([,o])=>o),...Object.values(trailer)],()=>{},ref=>remaining.add(String(ref)));
+  let removedObjects=0,shared=0;
+  for(const [id,ref] of candidates){if(remaining.has(id)){shared++;continue}ctx.delete(ref);removedObjects++}
+  return {removedLinks,removedObjects,shared,unrecognized};
+}
+async function cleanInfo(file){
+  const d=await doc(file);
+  if(hasSignatureMarkers(d)){originalPDF(file,'Possibile firma digitale o certificazione: nessuna modifica.');return}
+  const r=cleanStandardMetadata(d),b=await d.save({useObjectStreams:true});
+  download(new Blob([b],{type:'application/pdf'}),'pdf-metadati-rimossi.pdf');
+  note('Metadati Info e XMP standard rimossi: '+r.removedLinks+' collegamenti e '+r.removedObjects+' oggetti. Testo conservato. '+(r.shared||r.unrecognized?'Attenzione: '+r.shared+' oggetti condivisi e '+r.unrecognized+' collegamenti non riconosciuti conservati per evitare danni. ':'')+'Non è un oscuramento né una bonifica completa di contenuti nascosti.');
+}
 async function heic(file){const {default:convert}=await import('heic2any');const result=await convert({blob:file,toType:'image/jpeg',quality:.9,multiple:true});const imgs=Array.isArray(result)?result:[result];if(!imgs.length||imgs.length>30)throw Error('Numero immagini non supportato.');if(imgs.length===1){download(imgs[0],'heic-convertito.jpg');note('Conversione completata.');return}const items={};for(let i=0;i<imgs.length;i++)items['immagine-'+(i+1)+'.jpg']=new Uint8Array(await imgs[i].arrayBuffer());download(new Blob([zipSync(items,{level:0})],{type:'application/zip'}),'heic-immagini.zip');note(imgs.length+' immagini convertite.')}
 
 async function imageBitmapLocal(file){if(/\.(heic|heif)$/i.test(file.name||'')||/^image\/hei[cf]/i.test(file.type||'')){note('Decodifica HEIC locale…');const {heicTo}=await import('/assets/vendor/heic.js');return await heicTo({blob:file,type:'bitmap'})}return await createImageBitmap(file)}
