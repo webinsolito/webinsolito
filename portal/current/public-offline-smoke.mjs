@@ -8,12 +8,22 @@ const browser=await pw.launch({executablePath:await chromium.executablePath(),ar
 const context=await browser.newContext({acceptDownloads:true,viewport:{width:1280,height:800}}),page=await context.newPage();
 page.setDefaultTimeout(45000);
 page.on('pageerror',e=>console.log('PUBLIC BROWSER ERROR '+e.message));
+page.on('response',r=>{if(r.url().includes('offline-manifest'))console.log('PUBLIC MANIFEST RESPONSE '+r.status()+' '+r.url())});
+page.on('requestfailed',r=>{if(r.url().includes('offline-manifest'))console.log('PUBLIC MANIFEST FAILED '+r.failure()?.errorText)});
 function pass(n){checks.push(n);console.log('PUBLIC PASS '+n)}
 async function download(click){
   const [dl]=await Promise.all([page.waitForEvent('download'),click()]);
   return new Uint8Array(await fs.readFile(await dl.path()));
 }
 try{
+  for(const path of ['/offline-manifest.json','/offline-manifest.json/','/assets/offline.js','/sw.js']){
+    for(const prepare of [false,true]){
+      try{
+        const r=await fetch(base+path,{headers:prepare?{'X-WI-Offline-Prepare':'1'}:{},redirect:'follow'});
+        const text=await r.text();console.log('PUBLIC HTTP '+JSON.stringify({path,prepare,status:r.status,url:r.url,contentType:r.headers.get('content-type'),body:text.slice(0,200)}));
+      }catch(e){console.log('PUBLIC HTTP ERROR '+path+' '+e.message)}
+    }
+  }
   const res=await page.goto(base+'/offline/',{waitUntil:'domcontentloaded'});
   assert.equal(res.status(),200);
   assert.equal(new URL(page.url()).origin,base);
