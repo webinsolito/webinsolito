@@ -1,0 +1,88 @@
+name: Portal live forms and metadata QA
+on:
+  push:
+    branches:
+      - candidate/portal-metadata-cleanup-20261214
+    paths:
+      - '.github/workflows/portal-live-form-metadata-qa.yml'
+permissions:
+  contents: read
+jobs:
+  verify-live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+        working-directory: portal/current
+      - name: Verify published release and two new offline tools
+        working-directory: portal/current
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import fs from 'node:fs/promises';
+          import {chromium as pw} from 'playwright-core';
+          import chromium from '@sparticuz/chromium';
+          import {PDFDocument,PDFName,PDFRawStream,StandardFonts} from 'pdf-lib';
+          const base='https://webinsolito.vercel.app';
+          let report;
+          for(let attempt=0;attempt<18;attempt++){
+            try{
+              const response=await fetch(base+'/browser-verification.json?live-metadata='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(10000)});
+              const data=await response.json();
+              if(Object.keys(data).length===56&&Object.values(data).every(x=>x==='PASS')&&data['metadata-nested-xmp-preserves-text']==='PASS'){report=data;break}
+            }catch{}
+            await new Promise(resolve=>setTimeout(resolve,10000));
+          }
+          assert(report,'Expected public build report not accessible');
+          console.log('PUBLIC PASS production gate 56/56');
+          const browser=await pw.launch({executablePath:await chromium.executablePath(),args:[...chromium.args.filter(a=>a!=='--disable-web-security'),'--disable-gpu','--disable-dev-shm-usage','--no-sandbox'],headless:true});
+          const context=await browser.newContext({acceptDownloads:true}),page=await context.newPage();
+          page.setDefaultTimeout(45000);
+          async function download(button){
+            await button.click();
+            const link=page.locator('.wi-download').last();
+            await link.waitFor();
+            const [dl]=await Promise.all([page.waitForEvent('download'),link.click()]);
+            return new Uint8Array(await fs.readFile(await dl.path()));
+          }
+          try{
+            const res=await page.goto(base+'/offline/');assert.equal(res.status(),200);
+            await page.locator('#offline-go').click();
+            await page.locator('#offline-status').filter({hasText:/Preparazione completata|Preparazione non completata/}).waitFor({timeout:180000});
+            assert.match(await page.locator('#offline-status').innerText(),/Preparazione completata/);
+            console.log('PUBLIC PASS verified offline cache');
+            await context.setOffline(true);
+            const d=await PDFDocument.create(),p=d.addPage(),f=d.getForm();
+            f.createTextField('Codice fiscale').addToPage(p,{x:40,y:600,width:160,height:24});
+            f.createTextField('Comune di residenza').addToPage(p,{x:40,y:550,width:160,height:24});
+            assert.equal((await page.goto(base+'/strumenti/studio/?op=moduli')).status(),200);
+            await page.locator('#file').setInputFiles({name:'prova.pdf',mimeType:'application/pdf',buffer:Buffer.from(await d.save())});
+            await page.locator('#studio-run').click();
+            await page.getByLabel('Dati JSON dei campi').fill(JSON.stringify({CF:'TEST123',residencecity:'Brescia'}));
+            await page.getByRole('button',{name:'Compila da dati JSON'}).click();
+            const out=await PDFDocument.load(await download(page.getByRole('button',{name:'Esporta modulo compilato'})));
+            assert.equal(out.getForm().getTextField('Codice fiscale').getText(),'TEST123');
+            assert.equal(out.getForm().getTextField('Comune di residenza').getText(),'Brescia');
+            console.log('PUBLIC PASS offline form aliases');
+            const md=await PDFDocument.create(),mp=md.addPage(),font=await md.embedFont(StandardFonts.Helvetica);
+            mp.drawText('TESTO SELEZIONABILE',{x:40,y:600,font});
+            await font.embed();
+            const k=PDFName.of,r=md.context.register(md.context.stream('<x:xmpmeta>TEST_XMP</x:xmpmeta>',{Type:'Metadata',Subtype:'XML'}));
+            md.context.lookup(font.ref).set(k('Metadata'),r);
+            assert.equal((await page.goto(base+'/strumenti/studio/?op=pulizia')).status(),200);
+            await page.locator('#file').setInputFiles({name:'metadata.pdf',mimeType:'application/pdf',buffer:Buffer.from(await md.save())});
+            const b=await download(page.locator('#studio-run'));
+            const cleaned=await PDFDocument.load(b,{updateMetadata:false});
+            assert.equal(cleaned.context.enumerateIndirectObjects().filter(([,v])=>v instanceof PDFRawStream&&String(v.dict.get(k('Type')))==='/Metadata').length,0);
+            const extracted=await page.evaluate(async arr=>{const lib=await import('/assets/vendor/pdf.mjs');lib.GlobalWorkerOptions.workerSrc='/assets/vendor/pdf.worker.mjs';const doc=await lib.getDocument({data:new Uint8Array(arr),isEvalSupported:false}).promise;try{return (await (await doc.getPage(1)).getTextContent()).items.map(x=>x.str).join(' ')}finally{await doc.destroy()}},Array.from(b));
+            assert.match(extracted,/TESTO SELEZIONABILE/);
+            console.log('PUBLIC PASS offline nested metadata and text');
+            console.log('PUBLIC GATE PASS 4 checks');
+          }finally{await context.close();await browser.close()}
+          JS
