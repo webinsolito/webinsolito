@@ -2,7 +2,7 @@ import {normalizeCorners,sampleRGB} from './photo-geometry.mjs';
 
 import {PDFDocument,degrees,StandardFonts,rgb} from 'pdf-lib';
 import {PDFName,PDFRawStream,PDFRef,PDFDict,PDFArray} from 'pdf-lib';
-import {zipSync} from 'fflate';
+import {zipSync,Zip,ZipPassThrough} from 'fflate';
 const $=s=>document.querySelector(s),f=$('#studio'),op=$('#studio-op'),fields=$('#studio-fields'),out=$('#studio-result'),status=$('#studio-status'),run=$('#studio-run');
 const descriptions={"pdf":"Anteprime, riordino, rotazione, eliminazione e salvataggio senza rasterizzazione.","opt":"Riscrittura con object stream, mantenendo testo e contenuti. Il peso può non diminuire. I PDF con possibili firme digitali vengono restituiti senza modifiche.","firma":"Aggiungi testo e una firma grafica a una pagina. Non è una firma digitale certificata.","confronta":"Confronto del testo estratto, non delle immagini.","etichette":"Crea PDF A4 con etichette personalizzate e misure in millimetri.","foto":"Ritaglia con quattro angoli, correggi prospettiva e contrasto, esporta JPEG senza metadati.","tiff":"Converti TIFF in PNG; per più pagine scarica uno ZIP.","moduli":"Compila i campi AcroForm esistenti senza rasterizzare.","visivo":"Confronta le pagine alla stessa scala fisica, anche se hanno dimensioni diverse. Esporta immagini e rapporto CSV delle differenze.","metadati":"Ricostruisci il PDF come immagini, senza metadati, allegati o testo originale.","pulizia":"Rimuovi metadati standard e XMP mantenendo il testo. Non elimina dati nascosti nelle pagine.","heic":"Converti la prima immagine HEIC/HEIF in JPEG o PNG, con motore locale verificato.","heic-multi":"Converti più immagini HEIC in JPEG, modalità sperimentale.","heic-batch":"Converti l’immagine principale di più file HEIC/HEIF in sequenza. Scarica un archivio ZIP JPEG o PNG, senza inviare i file.","pdf-img-opt":"Riduci le immagini JPEG incorporate senza rasterizzare testo e grafica vettoriale. Le immagini speciali e i PDF con possibili firme digitali non vengono modificati."};let resources=[],busy=false,activePdf=null,epoch=0;
 function note(s){status.textContent=s}
@@ -100,23 +100,56 @@ async function tiff(file){
     if(!Number.isSafeInteger(w)||!Number.isSafeInteger(h)||w<1||h<1||w*h>16000000)throw Error('Immagine troppo grande o non supportata.');
     pixels+=w*h;if(pixels>48000000)throw Error('Massimo 48 megapixel complessivi: dividi il TIFF in file più piccoli.');
   }
-  const items={};let preview=null;
-  for(let i=0;i<pages.length;i++){
-    const p=pages[i],c=el('canvas');
-    try{
-      UTIF.decodeImage(buf,p);const rgba=UTIF.toRGBA8(p);
-      if(!p.width||!p.height||p.width!==p.t256[0]||p.height!==p.t257[0]||rgba.length!==p.width*p.height*4)throw Error('Dimensioni TIFF incoerenti.');
-      c.width=p.width;c.height=p.height;
-      c.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(rgba.buffer,rgba.byteOffset,rgba.byteLength),p.width,p.height),0,0);
-      if(i===0){preview=el('canvas');const ratio=Math.min(1,900/Math.max(c.width,c.height));preview.width=Math.max(1,Math.round(c.width*ratio));preview.height=Math.max(1,Math.round(c.height*ratio));preview.className='wi-qr-preview';preview.getContext('2d').drawImage(c,0,0,preview.width,preview.height)}
-      const b=await canvasBlob(c,'image/png');
-      encodedBytes+=b.size;if(encodedBytes>64*1024*1024)throw Error('Risultato oltre 64 MB: dividi il TIFF in file più piccoli.');
-      if(pages.length===1){out.append(preview);download(b,'tiff-convertito.png');note('Pagina TIFF convertita.');return}
-      items['pagina-'+(i+1)+'.png']=new Uint8Array(await b.arrayBuffer());note('Pagina '+(i+1)+' / '+pages.length);
-    }finally{delete p.data;c.width=c.height=1}
+  // Reject truncated strips/tiles before allocating decoded images or exporting any page.
+  for(const [i,p] of pages.entries())for(const [offsets,counts] of [[p.t273,p.t279],[p.t324,p.t325]]){
+    if(offsets===undefined&&counts===undefined)continue;
+    if(!offsets||!counts||!offsets.length||offsets.length!==counts.length)throw Error('Pagina '+(i+1)+': struttura TIFF non valida.');
+    for(let j=0;j<offsets.length;j++){
+      const off=offsets[j],len=counts[j];
+      if(!Number.isSafeInteger(off)||!Number.isSafeInteger(len)||off<0||len<1||off>buf.byteLength||len>buf.byteLength-off)throw Error('Pagina '+(i+1)+': TIFF troncato o danneggiato.');
+    }
   }
-  const archive=zipSync(items,{level:0});if(preview)out.append(preview);
-  download(new Blob([archive],{type:'application/zip'}),'tiff-pagine.zip');note(pages.length+' pagine TIFF convertite.');
+  const parts=[];let zipError=null,zipFinished=false,preview=null;
+  const archive=pages.length>1?new Zip((err,chunk,final)=>{
+    if(err){zipError=err;return}
+    if(chunk.length)parts.push(new Blob([chunk]));
+    if(final)zipFinished=true;
+  }):null;
+  const c=el('canvas');
+  try{
+    for(let i=0;i<pages.length;i++){
+      const p=pages[i];
+      try{
+        note('Conversione pagina '+(i+1)+' / '+pages.length+'…');
+        // Keep decoded pixel arrays inside a synchronous scope, not across PNG encoding.
+        {
+          UTIF.decodeImage(buf,p);const rgba=UTIF.toRGBA8(p);
+          delete p.data;
+          if(!p.width||!p.height||p.width!==p.t256[0]||p.height!==p.t257[0]||rgba.length!==p.width*p.height*4)throw Error('Dimensioni TIFF incoerenti.');
+          c.width=p.width;c.height=p.height;
+          c.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(rgba.buffer,rgba.byteOffset,rgba.byteLength),p.width,p.height),0,0);
+        }
+        if(i===0){preview=el('canvas');const ratio=Math.min(1,900/Math.max(c.width,c.height));preview.width=Math.max(1,Math.round(c.width*ratio));preview.height=Math.max(1,Math.round(c.height*ratio));preview.className='wi-qr-preview';preview.getContext('2d').drawImage(c,0,0,preview.width,preview.height)}
+        const b=await canvasBlob(c,'image/png');
+        c.width=c.height=1;
+        encodedBytes+=b.size;if(encodedBytes>64*1024*1024)throw Error('Risultato oltre 64 MB: dividi il TIFF in file più piccoli.');
+        if(!archive){out.append(preview);download(b,'tiff-convertito.png');note('Pagina TIFF convertita.');return}
+        // Store PNG bytes without recompressing or allocating an archive-sized Uint8Array.
+        const entry=new ZipPassThrough('pagina-'+(i+1)+'.png');
+        archive.add(entry);
+        entry.push(new Uint8Array(await b.arrayBuffer()),true);
+        if(zipError)throw zipError;
+      }finally{delete p.data;c.width=c.height=1}
+    }
+    archive.end();
+    if(zipError)throw zipError;
+    if(!zipFinished)throw Error('Archivio TIFF incompleto.');
+    const result=new Blob(parts,{type:'application/zip'});
+    parts.length=0;
+    if(preview)out.append(preview);
+    download(result,'tiff-pagine.zip');note(pages.length+' pagine TIFF convertite.');
+  }catch(e){parts.length=0;if(preview)preview.width=preview.height=1;throw e}
+  finally{c.width=c.height=1;archive?.terminate()}
 }
 
 function labelModels(){const key='wi-label-models-v1',box=el('div'),select=el('select'),name=el('input');name.placeholder='Nome modello';name.maxLength=60;select.setAttribute('aria-label','Modelli salvati');function read(){try{return JSON.parse(localStorage.getItem(key)||'{}')}catch{return {}}}function refresh(){select.replaceChildren(new Option('Scegli un modello',''));for(const n of Object.keys(read()))select.append(new Option(n,n))}const saveBtn=button('Salva modello',()=>{const n=name.value.trim();if(!n||['__proto__','constructor','prototype'].includes(n)){note('Nome modello non valido.');return}try{const a=read();a[n]=Object.fromEntries(['label-text','lw','lh','count','label-left','label-top','label-gapx','label-gapy','label-dx','label-dy','label-start'].map(k=>[k,$('#'+k).value]));localStorage.setItem(key,JSON.stringify(a));refresh();select.value=n;note('Modello salvato su questo dispositivo.')}catch{note('Archivio locale non disponibile.')}});const load=button('Carica modello',()=>{const x=read()[select.value];if(!x)return;const defaults={'label-left':10,'label-top':10,'label-gapx':0,'label-gapy':0,'label-dx':0,'label-dy':0,'label-start':1};for(const k of ['label-text','lw','lh','count','label-left','label-top','label-gapx','label-gapy','label-dx','label-dy','label-start'])if(x[k]!==undefined||Object.hasOwn(defaults,k))$('#'+k).value=x[k]??defaults[k];note('Modello caricato.')});const del=button('Elimina modello',()=>{try{const a=read();delete a[select.value];localStorage.setItem(key,JSON.stringify(a));refresh();note('Modello eliminato.')}catch{note('Archivio locale non disponibile.')}});refresh();box.className='wi-models';box.append(el('strong','Modelli locali'),name,select,saveBtn,load,del);fields.append(box)}

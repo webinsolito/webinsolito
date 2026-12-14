@@ -8,6 +8,7 @@ on:
       - candidate/portal-smart-form-20261214
       - candidate/portal-integrated-smart-form-20261214
       - candidate/portal-metadata-cleanup-20261214
+      - candidate/portal-tiff-memory-20261214
     paths:
       - 'portal/**'
       - '.github/workflows/portal-photo-candidate-qa.yml'
@@ -26,7 +27,7 @@ jobs:
         with:
           node-version: '22'
       - name: Preserve exact editorial snapshot
-        if: github.ref_name == 'candidate/portal-integrated-smart-form-20261214' || github.ref_name == 'candidate/portal-metadata-cleanup-20261214'
+        if: github.ref_name == 'candidate/portal-integrated-smart-form-20261214' || github.ref_name == 'candidate/portal-metadata-cleanup-20261214' || github.ref_name == 'candidate/portal-tiff-memory-20261214'
         run: |
           git fetch --no-tags --depth=1 origin 82c436b7bbb473541643b3178cd136b730e5bbce
           git diff --exit-code FETCH_HEAD HEAD -- portal/current/guide portal/current/en/guides portal/current/search-index.json portal/current/sitemap.xml
