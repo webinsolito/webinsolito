@@ -1,0 +1,26 @@
+name: TIFF comparative memory benchmark
+on:
+  push:
+    branches:
+      - candidate/portal-tiff-memory-20261214
+    paths:
+      - '.github/workflows/portal-tiff-ram-qa.yml'
+      - 'portal/current/tiff-memory-benchmark.mjs'
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+        working-directory: portal/current
+      - run: node tiff-memory-benchmark.mjs
+        working-directory: portal/current
