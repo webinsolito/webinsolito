@@ -110,3 +110,59 @@ export function correctDocumentTone(data,width,height,{shadow=false,contrast=fal
  }
  return stats;
 }
+
+/* Localized highlight review. Detect bright islands relative to the surrounding paper.
+ * Fully clipped pixels are never reconstructed; the caller must warn about lost detail.
+ * All measurements use a bounded sampling grid. Only eligible highlight pixels change. */
+export function reviewDocumentGlare(data,width,height,{attenuate=false}={}){
+ if(!Number.isSafeInteger(width)||!Number.isSafeInteger(height)||width<1||height<1||width*height>4000000||data.length!==width*height*4)throw Error('Dimensioni immagine non valide.');
+ const clamp=(v,l,h)=>Math.max(l,Math.min(h,v)), lum=(r,g,b)=>Math.round(.299*r+.587*g+.114*b);
+ const pct=(h,n,p)=>{let sum=0;for(let i=0;i<256;i++){sum+=h[i];if(sum>=n*p)return i}return 255};
+ const tile=Math.max(16,Math.ceil(Math.max(width,height)/32)),cols=Math.ceil(width/tile),rows=Math.ceil(height/tile),N=cols*rows;
+ const paper=new Uint8Array(N),valid=new Uint8Array(N),clipped=new Uint8Array(N),hot=new Uint8Array(N),strength=new Float32Array(N),hist=new Uint32Array(256),global=new Uint32Array(256);
+ let samples=0,neutral=0,eligible=0;
+ for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){
+  hist.fill(0);let n=0,total=0,c=0,h=0;
+  for(let y=j*tile;y<Math.min(height,(j+1)*tile);y+=2)for(let x=i*tile;x<Math.min(width,(i+1)*tile);x+=2){
+   const k=(y*width+x)*4,r=data[k],g=data[k+1],b=data[k+2],min=Math.min(r,g,b),max=Math.max(r,g,b),v=lum(r,g,b);total++;
+   if(v>=100&&max-min<=30){n++;hist[v]++;global[v]++;if(min>=253)c++;if(v>=235)h++}
+  }
+  samples+=total;neutral+=n;const k=j*cols+i;
+  if(n>=Math.max(3,total*.60)){valid[k]=1;eligible++;paper[k]=pct(hist,n,.65);clipped[k]=Math.round(100*c/total);hot[k]=Math.round(100*h/total)}
+ }
+ const stats={status:'clear',suspectTiles:0,clippedTiles:0,attenuatedPixels:0,gridTiles:N,analysisBytes:paper.byteLength+valid.byteLength+clipped.byteLength+hot.byteLength+strength.byteLength+hist.byteLength+global.byteLength};
+ if(neutral<samples*.60||eligible<N*.65){stats.status='uncertain';return stats}
+ const baseline=pct(global,neutral,.5);
+ if(baseline<125){stats.status='uncertain';return stats}
+ // White pages by themselves are not evidence of glare.
+ // A candidate must have substantially darker surrounding paper on multiple sides.
+ for(let j=1;j<rows-1;j++)for(let i=1;i<cols-1;i++){
+  const k=j*cols+i;if(!valid[k]||paper[k]<238||hot[k]<45||paper[k]-baseline<18)continue;
+  const ring=[];let sides=0;
+  for(const [dx,dy] of [[-1,0],[1,0],[0,-1],[0,1]]){
+   let found=false;
+   for(let r=1;r<=3;r++){const x=i+dx*r,y=j+dy*r;if(x<0||x>=cols||y<0||y>=rows)break;const l=y*cols+x;if(valid[l]&&paper[l]<=paper[k]-18&&paper[l]>=baseline-25){ring.push(paper[l]);found=true;break}}
+   if(found)sides++;
+  }
+  if(sides<3)continue;
+  ring.sort((a,b)=>a-b);const local=ring[Math.floor(ring.length/2)];
+  stats.suspectTiles++;if(clipped[k]>=12){stats.clippedTiles++;continue}
+  strength[k]=Math.min(18,Math.max(0,paper[k]-local-4));
+ }
+ if(!stats.suspectTiles)return stats;
+ stats.status=stats.clippedTiles?'clipped':'suspected';
+ // Do not alter clipped pixels or colored/dark details. Limit correction to local highlights.
+ if(!attenuate)return stats;
+ for(let j=1;j<rows-1;j++)for(let i=1;i<cols-1;i++){
+  const k=j*cols+i;if(strength[k]<=0)continue;
+  for(let y=j*tile;y<Math.min(height,(j+1)*tile);y++)for(let x=i*tile;x<Math.min(width,(i+1)*tile);x++){
+   const off=(y*width+x)*4,r=data[off],g=data[off+1],b=data[off+2],min=Math.min(r,g,b),max=Math.max(r,g,b),v=lum(r,g,b);
+   if(max-min>18||min>=253||v<225)continue;
+   const edge=Math.min(1,(x-i*tile+1)/4,((i+1)*tile-x)/4,(y-j*tile+1)/4,((j+1)*tile-y)/4);
+   const delta=Math.round(strength[k]*edge*clamp((v-225)/20,0,1));if(!delta)continue;
+   for(let c=0;c<3;c++)data[off+c]-=delta;stats.attenuatedPixels++;
+  }
+ }
+ if(stats.attenuatedPixels&&!stats.clippedTiles)stats.status='attenuated';
+ return stats;
+}

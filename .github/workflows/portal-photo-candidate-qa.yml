@@ -32,6 +32,7 @@ on:
       - candidate/portal-home-focus-guide67-20261214
       - candidate/portal-photo-tonal-guide67-20261214
       - candidate/portal-photo-tonal-guide68-20261214
+      - candidate/portal-glare-review-guide68-20261214
     paths:
       - 'portal/**'
       - '.github/workflows/portal-photo-candidate-qa.yml'
@@ -100,7 +101,7 @@ jobs:
           git fetch --no-tags --depth=1 origin 58f3935bc1a2817b309ada9cc459b6c00d8db614
           git diff --exit-code FETCH_HEAD HEAD -- portal/current/guide portal/current/en/guides portal/current/search-index.json portal/current/sitemap.xml
       - name: Preserve guide 68 editorial snapshot
-        if: github.ref_name == 'candidate/portal-photo-tonal-guide68-20261214'
+        if: github.ref_name == 'candidate/portal-photo-tonal-guide68-20261214' || github.ref_name == 'candidate/portal-glare-review-guide68-20261214'
         run: |
           git fetch --no-tags --depth=1 origin 391f082a5f8571ff2249f7696be1aa627df2457c
           git diff --exit-code FETCH_HEAD HEAD -- portal/current/guide portal/current/en/guides portal/current/search-index.json portal/current/sitemap.xml
@@ -119,6 +120,7 @@ jobs:
           node portal/tests/photo-geometry.test.mjs
           if [ -f portal/tests/photo-edges.test.mjs ]; then node portal/tests/photo-edges.test.mjs; fi
           node portal/tests/photo-tonal.test.mjs
+          node portal/tests/photo-glare.test.mjs
       - name: Install existing portal dependencies
         working-directory: portal/current
         run: npm install --no-audit --no-fund
