@@ -336,7 +336,36 @@ async function cleanInfo(file){
   download(new Blob([b],{type:'application/pdf'}),'pdf-metadati-rimossi.pdf');
   note('Metadati Info e XMP standard rimossi: '+r.removedLinks+' collegamenti e '+r.removedObjects+' oggetti. Testo conservato. '+(r.shared||r.unrecognized?'Attenzione: '+r.shared+' oggetti condivisi e '+r.unrecognized+' collegamenti non riconosciuti conservati per evitare danni. ':'')+'Non è un oscuramento né una bonifica completa di contenuti nascosti.');
 }
-async function heic(file){const {default:convert}=await import('heic2any');const result=await convert({blob:file,toType:'image/jpeg',quality:.9,multiple:true});const imgs=Array.isArray(result)?result:[result];if(!imgs.length||imgs.length>30)throw Error('Numero immagini non supportato.');if(imgs.length===1){download(imgs[0],'heic-convertito.jpg');note('Conversione completata.');return}const items={};for(let i=0;i<imgs.length;i++)items['immagine-'+(i+1)+'.jpg']=new Uint8Array(await imgs[i].arrayBuffer());download(new Blob([zipSync(items,{level:0})],{type:'application/zip'}),'heic-immagini.zip');note(imgs.length+' immagini convertite.')}
+async function heic(file){
+  if(!file.size||file.size>20*1024*1024)throw Error('Il contenitore HEIC deve essere compreso tra 1 byte e 20 MB.');
+  note('Decodifica delle immagini HEIC…');
+  const {default:convert}=await import('heic2any');
+  const result=await convert({blob:file,toType:'image/jpeg',quality:.9,multiple:true});
+  const imgs=Array.isArray(result)?result:[result];
+  if(!imgs.length||imgs.length>30)throw Error('Numero immagini non supportato (massimo 30).');
+  let encoded=0;
+  for(const b of imgs){
+    if(!(b instanceof Blob)||!b.size||b.type!=='image/jpeg')throw Error('Immagine JPEG non valida: nessun risultato esportato.');
+    encoded+=b.size;if(encoded>64*1024*1024)throw Error('Risultato oltre 64 MB: usa un contenitore più piccolo.');
+  }
+  if(imgs.length===1){progress('running','Immagine HEIC convertita',1,1);download(imgs[0],'heic-convertito.jpg');note('Conversione completata.');return}
+  const parts=[];let zipError=null,finished=false;
+  const archive=new Zip((err,chunk,final)=>{if(err){zipError=err;return}if(chunk.length)parts.push(new Blob([chunk]));if(final)finished=true});
+  try{
+    for(let i=0;i<imgs.length;i++){
+      const entry=new ZipPassThrough('immagine-'+(i+1)+'.jpg');
+      archive.add(entry);
+      entry.push(new Uint8Array(await imgs[i].arrayBuffer()),true);
+      if(zipError)throw zipError;
+      progress('running','Immagini HEIC archiviate',i+1,imgs.length+1);
+    }
+    note('Completamento archivio ZIP…');archive.end();
+    if(zipError)throw zipError;if(!finished)throw Error('Archivio HEIC incompleto.');
+    const blob=new Blob(parts,{type:'application/zip'});
+    download(blob,'heic-immagini.zip');progress('running','Archivio HEIC completato',imgs.length+1,imgs.length+1);
+    note(imgs.length+' immagini convertite.');
+  }finally{parts.length=0;archive.terminate()}
+}
 
 async function imageBitmapLocal(file){if(/\.(heic|heif)$/i.test(file.name||'')||/^image\/hei[cf]/i.test(file.type||'')){note('Decodifica HEIC locale…');const {heicTo}=await import('/assets/vendor/heic.js');return await heicTo({blob:file,type:'bitmap'})}return await createImageBitmap(file)}
 async function convertHEIC(file){const {heicTo}=await import('/assets/vendor/heic.js');const type=$('#heic-format').value;note('Decodifica HEIC locale…');const b=await heicTo({blob:file,type,quality:.9});if(!(b instanceof Blob))throw Error('Conversione non riuscita.');const img=el('img');img.className='wi-qr-preview';img.alt='Anteprima conversione HEIC';const u=URL.createObjectURL(b);resources.push(u);img.src=u;out.append(img);download(b,type==='image/png'?'convertito.png':'convertito.jpg');note('Immagine principale convertita. Verifica il risultato.')}
@@ -345,7 +374,9 @@ async function heicBatch(){
   if(!files.length||files.length>20)throw Error('Seleziona da 1 a 20 file HEIC/HEIF.');
   if(!['image/jpeg','image/png'].includes(type)||!Number.isFinite(q)||q<.4||q>.95||!Number.isInteger(max)||max<600||max>4096)throw Error('Parametri non validi.');
   let total=0;for(const f of files){if(!f.size||f.size>20*1024*1024)throw Error('Ogni file deve essere compreso tra 1 byte e 20 MB.');total+=f.size;if(total>80*1024*1024)throw Error('Massimo 80 MB complessivi.')}
-  const {heicTo}=await import('/assets/vendor/heic.js'),items={};
+  const {heicTo}=await import('/assets/vendor/heic.js');
+  const parts=[];let zipError=null,zipFinished=false;
+  const archive=new Zip((err,chunk,final)=>{if(err){zipError=err;return}if(chunk.length)parts.push(new Blob([chunk]));if(final)zipFinished=true});
   let encoded=0,preview=null;
   try{
     for(let i=0;i<files.length;i++){
@@ -364,15 +395,16 @@ async function heicBatch(){
         if(b.type!==type)throw Error('Formato di esportazione non disponibile.');
         encoded+=b.size;if(encoded>64*1024*1024)throw Error('Risultato oltre 64 MB: riduci la risoluzione o dividi il gruppo.');
         if(i===0){preview=el('canvas');const ratio=Math.min(1,640/Math.max(c.width,c.height));preview.width=Math.max(1,Math.round(c.width*ratio));preview.height=Math.max(1,Math.round(c.height*ratio));preview.getContext('2d').drawImage(c,0,0,preview.width,preview.height);preview.className='wi-qr-preview';preview.setAttribute('aria-label','Anteprima prima immagine convertita')}
-        items['immagine-'+String(i+1).padStart(3,'0')+(type==='image/png'?'.png':'.jpg')]=new Uint8Array(await b.arrayBuffer());progress('running','Immagini HEIC convertite',i+1,files.length);
+        const entry=new ZipPassThrough('immagine-'+String(i+1).padStart(3,'0')+(type==='image/png'?'.png':'.jpg'));archive.add(entry);entry.push(new Uint8Array(await b.arrayBuffer()),true);if(zipError)throw zipError;progress('running','Immagini HEIC convertite',i+1,files.length+1);
       }catch(e){throw Error('File '+(i+1)+' non convertito: '+(e?.message||'errore di decodifica')+'. Nessun archivio parziale esportato.')}
       finally{bitmap?.close?.();c.width=c.height=1}
     }
-    const archive=zipSync(items,{level:0});
+    note('Completamento archivio ZIP…');archive.end();if(zipError)throw zipError;if(!zipFinished)throw Error('Archivio HEIC incompleto.');
+    const result=new Blob(parts,{type:'application/zip'});
     if(preview)out.append(preview);
-    download(new Blob([archive],{type:'application/zip'}),'heic-conversione-multipla.zip');
+    download(result,'heic-conversione-multipla.zip');progress('running','Archivio HEIC completato',files.length+1,files.length+1);
     note(files.length+' immagini convertite in '+(type==='image/png'?'PNG':'JPEG')+'. Una immagine principale per file.');
-  }catch(e){if(preview)preview.width=preview.height=1;throw e}
+  }catch(e){if(preview)preview.width=preview.height=1;throw e}finally{parts.length=0;archive.terminate()}
 }
 async function optimizeImages(file){
   const d=await doc(file),q=Number($('#jpeg-quality').value)/100,max=Number($('#jpeg-limit').value);
