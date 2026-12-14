@@ -1,5 +1,5 @@
 
-import {PDFDocument} from 'pdf-lib';
+import {PDFDocument,PDFName} from 'pdf-lib';
 import QRCode from 'qrcode';
 import {zipSync,strToU8} from 'fflate';
 const $=s=>document.querySelector(s), form=$('#lab'), op=$('#op'), fields=$('#lab-fields'), out=$('#lab-result'), status=$('#lab-status'), run=$('#run'), reset=$('#reset-lab');
@@ -29,15 +29,64 @@ function blob(c,type,q=.85){return new Promise((ok,fail)=>c.toBlob(b=>b&&b.type=
 async function addRaster(doc,c,v,q){const b=await blob(c,'image/jpeg',q),im=await doc.embedJpg(await b.arrayBuffer()),page=doc.addPage([v.width,v.height]);page.drawImage(im,{x:0,y:0,width:v.width,height:v.height})}
 async function convert(f,max,type,q){const im=await createImageBitmap(f);try{const scale=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*scale));c.height=Math.max(1,Math.round(im.height*scale));const ctx=c.getContext('2d');if(type==='image/jpeg'){ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height)}ctx.drawImage(im,0,0,c.width,c.height);return await blob(c,type,q)}finally{im.close()}}
 async function zip(items,name){link(new Blob([zipSync(items,{level:0})],{type:'application/zip'}),name,'Scarica ZIP')}
-async function previewRed(file){const d=await pdfjs(file);red={d,rects:{},page:1};const controls=document.createElement('div'), label=document.createElement('span'), prev=document.createElement('button'), next=document.createElement('button'), undo=document.createElement('button'), exportBtn=document.createElement('button'), canvas=document.createElement('canvas');for(const b of [prev,next,undo,exportBtn])b.type='button';prev.textContent='Precedente';next.textContent='Successiva';undo.textContent='Annulla ultimo rettangolo';exportBtn.textContent='Esporta PDF oscurato';canvas.className='wi-redaction-canvas';canvas.setAttribute('aria-label','Anteprima pagina da oscurare mediante trascinamento');controls.className='wi-lab-actions';controls.append(prev,label,next,undo,exportBtn);out.append(controls,canvas);let image,start=null,rectPreview=null;
-function paint(){if(!image)return;const ctx=canvas.getContext('2d');ctx.drawImage(image,0,0);ctx.fillStyle='#000';for(const r of [...(red.rects[red.page]||[]),...(rectPreview?[rectPreview]:[])])ctx.fillRect(r[0]*canvas.width,r[1]*canvas.height,r[2]*canvas.width,r[3]*canvas.height)}
-async function show(){prev.disabled=next.disabled=undo.disabled=exportBtn.disabled=true;const item=await render(d,red.page,1300);image=item.c;canvas.width=image.width;canvas.height=image.height;label.textContent='Pagina '+red.page+' / '+d.numPages;paint();prev.disabled=red.page<=1;next.disabled=red.page>=d.numPages;undo.disabled=false;exportBtn.disabled=false}
-const xy=e=>{const r=canvas.getBoundingClientRect();return [Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),Math.min(1,Math.max(0,(e.clientY-r.top)/r.height))]};
-function rect(a,b){return [Math.min(a[0],b[0]),Math.min(a[1],b[1]),Math.abs(a[0]-b[0]),Math.abs(a[1]-b[1])]}
-canvas.onpointerdown=e=>{if(!image||busy)return;start=xy(e);canvas.setPointerCapture(e.pointerId)};canvas.onpointermove=e=>{if(start){rectPreview=rect(start,xy(e));paint()}};canvas.onpointerup=e=>{if(!start)return;const r=rect(start,xy(e));if(r[2]>.003&&r[3]>.003)(red.rects[red.page]??=[]).push(r);start=rectPreview=null;paint()};canvas.onpointercancel=()=>{start=rectPreview=null;paint()};
-prev.onclick=async()=>{red.page--;try{await show()}catch(e){note(e.message)}};next.onclick=async()=>{red.page++;try{await show()}catch(e){note(e.message)}};undo.onclick=()=>{red.rects[red.page]?.pop();paint()};
-exportBtn.onclick=async()=>{if(busy)return;if(!Object.values(red.rects).some(a=>a.length)){note('Seleziona almeno una zona.');return}busy=true;run.disabled=reset.disabled=op.disabled=exportBtn.disabled=prev.disabled=next.disabled=undo.disabled=true;try{const result=await PDFDocument.create();for(let i=1;i<=d.numPages;i++){note('Ricostruzione pagina '+i+' / '+d.numPages);const {c,v}=await render(d,i,2000);const ctx=c.getContext('2d');ctx.fillStyle='#000';for(const r of red.rects[i]||[])ctx.fillRect(Math.floor(r[0]*c.width)-2,Math.floor(r[1]*c.height)-2,Math.ceil(r[2]*c.width)+5,Math.ceil(r[3]*c.height)+5);const png=await blob(c,'image/png'),im=await result.embedPng(await png.arrayBuffer()),page=result.addPage([v.width,v.height]);page.drawImage(im,{x:0,y:0,width:v.width,height:v.height});c.width=c.height=1}link(await savePDF(result),'oscurato.pdf','Scarica PDF ricostruito');note('Controlla tutte le pagine esportate: solo le zone selezionate sono state oscurate.')}catch(e){note('Errore: '+e.message)}finally{busy=false;run.disabled=reset.disabled=op.disabled=exportBtn.disabled=undo.disabled=false;prev.disabled=red.page<=1;next.disabled=red.page>=d.numPages}};
-await show();note('Anteprima pronta. Trascina sulle zone da oscurare.')}
+async function previewRed(file){
+  const d=await pdfjs(file),session={d,rects:{},page:1};red=session;
+  const controls=document.createElement('div'),label=document.createElement('span'),summary=document.createElement('p'),prev=document.createElement('button'),next=document.createElement('button'),undo=document.createElement('button'),exportBtn=document.createElement('button'),canvas=document.createElement('canvas');
+  for(const b of [prev,next,undo,exportBtn])b.type='button';
+  prev.textContent='Precedente';next.textContent='Successiva';undo.textContent='Annulla ultimo rettangolo';exportBtn.textContent='Esporta PDF oscurato';
+  canvas.className='wi-redaction-canvas';canvas.setAttribute('aria-label','Anteprima pagina da oscurare mediante trascinamento');
+  summary.id='redaction-summary';summary.setAttribute('role','status');summary.setAttribute('aria-live','polite');summary.setAttribute('aria-label','Riepilogo oscuramenti');controls.className='wi-lab-actions';controls.append(prev,label,next,undo,exportBtn);out.append(controls,summary,canvas);
+  let image,start=null,rectPreview=null,pointer=null,loading=false,exportLink=null;
+  const invalidate=()=>{if(exportLink){const url=exportLink.href;URL.revokeObjectURL(url);urls=urls.filter(x=>x!==url);exportLink.remove();exportLink=null;note('Modifiche non esportate. Genera nuovamente il PDF oscurato.')}};
+  function updateSummary(){const marked=Object.values(session.rects).filter(a=>a.length).length,total=Object.values(session.rects).reduce((n,a)=>n+a.length,0);summary.textContent=total+' zone su '+marked+' / '+d.numPages+' pagine. '+(marked<d.numPages?'Le altre '+(d.numPages-marked)+' pagine manterranno il contenuto visibile.':'Verifica visivamente tutte le zone prima di condividere.')}
+  function paint(){if(!image)return;const ctx=canvas.getContext('2d',{alpha:false});ctx.drawImage(image,0,0);ctx.fillStyle='#000';for(const r of [...(session.rects[session.page]||[]),...(rectPreview?[rectPreview]:[])])ctx.fillRect(r[0]*canvas.width,r[1]*canvas.height,r[2]*canvas.width,r[3]*canvas.height)}
+  function setControls(locked){prev.disabled=locked||session.page<=1;next.disabled=locked||session.page>=d.numPages;undo.disabled=locked;exportBtn.disabled=locked}
+  function cancelPointer(){const id=pointer;start=rectPreview=null;pointer=null;if(id!==null&&canvas.hasPointerCapture(id))canvas.releasePointerCapture(id)}
+  async function show(target=session.page){
+    loading=true;setControls(true);cancelPointer();let item;
+    try{item=await render(d,target,1300);if(red!==session){item.c.width=item.c.height=1;return}
+      if(image)image.width=image.height=1;image=item.c;session.page=target;canvas.width=image.width;canvas.height=image.height;label.textContent='Pagina '+session.page+' / '+d.numPages;paint();updateSummary();
+    }finally{loading=false;if(red===session)setControls(false)}
+  }
+  const xy=e=>{const r=canvas.getBoundingClientRect();return [Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),Math.min(1,Math.max(0,(e.clientY-r.top)/r.height))]};
+  function rect(a,b){return [Math.min(a[0],b[0]),Math.min(a[1],b[1]),Math.abs(a[0]-b[0]),Math.abs(a[1]-b[1])]}
+  canvas.onpointerdown=e=>{if(!image||busy||loading||pointer!==null||!e.isPrimary||(e.pointerType==='mouse'&&e.button!==0))return;pointer=e.pointerId;start=xy(e);canvas.setPointerCapture(pointer)};
+  canvas.onpointermove=e=>{if(start&&e.pointerId===pointer&&!loading&&!busy){rectPreview=rect(start,xy(e));paint()}};
+  canvas.onpointerup=e=>{if(!start||e.pointerId!==pointer)return;const r=rect(start,xy(e));if(!loading&&!busy&&r[2]>.003&&r[3]>.003){(session.rects[session.page]??=[]).push(r);invalidate();updateSummary()}cancelPointer();paint()};
+  canvas.onpointercancel=canvas.onlostpointercapture=()=>{start=rectPreview=null;pointer=null;paint()};
+  async function navigate(delta){if(busy||loading)return;busy=true;run.disabled=reset.disabled=op.disabled=true;try{await show(session.page+delta)}catch(e){note('Errore: '+e.message)}finally{busy=false;run.disabled=reset.disabled=op.disabled=false}}
+  prev.onclick=()=>navigate(-1);next.onclick=()=>navigate(1);
+  undo.onclick=()=>{if(busy||loading)return;cancelPointer();if(session.rects[session.page]?.length){session.rects[session.page].pop();invalidate();updateSummary()}paint()};
+  exportBtn.onclick=async()=>{
+    if(busy||loading)return;
+    cancelPointer();paint();
+    if(!Object.values(session.rects).some(a=>a.length)){note('Seleziona almeno una zona.');return}
+    invalidate();busy=true;run.disabled=reset.disabled=op.disabled=true;setControls(true);
+    try{
+      const result=await PDFDocument.create();
+      for(let i=1;i<=d.numPages;i++){
+        note('Ricostruzione pagina '+i+' / '+d.numPages);
+        const {c,v}=await render(d,i,2000);
+        try{
+          const ctx=c.getContext('2d',{alpha:false});ctx.fillStyle='#000';
+          for(const r of session.rects[i]||[]){
+            const left=Math.max(0,Math.floor(r[0]*c.width)-2),top=Math.max(0,Math.floor(r[1]*c.height)-2),right=Math.min(c.width,Math.ceil((r[0]+r[2])*c.width)+2),bottom=Math.min(c.height,Math.ceil((r[1]+r[3])*c.height)+2);
+            ctx.fillRect(left,top,right-left,bottom-top);
+          }
+          const png=await blob(c,'image/png'),im=await result.embedPng(await png.arrayBuffer()),page=result.addPage([v.width,v.height]);
+          page.drawImage(im,{x:0,y:0,width:v.width,height:v.height});
+          // Reconstructed pages need no annotation dictionary, including empty containers.
+          page.node.delete(PDFName.of('Annots'));
+        }finally{c.width=c.height=1;(await d.getPage(i)).cleanup()}
+      }
+      exportLink=link(await savePDF(result),'oscurato.pdf','Scarica PDF ricostruito');
+      const unmarked=d.numPages-Object.values(session.rects).filter(a=>a.length).length;
+      note('Controlla tutte le pagine esportate: solo le zone selezionate sono state oscurate. '+(unmarked?unmarked+(unmarked===1?' pagina senza oscuramenti.':' pagine senza oscuramenti.'):'Tutte le pagine hanno almeno un oscuramento.'));
+    }catch(e){invalidate();note('Errore: '+e.message)}
+    finally{busy=false;run.disabled=reset.disabled=op.disabled=false;setControls(false)}
+  };
+  await show();note('Anteprima pronta. Trascina sulle zone da oscurare.');
+}
 async function execute(){const m=op.value;if(m==='qr'){const c=document.createElement('canvas');await QRCode.toCanvas(c,$('#qr-text').value,{width:Number($('#qr-size').value),errorCorrectionLevel:'M',margin:4});c.className='wi-qr-preview';out.append(c);link(await blob(c,'image/png'),'qrcode.png','Scarica QR PNG');return}
 const fs=files();
 if(m==='verifica'){const h=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await fs[0].arrayBuffer())),b=>b.toString(16).padStart(2,'0')).join('');const expected=$('#expected').value.toLowerCase(),p=document.createElement('p');p.textContent=h+(expected?(expected===h?' — corrisponde':' — NON corrisponde'):'');out.append(p);link(new Blob([h+'  '+fs[0].name+'\n'],{type:'text/plain'}),'sha256.txt');return}
