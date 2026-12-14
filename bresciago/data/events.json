@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-12T22:41:40.364406+00:00",
-  "count": 57,
+  "generated_at": "2026-12-13T22:11:42.519610+00:00",
+  "count": 56,
   "sources": [
     {
       "name": "Comune di Brescia",
@@ -14,7 +14,7 @@
       "name": "Visit Brescia",
       "ok": true,
       "links": 59,
-      "events": 57,
+      "events": 56,
       "errors": 0
     }
   ],
@@ -468,21 +468,6 @@
       "note": "Ogni anno in concomitanza con le festività natalizie il Museo Diocesano di Brescia ospita la mostra \"Adoremus\": scopri di più!",
       "source": "Visit Brescia",
       "image": "https://www.visitbrescia.it/wp-content/uploads/Carlo-Crivelli-La-Madonna-col-Bambino.jpeg"
-    },
-    {
-      "id": "auto-26ce45d7770243",
-      "title": "La Strada Winter 2026/2027",
-      "date": "2026-12-11",
-      "end_date": "2026-12-11",
-      "time": "",
-      "place": "Brescia Varie location , Brescia",
-      "area": "Brescia e provincia",
-      "cat": "Cultura",
-      "price": null,
-      "url": "https://www.visitbrescia.it/eventi/la-strada-winter/",
-      "note": "Con La Strada Winter ogni anno in programma a Brescia performance di teatro da strada, circo contemporaneo, clown e molto altro. Clicca qui!",
-      "source": "Visit Brescia",
-      "image": "https://www.visitbrescia.it/wp-content/uploads/strada-winter-festival-brescia.jpg"
     },
     {
       "id": "auto-a765b7e279d766",
