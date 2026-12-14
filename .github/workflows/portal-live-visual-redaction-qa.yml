@@ -1,0 +1,68 @@
+name: Portal public visual and redaction QA
+on:
+  push:
+    branches:
+      - candidate/portal-pdf-lossless-streams-20261214
+    paths:
+      - '.github/workflows/portal-live-visual-redaction-qa.yml'
+permissions:
+  contents: read
+jobs:
+  verify-live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+        working-directory: portal/current
+      - name: Verify public offline visual report and redaction
+        working-directory: portal/current
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import fs from 'node:fs/promises';
+          import {chromium as pw} from 'playwright-core';
+          import chromium from '@sparticuz/chromium';
+          import {PDFDocument,PDFName,StandardFonts,degrees} from 'pdf-lib';
+          import {unzipSync} from 'fflate';
+          const base='https://webinsolito.vercel.app',r=await fetch(base+'/browser-verification.json?qa='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(10000)}),report=await r.json();
+          assert(r.ok&&Object.keys(report).length>=62&&Object.values(report).every(x=>x==='PASS'));
+          assert.equal(report['visual-difference-physical-bounds'],'PASS');assert.equal(report['redaction-rotated-multipage-offline'],'PASS');
+          console.log('PUBLIC PASS current gate '+Object.keys(report).length);
+          const browser=await pw.launch({executablePath:await chromium.executablePath(),args:[...chromium.args.filter(a=>a!=='--disable-web-security'),'--no-sandbox','--disable-dev-shm-usage'],headless:true});
+          const context=await browser.newContext({acceptDownloads:true}),page=await context.newPage();page.setDefaultTimeout(45000);
+          async function download(button){await button.click();const a=page.locator('.wi-download').last();await a.waitFor();const [dl]=await Promise.all([page.waitForEvent('download'),a.click()]);return new Uint8Array(await fs.readFile(await dl.path()))}
+          try{
+            assert.equal((await page.goto(base+'/offline/')).status(),200);
+            await page.locator('#offline-go').click();
+            await page.getByText('Preparazione completata.',{exact:false}).waitFor({timeout:180000});
+            await context.setOffline(true);
+            console.log('PUBLIC PASS verified offline cache');
+            const a=await PDFDocument.create(),b=await PDFDocument.create();a.addPage([200,300]);b.addPage([200,300]).drawRectangle({x:20,y:200,width:40,height:30,borderWidth:0});
+            assert.equal((await page.goto(base+'/strumenti/studio/?op=visivo')).status(),200);
+            for(const [id,d] of [['file',a],['second',b]])await page.locator('#'+id).setInputFiles({name:id+'.pdf',mimeType:'application/pdf',buffer:Buffer.from(await d.save())});
+            await page.locator('#diff-resolution').selectOption('900');await page.locator('#diff-threshold').fill('0');
+            const zip=unzipSync(await download(page.locator('#studio-run'))),lines=new TextDecoder().decode(zip['rapporto.csv']).split('\n').map(l=>l.split(';')),row=Object.fromEntries(lines[0].map((k,i)=>[k,lines[1][i]]));
+            assert.equal(row.pixel_diversi,'10800');assert.equal(row.larghezza_mm,'14.111');assert.equal(row.altezza_mm,'10.583');assert(zip['differenze-1.png']);
+            console.log('PUBLIC PASS offline physical difference bounds');
+            const d=await PDFDocument.create(),font=await d.embedFont(StandardFonts.Helvetica);
+            d.addPage([595,842]).drawText('TESTO PRIVATO',{x:90,y:680,font,size:18});const p=d.addPage([595,842]);p.setRotation(degrees(90));p.drawText('TESTO PRIVATO',{x:90,y:680,font,size:18});await d.attach(new Uint8Array([1,2,3]),'private.txt');
+            assert.equal((await page.goto(base+'/strumenti/lab/?op=oscura')).status(),200);
+            await page.locator('#files').setInputFiles({name:'test.pdf',mimeType:'application/pdf',buffer:Buffer.from(await d.save())});await page.locator('#run').click();await page.getByText('Anteprima pronta.',{exact:false}).waitFor();
+            async function mark(x1,y1,x2,y2){const c=page.locator('.wi-redaction-canvas');await c.evaluate(e=>{e.style.height='360px';e.style.width='auto'});await c.scrollIntoViewIfNeeded();const box=await c.boundingBox();await page.mouse.move(box.x+box.width*x1,box.y+box.height*y1);await page.mouse.down();await page.mouse.move(box.x+box.width*x2,box.y+box.height*y2,{steps:8});await page.mouse.up()}
+            await mark(.1,.1,.7,.35);await page.locator('#redaction-summary').filter({hasText:'1 zone su 1 / 2 pagine'}).waitFor();
+            await page.getByRole('button',{name:'Successiva',exact:true}).click();await page.getByText('Pagina 2 / 2',{exact:true}).waitFor();await mark(.73,.10,.92,.65);await page.locator('#redaction-summary').filter({hasText:'2 zone su 2 / 2 pagine'}).waitFor();
+            const out=await download(page.getByRole('button',{name:'Esporta PDF oscurato'})),pdf=await PDFDocument.load(out,{updateMetadata:false}),k=PDFName.of;
+            assert.equal(pdf.getPageCount(),2);assert(!pdf.catalog.has(k('Names')));assert(!pdf.catalog.has(k('AcroForm')));assert(!pdf.catalog.has(k('Metadata')));
+            for(const p of pdf.getPages()){const v=p.node.get(k('Annots'));if(v!==undefined)assert.equal(pdf.context.lookup(v).size(),0)}
+            const pixels=await page.evaluate(async arr=>{const lib=await import('/assets/vendor/pdf.mjs');lib.GlobalWorkerOptions.workerSrc='/assets/vendor/pdf.worker.mjs';const doc=await lib.getDocument({data:new Uint8Array(arr)}).promise;try{const vals=[];for(let i=1;i<=2;i++){const p=await doc.getPage(i);assertText((await p.getTextContent()).items.length===0);const v=p.getViewport({scale:1}),c=document.createElement('canvas');c.width=v.width;c.height=v.height;const x=c.getContext('2d');await p.render({canvasContext:x,viewport:v}).promise;vals.push([...x.getImageData(Math.floor(c.width*(i===2?.8:.4)),Math.floor(c.height*.25),1,1).data.slice(0,3)])}return vals}finally{await doc.destroy()}function assertText(ok){if(!ok)throw Error('Extractable text in redaction export')}},Array.from(out));
+            assert(pixels.every(p=>p.every(v=>v<3)));await page.getByRole('button',{name:'Annulla ultimo rettangolo'}).click();assert.equal(await page.locator('.wi-download').count(),0);
+            console.log('PUBLIC PASS offline redaction and stale output invalidation');
+            console.log('PUBLIC GATE PASS 4 checks');
+          }finally{await context.close();await browser.close()}
+          JS
