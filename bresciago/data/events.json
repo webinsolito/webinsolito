@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-13T22:11:42.519610+00:00",
-  "count": 56,
+  "generated_at": "2026-12-15T02:35:49.083448+00:00",
+  "count": 57,
   "sources": [
     {
       "name": "Comune di Brescia",
@@ -13,8 +13,8 @@
     {
       "name": "Visit Brescia",
       "ok": true,
-      "links": 59,
-      "events": 56,
+      "links": 57,
+      "events": 57,
       "errors": 0
     }
   ],
@@ -140,21 +140,6 @@
       "image": "https://www.visitbrescia.it/wp-content/uploads/mostra-la-grande-saggezza-brescia_PH-Marco-de-Luca.jpg"
     },
     {
-      "id": "auto-83312ce9987639",
-      "title": "Rassegna \"Essenze di Fiume\" - autunno 2026",
-      "date": "2026-09-04",
-      "end_date": "2026-12-13",
-      "time": "",
-      "place": "Pianura bresciana Varie location , Pianura bresciana",
-      "area": "Brescia e provincia",
-      "cat": "Altro",
-      "price": null,
-      "url": "https://www.visitbrescia.it/eventi/essenze-di-fiume/",
-      "note": "Tanti eventi per scoprire le bellezze del Parco Oglio Nord: ogni anno torna la rassegna \"Essenze di Fiume\"!",
-      "source": "Visit Brescia",
-      "image": "https://www.visitbrescia.it/wp-content/uploads/Parco-Oglio-Nord-in-autunno.jpg"
-    },
-    {
       "id": "auto-3473e8d81423aa",
       "title": "Aperture del Caffè del Teatro Grande 2026",
       "date": "2026-09-12",
@@ -198,21 +183,6 @@
       "note": "La rivoluzione del sapere torna a Brescia e provincia con il Festival Rinascimento Culturale! Scopri di più",
       "source": "Visit Brescia",
       "image": "https://www.visitbrescia.it/wp-content/uploads/festival-rinascimento-culturale.jpg"
-    },
-    {
-      "id": "auto-00214568d77248",
-      "title": "Visite alla Limonaia del Castel 2026",
-      "date": "2026-11-01",
-      "end_date": "2026-12-20",
-      "time": "10:00",
-      "place": "Limonaia del Castèl Via Orti,9 , Limone sul Garda",
-      "area": "Brescia e provincia",
-      "cat": "Altro",
-      "price": null,
-      "url": "https://www.visitbrescia.it/eventi/visite-limonaia-del-castel-limone/",
-      "note": "Immergersi nel fascino delle antiche limonaie del Lago di Garda: ogni anno riapre la Limonaia del Castel di Limone sul Garda!",
-      "source": "Visit Brescia",
-      "image": "https://www.visitbrescia.it/wp-content/uploads/Limonaia-del-Castel-Limone.jpg"
     },
     {
       "id": "auto-7dad297853f71c",
@@ -290,26 +260,11 @@
       "image": "https://www.visitbrescia.it/wp-content/uploads/Capitolium-a-Natale.jpg"
     },
     {
-      "id": "auto-8b439d71f71688",
-      "title": "Mostra \"Lampi di Luce, Frammenti di Tempo\"",
-      "date": "2026-11-21",
-      "end_date": "2026-12-13",
-      "time": "",
-      "place": "Villa Ugo Küpfer - Parco delle Tre Ville Via Giuseppe Zanardelli, 73 , Palazzolo sull'Oglio",
-      "area": "Brescia e provincia",
-      "cat": "Cultura",
-      "price": null,
-      "url": "https://www.visitbrescia.it/eventi/mostra-angelo-brescianini/",
-      "note": "A dieci anni dalla scomparsa di Angelo Brescianini, Palazzolo sull'Oglio celebra il suo talento con la mostra antologica \"Lampi di Luce, Frammenti di Tempo\"!",
-      "source": "Visit Brescia",
-      "image": "https://www.visitbrescia.it/wp-content/uploads/ANGELO-BRESCIANINI-Archivio-Storico-Ufficiale-Opere-di-Angelo-Brescianini-4.jpeg"
-    },
-    {
       "id": "auto-b3127ac29da4d0",
       "title": "Buon Natale Brescia 2026",
       "date": "2026-11-21",
       "end_date": "2027-01-10",
-      "time": "20:00",
+      "time": "18:00",
       "place": "Brescia Varie location , Brescia",
       "area": "Brescia e provincia",
       "cat": "Altro",
@@ -380,6 +335,21 @@
       "image": "https://www.visitbrescia.it/wp-content/uploads/borno-natale.gif"
     },
     {
+      "id": "auto-8977b225acd191",
+      "title": "Sci notturno sulla pista illuminata più lunga d'Europa 2026/2027",
+      "date": "2026-12-04",
+      "end_date": "2027-03-20",
+      "time": "",
+      "place": "Superpanoramica del Baradello Corteno Golgi - Aprica",
+      "area": "Brescia e provincia",
+      "cat": "Altro",
+      "price": null,
+      "url": "https://www.visitbrescia.it/eventi/sciate-in-notturna-aprica-corteno/",
+      "note": "Suggestive sciate in notturna sulla pista illuminata più lunga d'Europa: dove? A Corteno Golgi / Aprica! Scopri di più",
+      "source": "Visit Brescia",
+      "image": "https://www.visitbrescia.it/wp-content/uploads/Superpanoramica-del-Baradello.jpg"
+    },
+    {
       "id": "auto-cc5b9a63c1e479",
       "title": "Presepi in mostra in Duomo Vecchio 2026",
       "date": "2026-12-05",
@@ -408,6 +378,21 @@
       "note": "Sulle piste da sci sotto le stelle: ogni anno in inverno al comprensorio Pontedilegno-Tonale tornano le emozioni dello sci notturno!",
       "source": "Visit Brescia",
       "image": "https://www.visitbrescia.it/wp-content/uploads/Sci-notturno-Pontedilegno-Tonale-1.jpg"
+    },
+    {
+      "id": "auto-92fe8834de4500",
+      "title": "Visite alla Limonaia del Castel 2026",
+      "date": "2026-12-05",
+      "end_date": "2027-01-06",
+      "time": "",
+      "place": "Limonaia del Castèl Via Orti,9 , Limone sul Garda",
+      "area": "Brescia e provincia",
+      "cat": "Altro",
+      "price": null,
+      "url": "https://www.visitbrescia.it/eventi/visite-limonaia-del-castel-limone/",
+      "note": "Immergersi nel fascino delle antiche limonaie del Lago di Garda: ogni anno riapre la Limonaia del Castel di Limone sul Garda!",
+      "source": "Visit Brescia",
+      "image": "https://www.visitbrescia.it/wp-content/uploads/Limonaia-del-Castel-Limone.jpg"
     },
     {
       "id": "auto-5fc70b280f5553",
@@ -470,81 +455,6 @@
       "image": "https://www.visitbrescia.it/wp-content/uploads/Carlo-Crivelli-La-Madonna-col-Bambino.jpeg"
     },
     {
-      "id": "auto-a765b7e279d766",
-      "title": "Eventi natalizi a Ponte di Legno 2026/2027",
-      "date": "2026-12-12",
-      "end_date": "2026-12-13",
-      "time": "",
-      "place": "Ponte di Legno",
-      "area": "Brescia e provincia",
-      "cat": "Mercatini",
-      "price": null,
-      "url": "https://www.visitbrescia.it/eventi/natale-ponte-di-legno/",
-      "note": "La magia delle feste accende l'alta Valle Camonica di un'atmosfera speciale: fino al 6 gennaio 2027 a Ponte di Legno arrivano i Mercatini di Natale e il Villaggio di Babbo Natale!",
-      "source": "Visit Brescia",
-      "image": "https://www.visitbrescia.it/wp-content/uploads/Mercatini-Natale-a-Ponte-di-Legno-scaled.jpeg"
-    },
-    {
-      "id": "auto-899aacfc3f37f7",
-      "title": "Natale con Gusto 2026",
-      "date": "2026-12-12",
-      "end_date": "2026-12-13",
-      "time": "",
-      "place": "Iseo Centro storico e lungolago , Iseo",
-      "area": "Brescia e provincia",
-      "cat": "Cibo",
-      "price": null,
-      "url": "https://www.visitbrescia.it/eventi/natale-con-gusto-iseo/",
-      "note": "Iseo ospita ogni anno Natale con Gusto, il festival dei sapori ricco di prelibatezze enogastronomiche e artigianato di qualità: scopri di più!",
-      "source": "Visit Brescia",
-      "image": "https://www.visitbrescia.it/wp-content/uploads/Iseo-a-Natale.jpg"
-    },
-    {
-      "id": "auto-46b7fbe31b8d8e",
-      "title": "Limonaie d'inverno e Mercato delle Qualità 2026",
-      "date": "2026-12-12",
-      "end_date": "2026-12-13",
-      "time": "10:30",
-      "place": "Chiostro di San Francesco Via Roma, 45 , Gargnano",
-      "area": "Brescia e provincia",
-      "cat": "Mercatini",
-      "price": null,
-      "url": "https://www.visitbrescia.it/eventi/tour-limonaie-inverno-gargnano/",
-      "note": "Ogni anno da novembre a gennaio a Gargnano tornano i tour guidati \"Limonaie d'inverno\": scopri di più!",
-      "source": "Visit Brescia",
-      "image": "https://www.visitbrescia.it/wp-content/uploads/Limonaie-inverno-Gargnano.jpg"
-    },
-    {
-      "id": "auto-25ce8a50d3c861",
-      "title": "Il Battello di Babbo Natale 2026",
-      "date": "2026-12-12",
-      "end_date": "2026-12-13",
-      "time": "11:00",
-      "place": "Pontile 3 (partenza e arrivo) Piazza Matteotti , Desenzano del Garda",
-      "area": "Brescia e provincia",
-      "cat": "Altro",
-      "price": null,
-      "url": "https://www.visitbrescia.it/eventi/battello-babbo-natale/",
-      "note": "La nave Andromeda si veste della magia del Natale: sul lago di Garda arriva Il Battello di Babbo Natale!",
-      "source": "Visit Brescia",
-      "image": "https://www.visitbrescia.it/wp-content/uploads/Il-Battello-di-Babbo-Natale.jpg"
-    },
-    {
-      "id": "auto-e643a85aabd363",
-      "title": "Salò Design Market 2026",
-      "date": "2026-12-13",
-      "end_date": "2026-12-13",
-      "time": "",
-      "place": "Salò PIazza Vittorio Emanuele II (fossa) e lungolago , Salò",
-      "area": "Brescia e provincia",
-      "cat": "Mercatini",
-      "price": null,
-      "url": "https://www.visitbrescia.it/eventi/salo-design-market/",
-      "note": "Un'imperdibile mostra mercato in uno dei paesi più caratteristici del lago di Garda: scopri di più su Salò Design Market!",
-      "source": "Visit Brescia",
-      "image": "https://www.visitbrescia.it/wp-content/uploads/Salo-©VisitBrescia-ph-Michele-Rossetti-e1608805012745.jpg"
-    },
-    {
       "id": "auto-3406616ee7b960",
       "title": "Camminata gastronomica di Natale a Cevo 2026",
       "date": "2026-12-19",
@@ -560,6 +470,21 @@
       "image": "https://www.visitbrescia.it/wp-content/uploads/Camminata-di-Natale-a-Cevo.jpg"
     },
     {
+      "id": "auto-3235b429e82d6d",
+      "title": "Eventi natalizi a Ponte di Legno 2026/2027",
+      "date": "2026-12-19",
+      "end_date": "2027-01-06",
+      "time": "",
+      "place": "Ponte di Legno",
+      "area": "Brescia e provincia",
+      "cat": "Mercatini",
+      "price": null,
+      "url": "https://www.visitbrescia.it/eventi/natale-ponte-di-legno/",
+      "note": "La magia delle feste accende l'alta Valle Camonica di un'atmosfera speciale: fino al 6 gennaio 2027 a Ponte di Legno arrivano i Mercatini di Natale e il Villaggio di Babbo Natale!",
+      "source": "Visit Brescia",
+      "image": "https://www.visitbrescia.it/wp-content/uploads/Mercatini-Natale-a-Ponte-di-Legno-scaled.jpeg"
+    },
+    {
       "id": "auto-bbedd40d96a5c1",
       "title": "Festival Viator 2026",
       "date": "2026-12-19",
@@ -573,6 +498,51 @@
       "note": "Ogni anno a novembre e dicembre in provincia di Brescia torna il Festival Viator. Menti, cuori e corpi sulle Vie Francigene del sud: scopri di più!",
       "source": "Visit Brescia",
       "image": "https://www.visitbrescia.it/wp-content/uploads/Festival-Viator.jpg"
+    },
+    {
+      "id": "auto-90cf2c6a260335",
+      "title": "La Strada Winter 2026/2027",
+      "date": "2026-12-19",
+      "end_date": "2026-12-19",
+      "time": "",
+      "place": "Brescia Varie location , Brescia",
+      "area": "Brescia e provincia",
+      "cat": "Cultura",
+      "price": null,
+      "url": "https://www.visitbrescia.it/eventi/la-strada-winter/",
+      "note": "Con La Strada Winter ogni anno in programma a Brescia performance di teatro da strada, circo contemporaneo, clown e molto altro. Clicca qui!",
+      "source": "Visit Brescia",
+      "image": "https://www.visitbrescia.it/wp-content/uploads/strada-winter-festival-brescia.jpg"
+    },
+    {
+      "id": "auto-90a9ce1573b998",
+      "title": "Natale con Gusto 2026",
+      "date": "2026-12-19",
+      "end_date": "2026-12-20",
+      "time": "",
+      "place": "Iseo Centro storico e lungolago , Iseo",
+      "area": "Brescia e provincia",
+      "cat": "Cibo",
+      "price": null,
+      "url": "https://www.visitbrescia.it/eventi/natale-con-gusto-iseo/",
+      "note": "Iseo ospita ogni anno Natale con Gusto, il festival dei sapori ricco di prelibatezze enogastronomiche e artigianato di qualità: scopri di più!",
+      "source": "Visit Brescia",
+      "image": "https://www.visitbrescia.it/wp-content/uploads/Iseo-a-Natale.jpg"
+    },
+    {
+      "id": "auto-0e973f1eb60957",
+      "title": "Limonaie d'inverno e Mercato delle Qualità 2026",
+      "date": "2026-12-19",
+      "end_date": "2026-12-20",
+      "time": "10:30",
+      "place": "Chiostro di San Francesco Via Roma, 45 , Gargnano",
+      "area": "Brescia e provincia",
+      "cat": "Mercatini",
+      "price": null,
+      "url": "https://www.visitbrescia.it/eventi/tour-limonaie-inverno-gargnano/",
+      "note": "Ogni anno da novembre a gennaio a Gargnano tornano i tour guidati \"Limonaie d'inverno\": scopri di più!",
+      "source": "Visit Brescia",
+      "image": "https://www.visitbrescia.it/wp-content/uploads/Limonaie-inverno-Gargnano.jpg"
     },
     {
       "id": "auto-6d34cc9b05cc2d",
@@ -725,6 +695,36 @@
       "image": "https://www.visitbrescia.it/wp-content/uploads/La-Grande-Corsa-Bianca.jpg"
     },
     {
+      "id": "auto-25ab27c79a6375",
+      "title": "Carnevale di Bagolino 2027",
+      "date": "2027-02-07",
+      "end_date": "2027-02-09",
+      "time": "",
+      "place": "Paese di Bagolino Bagolino",
+      "area": "Brescia e provincia",
+      "cat": "Altro",
+      "price": null,
+      "url": "https://www.visitbrescia.it/eventi/carnevale-di-bagolino/",
+      "note": "Ogni anno in Valle Sabbia torna il Carnevale di Bagolino: scopri tutti i dettagli e lasciati immergere in un'atmosfera unica! Clicca qui",
+      "source": "Visit Brescia",
+      "image": "https://www.visitbrescia.it/wp-content/uploads/Carnevale-Bagolino.jpg"
+    },
+    {
+      "id": "auto-3a7cdd28f72ce5",
+      "title": "Festival dell’Oriente 2027",
+      "date": "2027-02-13",
+      "end_date": "2027-02-14",
+      "time": "",
+      "place": "Brixia Forum Via Caprera, 5 , Brescia",
+      "area": "Brescia e provincia",
+      "cat": "Altro",
+      "price": null,
+      "url": "https://www.visitbrescia.it/eventi/festival-oriente-brescia/",
+      "note": "Ogni anno a febbraio arriva a Brescia il Festival dell'Oriente, interamente dedicato al mondo orientale e alle sue tradizioni. Clicca qui",
+      "source": "Visit Brescia",
+      "image": "https://www.visitbrescia.it/wp-content/uploads/Festival-Oriente.png"
+    },
+    {
       "id": "auto-c50e5f2f37acb6",
       "title": "Verolanuova inaspettata 2026/2027",
       "date": "2027-02-14",
@@ -753,6 +753,21 @@
       "note": "Ogni anno il 15 febbraio Brescia ospita la tradizionale fiera dei Santi Faustino e Giovita, patroni della città: scopri i dettagli e le info utili per muoverti!",
       "source": "Visit Brescia",
       "image": "https://www.visitbrescia.it/wp-content/uploads/fiera-san-faustino-brescia-scaled.jpg"
+    },
+    {
+      "id": "auto-6562ba14d37ca3",
+      "title": "Granfondo Le Terre di Franciacorta 2027",
+      "date": "2027-02-21",
+      "end_date": "2027-02-21",
+      "time": "",
+      "place": "Adro",
+      "area": "Brescia e provincia",
+      "cat": "Sport",
+      "price": null,
+      "url": "https://www.visitbrescia.it/eventi/granfondo-terre-franciacorta/",
+      "note": "Sport, energia ed emozioni su due ruote nel cuore della Franciacorta: ogni anno torna la Granfondo Le Terre di Franciacorta!",
+      "source": "Visit Brescia",
+      "image": "https://www.visitbrescia.it/wp-content/uploads/Granfondo-Le-Terre-di-Franciacorta.jpg"
     },
     {
       "id": "auto-e7a234c6b92157",
