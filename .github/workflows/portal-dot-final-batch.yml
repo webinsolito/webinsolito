@@ -1,0 +1,129 @@
+name: Reconcile final Dot guide batch
+on:
+  push:
+    branches:
+      - candidate/portal-release-sync-20261215
+    paths:
+      - '.github/workflows/portal-dot-final-batch.yml'
+permissions:
+  contents: read
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: portal-release-inventory
+          run-id: 49498526522
+          github-token: ${{ github.token }}
+          path: recovered
+      - name: Integrate exact new pages and verify every existing editorial link
+        run: |
+          python3 - <<'PY'
+          import hashlib,json,pathlib,re,urllib.request,urllib.parse,xml.etree.ElementTree as ET
+          from html.parser import HTMLParser
+          from concurrent.futures import ThreadPoolExecutor
+          root=pathlib.Path('portal/current');src=pathlib.Path('recovered')
+          report=json.loads((src/'editorial-report.json').read_bytes())
+          assert report['local_pages']==215 and report['remote_indexed_pages']==224
+          assert not any(report[k] for k in ('dangling','unindexed','errors','changed'))
+          missing=set(report['missing']);assert len(missing)==10
+          allowed=re.compile(r'^/(?:guide|en/guides)/[a-z0-9][a-z0-9-]{0,150}/$')
+          origin='https://webinsolito-prova.pages.dev'
+          canon='https://webinsolito.vercel.app'
+          class Audit(HTMLParser):
+              def __init__(self): super().__init__();self.links=set();self.canonical=None;self.lang=None;self.h1=False
+              def handle_starttag(self,tag,attrs):
+                  a=dict(attrs)
+                  assert tag not in {'iframe','object','embed','base'},tag
+                  assert not any(k.lower().startswith('on') for k in a),'event handler'
+                  if tag=='form': assert a.get('id')=='guide-search' and a.get('role')=='search' and not a.get('action') and not a.get('method'),a
+                  if tag=='script': assert a.get('src') in {'/assets/ui.js','/assets/app.js','/assets/catalog.js','/assets/guide-search.js'},a
+                  if tag=='a' and 'href' in a:
+                      href=a['href'];assert urllib.parse.urlsplit(href).scheme in {'','https','http','mailto'},href;self.links.add(href)
+                  if tag=='link' and a.get('rel')=='canonical':self.canonical=a.get('href')
+                  if tag=='html':self.lang=a.get('lang')
+                  if tag=='h1':self.h1=True
+          def audit(data):
+              p=Audit();p.feed(data.decode('utf-8'));return p
+          def fetch(path):
+              req=urllib.request.Request(origin+path,headers={'User-Agent':'WebInsolito editorial final reconciliation/1.0'})
+              with urllib.request.urlopen(req,timeout=15) as f:
+                  assert f.status==200 and f.geturl()==origin+path
+                  data=f.read(4_000_001);assert len(data)<=4_000_000;return data
+          for path in sorted(missing):
+              assert allowed.fullmatch(path)
+              data=(src/'new-pages'/path.strip('/')/'index.html').read_bytes()
+              p=audit(data);assert p.canonical==canon+path and p.h1 and p.lang==('en' if path.startswith('/en/') else 'it'),path
+              assert data==fetch(path),'Cloudflare page changed since snapshot: '+path
+              dest=root/path.strip('/')/'index.html';assert not dest.exists()
+              dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(data)
+          for key in ['/guide/','/en/guides/']:
+              dest=root/key.strip('/')/'index.html'
+              old=audit(dest.read_bytes());data=fetch(key);new=audit(data)
+              assert not {p for p in old.links-new.links if not p.startswith('#')},key
+              assert all(p in new.links for p in missing if p.startswith(key)),key
+              dest.write_bytes(data)
+          dest=root/'search-index.json';old=json.loads(dest.read_bytes());new=json.loads((src/'search-index.json').read_bytes())
+          seen={x['href'] for x in old}
+          for x in new:
+              if x['href'] in missing and x['href'] not in seen:old.append(x);seen.add(x['href'])
+          assert missing<=seen
+          dest.write_text(json.dumps(old,ensure_ascii=False,separators=(',',':'))+'\n')
+          for x in old:
+              u=urllib.parse.urlsplit(x['href']);assert not u.scheme and not u.netloc and (root/u.path.strip('/')/'index.html').is_file(),x['href']
+          dest=root/'sitemap.xml';old=dest.read_text()
+          remote={e.text for e in ET.fromstring((src/'sitemap.xml').read_bytes()).iter() if e.tag.rsplit('}',1)[-1]=='loc'}
+          additions=[]
+          for path in sorted(missing):
+              url=canon+path;assert url in remote
+              if '<loc>'+url+'</loc>' not in old:additions.append('<url><loc>'+url+'</loc></url>')
+          assert old.count('</urlset>')==1
+          old=old.replace('</urlset>',''.join(additions)+'</urlset>');ET.fromstring(old);dest.write_text(old)
+          local={'/'+p.parent.relative_to(root).as_posix()+'/' for d in [root/'guide',root/'en/guides'] for p in d.glob('*/index.html')}
+          assert len(local)==225 and '/guide/scheda/' in local
+          # Fresh inventory must still match; no unnoticed concurrent publication.
+          fresh={urllib.parse.urlsplit(e.text).path for e in ET.fromstring(fetch('/sitemap.xml')).iter() if e.tag.rsplit('}',1)[-1]=='loc' and e.text}
+          fresh={p for p in fresh if allowed.fullmatch(p)}
+          fresh|={e['href'] for e in json.loads(fetch('/search-index.json')) if isinstance(e,dict) and allowed.fullmatch(e.get('href',''))}
+          assert fresh<=local,sorted(fresh-local)
+          print('EDITORIAL FINAL PASS',len(local),'pages;',len(fresh),'Cloudflare indexed; 10 additions, no deletions;',len(seen),'search URLs')
+          PY
+      - name: Commit only editorial additions and index updates
+        run: |
+          git add portal/current/guide portal/current/en/guides portal/current/search-index.json portal/current/sitemap.xml
+          test "$(git diff --cached --name-only | wc -l)" -eq 14
+          test "$(git diff --cached --diff-filter=A --name-only | wc -l)" -eq 10
+          test -z "$(git diff --cached --diff-filter=D --name-only)"
+          git config user.name "WebInsolito editorial QA"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git commit -m "Integrate final five Dot guides and English translations"
+      - name: Push only checked candidate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$GITHUB_REF_NAME" = "candidate/portal-release-sync-20261215"
+          askpass="$(mktemp)"
+          trap 'rm -f "$askpass"' EXIT
+          printf '%s\n' '#!/bin/sh' 'case "$1" in *Username*) echo x-access-token;; *) printf "%s\\n" "$GH_TOKEN";; esac' > "$askpass"
+          chmod 700 "$askpass"
+          GIT_ASKPASS="$askpass" GIT_TERMINAL_PROMPT=0 git push "https://github.com/$GITHUB_REPOSITORY.git" "HEAD:refs/heads/$GITHUB_REF_NAME"
+      - name: Produce exact deployment manifest after verified editorial merge
+        run: |
+          python3 - <<'PY'
+          import hashlib,json,pathlib,subprocess
+          root=pathlib.Path('portal/current')
+          print('SOURCE_COMMIT',subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip())
+          for raw in subprocess.check_output(['git','ls-files','-z','portal/current']).split(b'\x00'):
+              if not raw:continue
+              p=pathlib.Path(raw.decode());assert p.is_file() and not p.is_symlink()
+              b=p.read_bytes()
+              print('SOURCE_FILE '+json.dumps({'path':'src/'+p.relative_to(root).as_posix(),'size':len(b),'sha':hashlib.sha1(b).hexdigest(),'sha256':hashlib.sha256(b).hexdigest(),'blob':hashlib.sha1(('blob '+str(len(b))+'\x00').encode()+b).hexdigest()},separators=(',',':')))
+          PY
