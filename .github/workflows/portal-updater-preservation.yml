@@ -1,0 +1,125 @@
+name: Preserve hosted Stampa Tagliandi updates (candidate only)
+on:
+  push:
+    branches:
+      - candidate/portal-release-sync-20261215
+    paths:
+      - '.github/workflows/portal-updater-preservation.yml'
+permissions:
+  contents: read
+jobs:
+  preserve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Recover immutable published update and exact manifest
+        run: |
+          python3 - <<'PY'
+          import base64, hashlib, json, pathlib, urllib.request
+          root=pathlib.Path('portal/current')
+          out=root/'release-assets/stampa-tagliandi'
+          assert not out.exists()
+          origin='https://webinsolito.vercel.app/updates/stampa-tagliandi/'
+          expected='6d36a2c82768e948fb71063827efe65b5fa4406dd1256f1d24704cc3ecfa523f'
+          def fetch(name,limit):
+              req=urllib.request.Request(origin+name,headers={'User-Agent':'WebInsolito updater preservation/1.0'})
+              with urllib.request.urlopen(req,timeout=40) as r:
+                  assert r.status==200 and r.geturl().startswith(origin),r.geturl()
+                  data=r.read(limit+1);assert len(data)<=limit
+                  return data
+          package=fetch('v221.stupdate',10_000_000)
+          latest=fetch('latest.json',100_000)
+          assert len(package)==9378195 and hashlib.sha256(package).hexdigest()==expected,'Production package mismatch'
+          p=json.loads(package);l=json.loads(latest)
+          assert l=={'Manifest':p['Manifest'],'Signature':p['Signature']},'Latest manifest does not point to recovered update'
+          m=json.loads(base64.b64decode(p['Manifest'],validate=True))
+          payload=base64.b64decode(p['Payload'],validate=True)
+          assert m['version']==221 and m['product']=='StampaTagliandi' and m['architecture']=='windows-amd64'
+          assert m['size']==len(payload) and m['sha256']==hashlib.sha256(payload).hexdigest()
+          out.mkdir(parents=True)
+          size=1100000
+          for i,start in enumerate(range(0,len(package),size)):
+              (out/('part-%d.txt'%i)).write_bytes(package[start:start+size])
+          assert len(list(out.glob('part-*.txt')))==9
+          (out/'latest.json').write_bytes(latest)
+          (out/'release-integrity.json').write_text(json.dumps({'product':'StampaTagliandi','version':221,'size':len(package),'sha256':expected,'latestSha256':hashlib.sha256(latest).hexdigest()},indent=2)+'\n')
+          print('VERIFIED UPDATE',len(package),expected,'manifest',hashlib.sha256(latest).hexdigest())
+          PY
+      - name: Restore publication logic without exposing source package fragments
+        run: |
+          python3 - <<'PY'
+          import json,pathlib
+          root=pathlib.Path('portal/current')
+          p=root/'build.mjs';s=p.read_text()
+          anchor="'public','node_modules','package.json','package-lock.json','build.mjs'"
+          assert anchor in s
+          s=s.replace(anchor,anchor+",'release-assets','stampa-release-assemble.mjs'",1)
+          p.write_text(s)
+          p=root/'package.json';j=json.loads(p.read_bytes())
+          assert 'stampa-release-assemble' not in j['scripts']['build']
+          j['scripts']['build']+=' && node stampa-release-assemble.mjs'
+          p.write_text(json.dumps(j,separators=(',',':'))+'\n')
+          p=root/'vercel.json';j=json.loads(p.read_bytes())
+          assert not any(h['source'].startswith('/updates/stampa-tagliandi') for h in j['headers'])
+          j['headers'] += [
+              {'source':'/updates/stampa-tagliandi/latest.json','headers':[{'key':'Cache-Control','value':'no-store, max-age=0, must-revalidate'},{'key':'Content-Type','value':'application/json; charset=utf-8'}]},
+              {'source':'/updates/stampa-tagliandi/v221.stupdate','headers':[{'key':'Content-Type','value':'application/octet-stream'},{'key':'Cache-Control','value':'public, max-age=31536000, immutable'}]}]
+          p.write_text(json.dumps(j,separators=(',',':'))+'\n')
+          PY
+          cat > portal/current/stampa-release-assemble.mjs <<'JS'
+          import fs from 'node:fs/promises';
+          import crypto from 'node:crypto';
+          import assert from 'node:assert/strict';
+          const source='release-assets/stampa-tagliandi';
+          const hash=b=>crypto.createHash('sha256').update(b).digest('hex');
+          const expected='6d36a2c82768e948fb71063827efe65b5fa4406dd1256f1d24704cc3ecfa523f';
+          const parts=await Promise.all(Array.from({length:9},(_,i)=>fs.readFile(source+'/part-'+i+'.txt')));
+          const b=Buffer.concat(parts),latest=await fs.readFile(source+'/latest.json');
+          const integrity=JSON.parse(await fs.readFile(source+'/release-integrity.json','utf8'));
+          assert.equal(b.length,9378195);assert.equal(hash(b),expected);assert.equal(integrity.sha256,expected);assert.equal(hash(latest),integrity.latestSha256);
+          const p=JSON.parse(b),m=JSON.parse(Buffer.from(p.Manifest,'base64')),payload=Buffer.from(p.Payload,'base64');
+          assert.deepEqual(JSON.parse(latest),{Manifest:p.Manifest,Signature:p.Signature});
+          assert.equal(m.version,221);assert.equal(m.product,'StampaTagliandi');assert.equal(m.architecture,'windows-amd64');assert.equal(m.size,payload.length);assert.equal(m.sha256,hash(payload));
+          const dir='public/updates/stampa-tagliandi';await fs.mkdir(dir,{recursive:true});
+          await fs.writeFile(dir+'/v221.stupdate',b);await fs.writeFile(dir+'/latest.json',latest);
+          await assert.rejects(fs.access('public/release-assets'));await assert.rejects(fs.access('public/stampa-release-assemble.mjs'));
+          console.log('STAMPA UPDATE VERIFIED: '+expected+' '+b.length+' bytes; version 221');
+          JS
+      - name: Commit only updater preservation files locally
+        id: candidate
+        run: |
+          git add portal/current/build.mjs portal/current/package.json portal/current/vercel.json portal/current/stampa-release-assemble.mjs portal/current/release-assets/stampa-tagliandi
+          git diff --cached --name-only | while IFS= read -r p; do
+            case "$p" in
+              portal/current/build.mjs|portal/current/package.json|portal/current/vercel.json|portal/current/stampa-release-assemble.mjs|portal/current/release-assets/stampa-tagliandi/*) ;;
+              *) exit 1 ;;
+            esac
+          done
+          git config user.name "WebInsolito release QA"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git commit -m "Preserve exact hosted Stampa Tagliandi v221 update and publication rules"
+          echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - name: Compile and validate actual updater output
+        working-directory: portal/current
+        run: |
+          npm install --no-audit --no-fund
+          npm run build
+          test "$(sha256sum public/updates/stampa-tagliandi/v221.stupdate | cut -d' ' -f1)" = "6d36a2c82768e948fb71063827efe65b5fa4406dd1256f1d24704cc3ecfa523f"
+          test -f public/updates/stampa-tagliandi/latest.json
+      - name: Push only verified candidate
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CANDIDATE_COMMIT: ${{ steps.candidate.outputs.commit }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$CANDIDATE_COMMIT"
+          test "$GITHUB_REF_NAME" = "candidate/portal-release-sync-20261215"
+          askpass="$(mktemp)"
+          trap 'rm -f "$askpass"' EXIT
+          printf '%s\n' '#!/bin/sh' 'case "$1" in *Username*) echo x-access-token;; *) printf "%s\\n" "$GH_TOKEN";; esac' > "$askpass"
+          chmod 700 "$askpass"
+          GIT_ASKPASS="$askpass" GIT_TERMINAL_PROMPT=0 git push "https://github.com/$GITHUB_REPOSITORY.git" "HEAD:refs/heads/$GITHUB_REF_NAME"
