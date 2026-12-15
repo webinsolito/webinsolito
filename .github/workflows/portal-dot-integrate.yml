@@ -42,7 +42,8 @@ jobs:
               def __init__(self): super().__init__(); self.links=set();self.scripts=[]
               def handle_starttag(self,tag,attrs):
                   a=dict(attrs)
-                  assert tag not in {'iframe','object','embed','base','form'},tag
+                  assert tag not in {'iframe','object','embed','base'},tag
+                  if tag=='form': assert a.get('id')=='guide-search' and a.get('role')=='search' and not a.get('action') and not a.get('method'),a
                   assert not any(k.lower().startswith('on') for k in a),'event handler'
                   if tag=='script':
                       assert a.get('src') in {'/assets/ui.js','/assets/app.js','/assets/catalog.js','/assets/guide-search.js'},a
