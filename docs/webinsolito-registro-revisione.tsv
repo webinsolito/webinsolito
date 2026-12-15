@@ -1,5 +1,5 @@
 Percorso italiano	Titolo	Traduzione rilevata nei metadati	Stato revisione	Priorità orientativa
-/guide/importare-csv-excel-zeri/	Excel: aprire un CSV senza perdere gli zeri o avere tutto in una colonna	/en/guides/open-csv-excel-keep-leading-zeros/	nuova nel candidato – non pubblicata	ordinaria
+/guide/importare-csv-excel-zeri/	Excel: aprire un CSV senza perdere gli zeri o avere tutto in una colonna	/en/guides/open-csv-excel-keep-leading-zeros/	pubblicata e verificata IT/EN il 15 dicembre 2026	ordinaria
 /guide/confrontare-chatgpt-claude-gemini-test/	ChatGPT, Claude o Gemini? Tre prove per scegliere l’IA che ti serve	/en/guides/compare-chatgpt-claude-gemini-practical-tests/	da leggere e verificare	ordinaria
 /guide/verificare-allucinazioni-intelligenza-artificiale/	Come verificare le allucinazioni dell’IA: fatto, fonte e citazione	/en/guides/verify-ai-hallucinations-and-fabricated-claims/	da leggere e verificare	ordinaria
 /guide/creare-pubblicare-sito-gratis-ai-cloudflare/	Creare e pubblicare un sito gratis con l’IA: da due file a Cloudflare Pages	/en/guides/build-publish-free-ai-assisted-website-cloudflare/	da leggere e verificare	ordinaria
@@ -16,7 +16,7 @@ Percorso italiano	Titolo	Traduzione rilevata nei metadati	Stato revisione	Priori
 /guide/riconoscere-dispositivi-sconosciuti-rete-casa/	Chi è collegato al tuo Wi-Fi? Riconosci i dispositivi sconosciuti senza bloccare quelli giusti	/en/guides/identify-unknown-devices-home-network/	da leggere e verificare	ordinaria
 /guide/diagnosticare-fibra-lenta-ethernet/	Fibra più lenta del previsto? Trova il collo di bottiglia con una prova via cavo	/en/guides/diagnose-slow-fiber-internet-ethernet/	da leggere e verificare	ordinaria
 /guide/ottimizzare-wifi-casa-canali-interferenze/	Wi-Fi lento in casa? Misura segnale e interferenze prima di cambiare canale	/en/guides/optimize-home-wifi-channels-interference/	da leggere e verificare	ordinaria
-/guide/periferica-usb-non-riconosciuta-windows-11/	Periferica USB non riconosciuta in Windows 11: isola il problema senza perdere dati	/en/guides/fix-usb-device-not-recognized-windows-11/	da leggere e verificare	ordinaria
+/guide/periferica-usb-non-riconosciuta-windows-11/	Windows 11 non riconosce la chiavetta USB? Cosa provare	/en/guides/fix-usb-device-not-recognized-windows-11/	rivista IT/EN: istruzioni, sintassi e SEO; pubblicazione da verificare	ordinaria
 /guide/proteggere-pc-ransomware-recuperare-file/	Ransomware su Windows 11: proteggi i file e preparati a recuperarli	/en/guides/protect-pc-ransomware-recover-files/	da leggere e verificare	prevenire perdite o accessi
 /guide/aggiornare-bios-uefi-sicurezza/	Aggiornare il BIOS del PC in sicurezza: quando serve e come evitare errori	/en/guides/update-bios-uefi-safely/	da leggere e verificare	ordinaria
 /guide/dual-boot-windows-11-ubuntu/	Dual boot Windows 11 e Ubuntu: installare Linux senza sostituire Windows	/en/guides/dual-boot-windows-11-ubuntu/	da leggere e verificare	ordinaria
@@ -35,7 +35,7 @@ Percorso italiano	Titolo	Traduzione rilevata nei metadati	Stato revisione	Priori
 /guide/controllare-salute-ssd-hard-disk/	SSD o hard disk a rischio? Come leggere i dati SMART su Windows 11	/en/guides/check-ssd-hard-drive-health/	da leggere e verificare	ordinaria
 /guide/recuperare-foto-scheda-sd-danneggiata/	Scheda SD danneggiata: lavora sulla copia, non sulla scheda	/en/guides/recover-photos-from-damaged-sd-card/	da leggere e verificare	prevenire perdite o accessi
 /guide/recuperare-file-cancellati-dopo-cestino/	File cancellati anche dal cestino? Prima evita di sovrascriverli	/en/guides/recover-deleted-files-after-recycle-bin/	da leggere e verificare	prevenire perdite o accessi
-/guide/riparare-avvio-windows-11/	Windows 11 non si avvia? Parti da quello che appare sullo schermo	/en/guides/fix-windows-11-startup-recovery/	rivista nel candidato – non pubblicata	prevenire perdite o accessi
+/guide/riparare-avvio-windows-11/	Windows 11 non si avvia? Parti da quello che appare sullo schermo	/en/guides/fix-windows-11-startup-recovery/	pubblicata e verificata IT/EN il 15 dicembre 2026	prevenire perdite o accessi
 /guide/proteggere-spid-cie-truffe-accessi/	SPID e CIE: cosa fare se ti chiedono di confermare un accesso che non hai iniziato	/en/guides/protect-spid-cie-digital-identity/	da leggere e verificare	prevenire perdite o accessi
 /guide/bloccare-pixel-tracciamento-email/	Come bloccare i pixel di tracciamento nelle email	/en/guides/block-email-tracking-pixels/	da leggere e verificare	ordinaria
 /guide/prevenire-furto-sessione-browser/	Furto di sessione del browser: perché la password non è tutta la protezione	/en/guides/prevent-browser-session-theft/	da leggere e verificare	ordinaria
@@ -87,10 +87,10 @@ Percorso italiano	Titolo	Traduzione rilevata nei metadati	Stato revisione	Priori
 /guide/rimuovere-app-malevole-android/	App malevole su Android: trova e rimuovi la fonte del problema	/en/guides/remove-malicious-apps-android/	da leggere e verificare	ordinaria
 /guide/riconoscere-caricabatterie-pericoloso/	Caricabatterie contraffatto o pericoloso? Come controllarlo senza collegarlo	/en/guides/check-unsafe-phone-charger/	da leggere e verificare	ordinaria
 /guide/recuperare-dati-smartphone-schermo-rotto/	Come recuperare i dati da uno smartphone con lo schermo rotto	/en/guides/recover-data-phone-broken-screen/	da leggere e verificare	prevenire perdite o accessi
-/guide/trasferire-whatsapp-android-iphone/	Trasferire WhatsApp da Android a iPhone e viceversa	/en/guides/transfer-whatsapp-android-iphone/	rivista nel candidato – non pubblicata	ordinaria
+/guide/trasferire-whatsapp-android-iphone/	Trasferire WhatsApp da Android a iPhone e viceversa	/en/guides/transfer-whatsapp-android-iphone/	pubblicata e verificata IT/EN il 15 dicembre 2026	ordinaria
 /guide/riconoscere-spyware-smartphone/	Sospetti uno spyware sul telefono? Prima fai i controlli in sicurezza	/en/guides/check-phone-for-spyware-safely/	da leggere e verificare	ordinaria
 /guide/diagnosi-batteria-smartphone/	Batteria del telefono che si scarica in fretta: come capire perché	/en/guides/diagnose-phone-battery-drain/	da leggere e verificare	ordinaria
-/guide/recuperare-foto-cancellate-smartphone/	Foto cancellate da iPhone e Android: cosa puoi recuperare	/en/guides/recover-deleted-phone-photos/	rivista nel candidato – non pubblicata	prevenire perdite o accessi
+/guide/recuperare-foto-cancellate-smartphone/	Foto cancellate da iPhone e Android: cosa puoi recuperare	/en/guides/recover-deleted-phone-photos/	pubblicata e verificata IT/EN il 15 dicembre 2026	prevenire perdite o accessi
 /guide/windows-11-avvio-lento-app/	Windows 11 lento dopo il PIN? Controlla le app di avvio		da leggere e verificare	prevenire perdite o accessi
 /guide/bloccare-pop-up-safari/	Safari apre schede da solo? Come bloccare i pop-up		da leggere e verificare	ordinaria
 /guide/foto-icloud-non-si-sincronizzano/	Foto iCloud ferme: come capire cosa non si sincronizza		da leggere e verificare	ordinaria
@@ -112,12 +112,12 @@ Percorso italiano	Titolo	Traduzione rilevata nei metadati	Stato revisione	Priori
 /guide/download/	Scaricare software in sicurezza	/en/guides/download/	da leggere e verificare	ordinaria
 /guide/backup/	Backup: la regola 3-2-1	/en/guides/backup/	da leggere e verificare	ordinaria
 /guide/password-guide/	Usi la stessa password su più siti? Come rimediare	/en/guides/password-guide/	da leggere e verificare	ordinaria
-/guide/assistente-ai-locale-file-anythingllm/	Creare un assistente AI locale che consulta i tuoi file con AnythingLLM	/en/guides/local-ai-assistant-for-files-anythingllm/	da leggere e verificare	contenuto specialistico
-/guide/automatizzare-attivita-n8n-ollama/	Automatizzare attività ripetitive con n8n e Ollama, senza invii esterni	/en/guides/automate-routine-tasks-n8n-ollama/	da leggere e verificare	contenuto specialistico
-/guide/generare-immagini-ai-pc-comfyui/	Come generare immagini AI sul PC con ComfyUI e SDXL	/en/guides/generate-ai-images-locally-with-comfyui/	da leggere e verificare	contenuto specialistico
-/guide/home-assistant-domotica-senza-abbonamento/	Home Assistant senza abbonamento: la prima automazione che funziona in locale	/en/guides/home-assistant-smart-home-without-subscription/	da leggere e verificare	contenuto specialistico
-/guide/rete-iot-separata-domotica-wifi-vlan/	Rete IoT separata: isola la domotica senza perdere il controllo delle luci	/en/guides/separate-iot-network-smart-home-wifi-vlan/	da leggere e verificare	contenuto specialistico
-/guide/vpn-personale-wireguard-casa/	VPN WireGuard a casa: raggiungi il tuo PC senza esporre le sue applicazioni	/en/guides/set-up-personal-wireguard-vpn-home/	da leggere e verificare	contenuto specialistico
-/guide/vecchio-pc-server-multimediale-jellyfin/	Trasforma un vecchio PC in un server Jellyfin: prova prima il Direct Play	/en/guides/old-pc-jellyfin-media-server/	da leggere e verificare	contenuto specialistico
-/guide/cloud-personale-nextcloud-senza-abbonamento/	Cloud personale con Nextcloud: file in casa, accessi separati e nessun abbonamento al servizio	/en/guides/personal-cloud-nextcloud-without-subscription/	da leggere e verificare	contenuto specialistico
-/guide/filtrare-pubblicita-tracciamenti-rete-pihole/	Pi-hole in casa: filtra pubblicità e tracker a livello DNS, senza rompere la rete	/en/guides/filter-ads-trackers-home-network-pihole/	da leggere e verificare	contenuto specialistico
+/guide/assistente-ai-locale-file-anythingllm/	Creare un assistente AI locale che consulta i tuoi file con AnythingLLM	/en/guides/local-ai-assistant-for-files-anythingllm/	candidata al ritiro pubblico; sorgenti archiviati	contenuto specialistico
+/guide/automatizzare-attivita-n8n-ollama/	Automatizzare attività ripetitive con n8n e Ollama, senza invii esterni	/en/guides/automate-routine-tasks-n8n-ollama/	candidata al ritiro pubblico; sorgenti archiviati	contenuto specialistico
+/guide/generare-immagini-ai-pc-comfyui/	Come generare immagini AI sul PC con ComfyUI e SDXL	/en/guides/generate-ai-images-locally-with-comfyui/	candidata al ritiro pubblico; sorgenti archiviati	contenuto specialistico
+/guide/home-assistant-domotica-senza-abbonamento/	Home Assistant senza abbonamento: la prima automazione che funziona in locale	/en/guides/home-assistant-smart-home-without-subscription/	candidata al ritiro pubblico; sorgenti archiviati	contenuto specialistico
+/guide/rete-iot-separata-domotica-wifi-vlan/	Rete IoT separata: isola la domotica senza perdere il controllo delle luci	/en/guides/separate-iot-network-smart-home-wifi-vlan/	candidata al ritiro pubblico; sorgenti archiviati	contenuto specialistico
+/guide/vpn-personale-wireguard-casa/	VPN WireGuard a casa: raggiungi il tuo PC senza esporre le sue applicazioni	/en/guides/set-up-personal-wireguard-vpn-home/	candidata al ritiro pubblico; sorgenti archiviati	contenuto specialistico
+/guide/vecchio-pc-server-multimediale-jellyfin/	Trasforma un vecchio PC in un server Jellyfin: prova prima il Direct Play	/en/guides/old-pc-jellyfin-media-server/	candidata al ritiro pubblico; sorgenti archiviati	contenuto specialistico
+/guide/cloud-personale-nextcloud-senza-abbonamento/	Cloud personale con Nextcloud: file in casa, accessi separati e nessun abbonamento al servizio	/en/guides/personal-cloud-nextcloud-without-subscription/	candidata al ritiro pubblico; sorgenti archiviati	contenuto specialistico
+/guide/filtrare-pubblicita-tracciamenti-rete-pihole/	Pi-hole in casa: filtra pubblicità e tracker a livello DNS, senza rompere la rete	/en/guides/filter-ads-trackers-home-network-pihole/	candidata al ritiro pubblico; sorgenti archiviati	contenuto specialistico
