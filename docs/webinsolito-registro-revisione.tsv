@@ -14,7 +14,7 @@ Percorso italiano	Titolo	Traduzione rilevata nei metadati	Stato revisione	Priori
 /guide/ridurre-ping-lag-gaming-online/	Ping alto mentre giochi? Distingui Wi-Fi, saturazione della linea e server	/en/guides/reduce-ping-lag-online-gaming/	da leggere e verificare	ordinaria
 /guide/configurare-rete-wifi-mesh-verificare-copertura/	Wi-Fi Mesh: dove mettere i nodi e come verificare se coprono davvero casa	/en/guides/set-up-mesh-wifi-test-coverage/	da leggere e verificare	ordinaria
 /guide/riconoscere-dispositivi-sconosciuti-rete-casa/	Chi è collegato al tuo Wi-Fi? Riconosci i dispositivi sconosciuti senza bloccare quelli giusti	/en/guides/identify-unknown-devices-home-network/	da leggere e verificare	ordinaria
-/guide/diagnosticare-fibra-lenta-ethernet/	Fibra più lenta del previsto? Trova il collo di bottiglia con una prova via cavo	/en/guides/diagnose-slow-fiber-internet-ethernet/	da leggere e verificare	ordinaria
+/guide/diagnosticare-fibra-lenta-ethernet/	Fibra lenta? Come capire se dipende dal Wi-Fi, dal cavo o dalla linea	/en/guides/diagnose-slow-fiber-internet-ethernet/	candidata: guida IT/EN rivista con prova iniziale, passaggi Windows senza comandi e fonti ufficiali controllate	ordinaria
 /guide/ottimizzare-wifi-casa-canali-interferenze/	Wi-Fi lento in casa? Misura segnale e interferenze prima di cambiare canale	/en/guides/optimize-home-wifi-channels-interference/	da leggere e verificare	ordinaria
 /guide/periferica-usb-non-riconosciuta-windows-11/	Windows 11 non riconosce la chiavetta USB? Cosa provare	/en/guides/fix-usb-device-not-recognized-windows-11/	pubblicata e verificata IT/EN il 15 dicembre 2026	ordinaria
 /guide/proteggere-pc-ransomware-recuperare-file/	Ransomware su Windows 11: proteggi i file e preparati a recuperarli	/en/guides/protect-pc-ransomware-recover-files/	da leggere e verificare	prevenire perdite o accessi
@@ -30,7 +30,7 @@ Percorso italiano	Titolo	Traduzione rilevata nei metadati	Stato revisione	Priori
 /guide/creare-chiavetta-usb-emergenza/	Chiavetta USB di emergenza per il PC: Windows e Ubuntu con Ventoy	/en/guides/create-pc-rescue-usb/	da leggere e verificare	ordinaria
 /guide/diagnosticare-riavvii-improvvisi-pc/	Il PC si riavvia da solo? Come trovare la causa su Windows 11	/en/guides/diagnose-unexpected-pc-restarts/	da leggere e verificare	ordinaria
 /guide/testare-ram-difettosa-windows-11/	RAM difettosa? Come testare la memoria del PC con Windows 11 e MemTest86	/en/guides/test-faulty-ram-windows-11/	da leggere e verificare	ordinaria
-/guide/diagnosticare-schermata-blu-windows-11/	Schermata blu su Windows 11: come diagnosticare il crash con WinDbg	/en/guides/diagnose-windows-11-blue-screen/	da leggere e verificare	ordinaria
+/guide/diagnosticare-schermata-blu-windows-11/	Schermata blu su Windows 11: cosa controllare prima di intervenire	/en/guides/diagnose-windows-11-blue-screen/	candidata: guida IT/EN semplificata, rimossa la procedura specialistica dal sito, originale archiviato, fonte Microsoft controllata	ordinaria
 /guide/trasferire-windows-nuovo-ssd/	Come trasferire Windows 11 su un nuovo SSD senza reinstallare	/en/guides/migrate-windows-to-new-ssd/	da leggere e verificare	ordinaria
 /guide/controllare-salute-ssd-hard-disk/	SSD o hard disk a rischio? Come leggere i dati SMART su Windows 11	/en/guides/check-ssd-hard-drive-health/	da leggere e verificare	ordinaria
 /guide/recuperare-foto-scheda-sd-danneggiata/	Scheda SD danneggiata: lavora sulla copia, non sulla scheda	/en/guides/recover-photos-from-damaged-sd-card/	da leggere e verificare	prevenire perdite o accessi
@@ -94,17 +94,17 @@ Percorso italiano	Titolo	Traduzione rilevata nei metadati	Stato revisione	Priori
 /guide/windows-11-avvio-lento-app/	Windows 11 lento dopo il PIN? Controlla le app di avvio	/en/guides/windows-11-slow-after-sign-in/	pubblicata e verificata IT/EN il 15 dicembre 2026	prevenire perdite o accessi
 /guide/bloccare-pop-up-safari/	Safari apre schede da solo? Come bloccare i pop-up	/en/guides/block-pop-ups-in-safari/	pubblicata e verificata IT/EN il 15 dicembre 2026	ordinaria
 /guide/foto-icloud-non-si-sincronizzano/	Foto di iCloud non si sincronizzano? Cosa controllare su iPhone	/en/guides/fix-icloud-photos-not-syncing/	pubblicata e verificata IT/EN il 15 dicembre 2026	ordinaria
-/guide/gmail-inoltro-filtri-sospetti/	Gmail: come controllare inoltri e filtri sospetti	/en/guides/check-gmail-forwarding-and-filters/	candidata IT/EN: istruzioni Gmail e recupero ricevute chiariti; nuova traduzione; fonti Google ricontrollate	ordinaria
-/guide/whatsapp-cambiare-numero-senza-perdere-chat/	WhatsApp: come cambiare numero senza perdere le chat	/en/guides/change-whatsapp-number-keep-chats/	candidata: guida IT letta e chiarita, traduzione EN aggiunta, fonti ufficiali controllate	ordinaria
+/guide/gmail-inoltro-filtri-sospetti/	Gmail: come controllare inoltri e filtri sospetti	/en/guides/check-gmail-forwarding-and-filters/	pubblicata e verificata IT/EN il 15 dicembre 2026	ordinaria
+/guide/whatsapp-cambiare-numero-senza-perdere-chat/	WhatsApp: come cambiare numero senza perdere le chat	/en/guides/change-whatsapp-number-keep-chats/	pubblicata e verificata IT/EN il 15 dicembre 2026	ordinaria
 /guide/passkey-configurare-cambio-telefono/	Passkey: come iniziare senza perdere l’accesso quando cambi telefono		da leggere e verificare	ordinaria
 /guide/dieci-siti-utili-weekend/	10 siti utili per organizzare un weekend con gli amici		da leggere e verificare	ordinaria
-/guide/cookie-quali-rifiutare/	Cookie del browser: quali rifiutare e come cancellarli		da leggere e verificare	ordinaria
+/guide/cookie-quali-rifiutare/	Cookie del browser: quali rifiutare e come cancellarli	/en/guides/choose-and-clear-browser-cookies/	candidata: guida IT rivista sul rischio di disconnessione, EN aggiunta, fonti Apple e Google controllate	ordinaria
 /guide/truffa-voce-clonata/	Truffa con voce clonata: cosa fare prima di inviare soldi		da leggere e verificare	prevenire perdite o accessi
 /guide/truffa-ballerina-whatsapp/	Truffa della ballerina su WhatsApp: cosa fare se hai votato		da leggere e verificare	prevenire perdite o accessi
 /guide/windows-11-impostazioni-utili/	7 impostazioni di Windows 11 utili ogni giorno		da leggere e verificare	ordinaria
 /guide/telefono-ti-ascolta-microfono/	Il tuo telefono ti ascolta? Come controllare il microfono		da leggere e verificare	ordinaria
-/guide/whatsapp-controllare-dispositivi-collegati/	Qualcuno sta leggendo i tuoi messaggi WhatsApp? Come controllare	/en/guides/check-whatsapp-linked-devices/	candidata: guida IT letta e chiarita, traduzione EN aggiunta, fonti ufficiali controllate	ordinaria
-/guide/liberare-spazio-iphone-senza-perdere-foto/	Come liberare spazio su iPhone senza perdere le foto	/en/guides/free-iphone-space-without-losing-photos/	candidata: guida IT letta e chiarita, traduzione EN aggiunta, fonti ufficiali controllate	ordinaria
+/guide/whatsapp-controllare-dispositivi-collegati/	Qualcuno sta leggendo i tuoi messaggi WhatsApp? Come controllare	/en/guides/check-whatsapp-linked-devices/	pubblicata e verificata IT/EN il 15 dicembre 2026	ordinaria
+/guide/liberare-spazio-iphone-senza-perdere-foto/	Come liberare spazio su iPhone senza perdere le foto	/en/guides/free-iphone-space-without-losing-photos/	pubblicata e verificata IT/EN il 15 dicembre 2026	ordinaria
 /guide/email-fuga-di-dati/	La tua email è finita nel dark web? Come controllare le fughe di dati		da leggere e verificare	prevenire perdite o accessi
 /guide/truffa-sms-finta-chiamata-banca/	SMS e falsa chiamata dalla banca: cosa fare subito		da leggere e verificare	prevenire perdite o accessi
 /guide/riconoscere-negozio-online-falso/	Negozio online falso? I controlli da fare prima di pagare		da leggere e verificare	ordinaria
