@@ -29,7 +29,7 @@ jobs:
               if not raw: continue
               p=pathlib.Path(raw.decode());assert p.is_file() and not p.is_symlink()
               b=p.read_bytes()
-              files.append({'path':'src/'+p.relative_to(root).as_posix(),'size':len(b),'sha':hashlib.sha1(b).hexdigest(),'sha256':hashlib.sha256(b).hexdigest()})
+              files.append({'path':'src/'+p.relative_to(root).as_posix(),'size':len(b),'sha':hashlib.sha1(b).hexdigest(),'sha256':hashlib.sha256(b).hexdigest(),'blob':hashlib.sha1(('blob '+str(len(b))+'\x00').encode()+b).hexdigest()})
           (output/'source-manifest.json').write_text(json.dumps(files,separators=(',',':')))
           for f in files: print('SOURCE_FILE '+json.dumps(f,separators=(',',':')))
           guide=re.compile(r'^/(?:guide|en/guides)/[a-z0-9][a-z0-9-]{0,150}/$')
@@ -54,12 +54,24 @@ jobs:
                   data=fetch(path);found=parse(data);assert found
                   remote.update(found);(output/path[1:]).write_bytes(data)
               except Exception as e: errors.append(str(e))
+          from concurrent.futures import ThreadPoolExecutor
+          def compare(path):
+              try:
+                  data=fetch(path)
+                  local_file=root/path.strip('/')/'index.html'
+                  if not local_file.exists() or local_file.read_bytes()!=data:
+                      p=output/'new-pages'/path.strip('/')/'index.html'
+                      p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(data)
+                      return path
+              except Exception as e: return path+': ERROR '+str(e)
+          with ThreadPoolExecutor(max_workers=5) as pool:
+              differences=[x for x in pool.map(compare,sorted(remote&local)) if x]
           local_search=index((root/'search-index.json').read_bytes())
           local_sitemap=sitemap((root/'sitemap.xml').read_bytes())
           missing=sorted(remote-local)
           dangling=sorted((local_search|local_sitemap)-local)
           unindexed=sorted((remote&local)-(local_search|local_sitemap))
-          report={'local_pages':len(local),'remote_indexed_pages':len(remote),'missing':missing,'dangling':dangling,'unindexed':unindexed,'errors':errors}
+          report={'local_pages':len(local),'remote_indexed_pages':len(remote),'missing':missing,'dangling':dangling,'unindexed':unindexed,'errors':errors,'changed':differences}
           for path in missing:
               try:
                   data=fetch(path);p=output/'new-pages'/path.strip('/')/'index.html';p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(data)
@@ -67,7 +79,7 @@ jobs:
               except Exception as e: errors.append(path+': '+str(e))
           (output/'editorial-report.json').write_text(json.dumps(report,indent=2))
           print('EDITORIAL_GUARD '+json.dumps(report))
-          if missing or dangling or unindexed or errors: raise SystemExit('Release blocked: reconcile inventory before deployment')
+          if missing or dangling or unindexed or errors or differences: raise SystemExit('Release blocked: reconcile inventory before deployment')
           PY
       - uses: actions/upload-artifact@v4
         if: always()
