@@ -364,3 +364,50 @@ main.wrap>.section{padding-block:clamp(20px,3vw,36px)}.sectionhead h2,main.wrap>
  @media(prefers-reduced-motion:reduce){.header .head nav a,.wi-paths a,.guidecard,.toolcard,.wi-extra-card{transition:none!important;transform:none!important}}
  @media(forced-colors:active){.wi-paths a,.guidecard,.toolcard,.wi-extra-card,.wi-first-options .wi-editorial-cards a{border:1px solid CanvasText}}
 }
+
+/* Workspace polish, scoped to interactive tools; no editorial or home layout changes. */
+@media screen{
+ #studio,#lab{--wi-workspace-line:#425975;--wi-workspace-surface:#18263a;--wi-workspace-muted:#c6d5e9;min-width:0}
+ #studio :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea),
+ #lab :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea){max-width:100%;min-width:0;font-size:16px;box-sizing:border-box}
+ #studio :is(button,input,select,textarea):focus-visible,#lab :is(button,input,select,textarea):focus-visible,.wi-result-viewer :is(button,select):focus-visible{outline:2px solid #b6d0ff;outline-offset:3px}
+ #studio-fields,#lab-fields,#studio-result,#lab-result{min-width:0;max-width:100%}
+ #studio .wi-operation-progress,#lab .wi-operation-progress{border-radius:14px;background:var(--wi-workspace-surface);border-color:var(--wi-workspace-line);padding:clamp(12px,2vw,18px)}
+ #studio .wi-operation-progress[data-state=done],#lab .wi-operation-progress[data-state=done]{border-color:#538f80}
+ #studio .wi-operation-progress[data-state=error],#lab .wi-operation-progress[data-state=error]{border-color:#a66b68}
+ .wi-progress-heading{gap:12px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+ .wi-file-preview,.wi-result-card{border-radius:14px;min-width:0}
+ .wi-preview-file-list{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+ .wi-preview-file-list li{padding:10px;border-color:#435b7a}
+ .wi-preview-file-list button{min-height:44px}
+ .wi-preview-file-list span{font-variant-numeric:tabular-nums;white-space:normal;text-align:right}
+ .wi-result-viewer{padding:clamp(12px,2vw,24px);border-color:#5b7598;box-shadow:0 20px 70px #080f1c99;scrollbar-gutter:stable}
+ .wi-result-viewer .wi-viewer-head{padding-bottom:10px;border-bottom:1px solid #3b506b}
+ .wi-result-viewer .wi-viewer-head h2{line-height:1.35;letter-spacing:-.02em}
+ .wi-result-viewer .wi-viewer-stage{min-width:0}
+ .wi-result-viewer .wi-viewer-pane{min-width:0}
+ .wi-result-viewer .wi-viewer-tabs button,.wi-result-viewer .wi-viewer-nav button{min-width:0;overflow-wrap:anywhere}
+ @media(min-width:701px) and (max-width:1024px){
+  .wi-result-viewer[data-mode=compare]{width:calc(100% - 24px)}
+  .wi-viewer-stage[data-mode=compare]{gap:10px}
+  .wi-preview-file-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+ }
+ @media(max-width:700px){
+  .wi-preview-file-list{grid-template-columns:minmax(0,1fr)}
+  .wi-result-viewer{width:calc(100% - 16px);max-height:calc(100dvh - 16px);padding:10px}
+  .wi-result-viewer[data-mode=compare]{width:calc(100% - 16px)}
+  .wi-result-viewer .wi-viewer-head{gap:6px}
+  .wi-result-viewer .wi-viewer-head h2{flex-basis:60%}
+ }
+ @media(prefers-reduced-motion:no-preference){
+  #studio button,#lab button,.wi-result-viewer button{transition:background-color .16s ease,border-color .16s ease,color .16s ease,box-shadow .16s ease}
+  .wi-result-viewer[open]{animation:wi-workspace-reveal .18s ease-out}
+  @keyframes wi-workspace-reveal{from{opacity:0}to{opacity:1}}
+ }
+ @media(prefers-reduced-motion:reduce){
+  #studio *,#lab *,.wi-result-viewer,.wi-result-viewer *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+ }
+ @media(forced-colors:active){
+  .wi-operation-progress,.wi-file-preview,.wi-result-card,.wi-result-viewer,.wi-preview-file-list li{border:1px solid CanvasText}
+ }
+}
