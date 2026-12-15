@@ -1,0 +1,43 @@
+name: Verify public Patente Studio installer integrity
+on:
+  push:
+    branches:
+      - candidate/portal-vercel-transport-20261215
+    paths:
+      - '.github/workflows/portal-installer-integrity.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Download exact advertised installers and check SHA256
+        run: |
+          python3 - <<'PY'
+          import hashlib,urllib.request,urllib.parse,tempfile,zipfile,os
+          base='https://github.com/Jorrob98/PROVA2026/releases/download/webinsolito-patente-studio-0913-1020/'
+          specs=[
+              ('PatenteStudio-Originale-LAN-0.9.13-Windows.exe','75fdf94f5f7047bb2d5794b1a1bf77069f5a3a39b7a0fcca6a80ccb3693b98a1'),
+              ('PatenteStudio-Tablet-1.0.20.apk','b60682b8eaec8f332d9a0460fcc6f4b967ae9df69c47735f45eb85985beea736')]
+          for name,expected in specs:
+              with tempfile.NamedTemporaryFile() as temp:
+                  req=urllib.request.Request(base+name,headers={'User-Agent':'WebInsolito installer integrity QA/1.0'})
+                  with urllib.request.urlopen(req,timeout=60) as r:
+                      assert r.status==200
+                      h=hashlib.sha256();size=0
+                      while True:
+                          data=r.read(1024*1024)
+                          if not data:break
+                          size+=len(data);assert size<=300_000_000
+                          h.update(data);temp.write(data)
+                  temp.flush()
+                  assert h.hexdigest()==expected,(name,h.hexdigest())
+                  temp.seek(0)
+                  if name.endswith('.exe'):assert temp.read(2)==b'MZ'
+                  else:
+                      with zipfile.ZipFile(temp.name) as z:
+                          assert 'AndroidManifest.xml' in z.namelist()
+                          assert any(x.startswith('classes') and x.endswith('.dex') for x in z.namelist())
+                  print('INSTALLER INTEGRITY PASS',name,size,expected)
+          PY
