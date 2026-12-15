@@ -13,7 +13,7 @@
  const ui=document.createElement('section');ui.className='wi-editorial-controls';ui.setAttribute('aria-label',t('Filtra le guide','Filter guides'));
  const mk=(tag,txt)=>{const e=document.createElement(tag);if(txt)e.textContent=txt;return e};
  const field=mk('input');field.type='search';field.placeholder=t('Es. Wi-Fi lento, backup, WhatsApp…','e.g. slow Wi-Fi, backup, WhatsApp…');field.setAttribute('aria-label',t('Cerca nelle guide','Search guides'));
- const select=(name,opts)=>{const l=mk('label',name),s=mk('select');for(const [v,label] of opts){const o=mk('option',label);o.value=v;s.append(o)}l.append(s);return [l,s]};
+ const select=(name,opts)=>{const l=mk('label',name),s=mk('select');s.setAttribute('aria-label',name);for(const [v,label] of opts){const o=mk('option',label);o.value=v;s.append(o)}l.append(s);return [l,s]};
  const [cl,cat]=select(t('Categoria','Category'),[['',t('Tutte','All')],...Object.entries(categories)]);
  const [dl,dev]=select(t('Dispositivo o sistema','Device or system'),[['',t('Tutti','All')],['windows','Windows'],['ios','iPhone / iPad'],['android','Android'],['mac','Mac'],['linux','Linux'],['web','Web'],['network',t('Reti','Networks')]]);
  const [ll,level]=select(t('Difficoltà','Difficulty'),[['',t('Tutte','All')],['basic',t('Base','Beginner')],['intermediate',t('Intermedio','Intermediate')],['advanced',t('Avanzato','Advanced')]]);

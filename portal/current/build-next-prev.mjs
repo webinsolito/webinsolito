@@ -8,7 +8,7 @@ await fs.mkdir('public/assets/vendor/licenses',{recursive:true});for(const f of 
 await build({entryPoints:['studio-source.js'],bundle:true,format:'esm',platform:'browser',target:'es2022',minify:true,outdir:'public/assets',entryNames:'studio',chunkNames:'chunks/[name]-[hash]',splitting:true,external:['/assets/vendor/pdf.mjs','/assets/vendor/heic.js']});
 for(const f of ['studio-source.js','photo-geometry.mjs','build-next.mjs','build-next-libs.mjs','build-next-prev.mjs','browser-test.mjs'])await fs.rm('public/'+f,{force:true});
 await import('./guide-editorial.mjs');
-await fs.rm('public/guide-editorial.mjs',{force:true});
+for(const f of ['guide-editorial.mjs','guide-editorial-browser.mjs','guide-editorial-links.py','guide-quality.mjs','guide-editorial-report.json','guide-quality-report.json','guide-link-report.json','guide-browser-report.json','editorial-preview','editorial-screenshots'])await fs.rm('public/'+f,{recursive:true,force:true});
 async function walk(dir){let a=[];for(const x of await fs.readdir(dir,{withFileTypes:true})){const p=path.join(dir,x.name);if(x.isDirectory())a.push(...await walk(p));else a.push(p)}return a}
 const files=[];
 for(const p of (await walk('public')).sort()){
