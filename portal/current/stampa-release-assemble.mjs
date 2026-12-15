@@ -1,0 +1,17 @@
+import fs from 'node:fs/promises';
+import crypto from 'node:crypto';
+import assert from 'node:assert/strict';
+const source='release-assets/stampa-tagliandi';
+const hash=b=>crypto.createHash('sha256').update(b).digest('hex');
+const expected='6d36a2c82768e948fb71063827efe65b5fa4406dd1256f1d24704cc3ecfa523f';
+const parts=await Promise.all(Array.from({length:9},(_,i)=>fs.readFile(source+'/part-'+i+'.txt')));
+const b=Buffer.concat(parts),latest=await fs.readFile(source+'/latest.json');
+const integrity=JSON.parse(await fs.readFile(source+'/release-integrity.json','utf8'));
+assert.equal(b.length,9378195);assert.equal(hash(b),expected);assert.equal(integrity.sha256,expected);assert.equal(hash(latest),integrity.latestSha256);
+const p=JSON.parse(b),m=JSON.parse(Buffer.from(p.Manifest,'base64')),payload=Buffer.from(p.Payload,'base64');
+assert.deepEqual(JSON.parse(latest),{Manifest:p.Manifest,Signature:p.Signature});
+assert.equal(m.version,221);assert.equal(m.product,'StampaTagliandi');assert.equal(m.architecture,'windows-amd64');assert.equal(m.size,payload.length);assert.equal(m.sha256,hash(payload));
+const dir='public/updates/stampa-tagliandi';await fs.mkdir(dir,{recursive:true});
+await fs.writeFile(dir+'/v221.stupdate',b);await fs.writeFile(dir+'/latest.json',latest);
+await assert.rejects(fs.access('public/release-assets'));await assert.rejects(fs.access('public/stampa-release-assemble.mjs'));
+console.log('STAMPA UPDATE VERIFIED: '+expected+' '+b.length+' bytes; version 221');
