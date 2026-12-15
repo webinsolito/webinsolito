@@ -37,7 +37,7 @@ for(let i=0;i<entries.length;i++)for(let j=i+1;j<entries.length;j++){
  if(similarity>=.35||repeated>=2)overlaps.push({a:a.slug,b:b.slug,similarity:Math.round(similarity*100),identicalParagraphs:repeated,decision:'manual comparison; do not delete automatically'});
 }
 const ranked=entries.map(({keywords,para,...e})=>e).sort((a,b)=>a.score-b.score||a.slug.localeCompare(b.slug));
-assert(ranked.length>=116);
+assert(ranked.length>=121);
 const report={method:'Automated editorial structure indicators only; not factual accuracy, usefulness or manual quality certification. Scores are internal triage, not public ratings.',count:ranked.length,scoreBands:{below60:ranked.filter(x=>x.score<60).length,from60to79:ranked.filter(x=>x.score>=60&&x.score<80).length,atLeast80:ranked.filter(x=>x.score>=80).length},entries:ranked,overlaps};
 await fs.writeFile('guide-quality-report.json',JSON.stringify(report,null,2));
 console.log('QUALITY TRIAGE '+JSON.stringify({count:report.count,bands:report.scoreBands,overlaps:overlaps.length,lowest:ranked.slice(0,12).map(x=>({slug:x.slug,score:x.score,flags:x.flags}))}));

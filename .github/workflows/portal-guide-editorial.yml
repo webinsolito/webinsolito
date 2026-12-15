@@ -24,7 +24,7 @@ jobs:
           cp -a en/guides editorial-preview/en/
           node --check assets/guide-editorial.js
           node guide-editorial.mjs editorial-preview
-          node -e "const r=require('./guide-editorial-report.json');if(r.articles.it<116||r.articles.en<98||r.markdownRemaining.length||r.missingCategory.length)process.exit(1);console.log(JSON.stringify({articles:r.articles,tables:r.tables,missingDates:r.missingDates.length,missingInternal:r.missingInternal.length,external:r.externalLinks.length}))"
+          node -e "const r=require('./guide-editorial-report.json');if(r.articles.it<121||r.articles.en<107||r.markdownRemaining.length||r.missingCategory.length)process.exit(1);console.log(JSON.stringify({articles:r.articles,tables:r.tables,missingDates:r.missingDates.length,missingInternal:r.missingInternal.length,external:r.externalLinks.length}))"
       - name: Per-guide structural quality and overlap inventory
         working-directory: portal/current
         run: node guide-quality.mjs editorial-preview

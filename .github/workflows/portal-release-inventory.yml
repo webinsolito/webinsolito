@@ -1,0 +1,90 @@
+name: Portal release inventory and editorial guard
+on:
+  push:
+    branches:
+      - candidate/portal-release-sync-20261215
+      - release/portal-verified
+    paths:
+      - 'portal/current/**'
+      - '.github/workflows/portal-release-inventory.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Produce exact source manifest and compare editorial coverage
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, pathlib, re, subprocess, urllib.request, urllib.parse, xml.etree.ElementTree as ET
+          root=pathlib.Path('portal/current')
+          output=pathlib.Path('release-inventory');output.mkdir()
+          files=[]
+          for raw in subprocess.check_output(['git','ls-files','-z','portal/current']).split(b'\x00'):
+              if not raw: continue
+              p=pathlib.Path(raw.decode());assert p.is_file() and not p.is_symlink()
+              b=p.read_bytes()
+              files.append({'path':'src/'+p.relative_to(root).as_posix(),'size':len(b),'sha':hashlib.sha1(b).hexdigest(),'sha256':hashlib.sha256(b).hexdigest(),'blob':hashlib.sha1(('blob '+str(len(b))+'\x00').encode()+b).hexdigest()})
+          (output/'source-manifest.json').write_text(json.dumps(files,separators=(',',':')))
+          for f in files: print('SOURCE_FILE '+json.dumps(f,separators=(',',':')))
+          guide=re.compile(r'^/(?:guide|en/guides)/[a-z0-9][a-z0-9-]{0,150}/$')
+          origin='https://webinsolito-prova.pages.dev'
+          allowed={'webinsolito-prova.pages.dev','webinsolito.vercel.app'}
+          local={'/'+p.parent.relative_to(root).as_posix()+'/' for d in [root/'guide',root/'en/guides'] for p in d.glob('*/index.html')}
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*a,**kw): return None
+          opener=urllib.request.build_opener(NoRedirect())
+          def fetch(path):
+              with opener.open(urllib.request.Request(origin+path,headers={'User-Agent':'WebInsolito release guard/1.0'}),timeout=15) as f:
+                  assert f.status==200
+                  b=f.read(4_000_001);assert len(b)<=4_000_000;return b
+          def norm(s):
+              u=urllib.parse.urlsplit(urllib.parse.urljoin(origin+'/',s))
+              return u.path if u.scheme=='https' and u.netloc in allowed and not u.query and guide.fullmatch(u.path) else None
+          def index(b): return {norm(e.get('href','')) for e in json.loads(b) if isinstance(e,dict)}-{None}
+          def sitemap(b): return {norm(e.text or '') for e in ET.fromstring(b).iter() if e.tag.rsplit('}',1)[-1]=='loc'}-{None}
+          remote=set();errors=[]
+          for path,parse in [('/search-index.json',index),('/sitemap.xml',sitemap)]:
+              try:
+                  data=fetch(path);found=parse(data);assert found
+                  remote.update(found);(output/path[1:]).write_bytes(data)
+              except Exception as e: errors.append(str(e))
+          from concurrent.futures import ThreadPoolExecutor
+          def compare(path):
+              try:
+                  data=fetch(path)
+                  local_file=root/path.strip('/')/'index.html'
+                  if not local_file.exists() or local_file.read_bytes()!=data:
+                      p=output/'new-pages'/path.strip('/')/'index.html'
+                      p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(data)
+                      return path
+              except Exception as e: return path+': ERROR '+str(e)
+          with ThreadPoolExecutor(max_workers=5) as pool:
+              differences=[x for x in pool.map(compare,sorted(remote&local)) if x]
+          local_search=index((root/'search-index.json').read_bytes())
+          local_sitemap=sitemap((root/'sitemap.xml').read_bytes())
+          missing=sorted(remote-local)
+          dangling=sorted((local_search|local_sitemap)-local)
+          unindexed=sorted((remote&local)-(local_search|local_sitemap))
+          report={'local_pages':len(local),'remote_indexed_pages':len(remote),'missing':missing,'dangling':dangling,'unindexed':unindexed,'errors':errors,'changed':differences}
+          for path in missing:
+              try:
+                  data=fetch(path);p=output/'new-pages'/path.strip('/')/'index.html';p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(data)
+                  print('NEW_GUIDE',path,hashlib.sha256(data).hexdigest())
+              except Exception as e: errors.append(path+': '+str(e))
+          (output/'editorial-report.json').write_text(json.dumps(report,indent=2))
+          print('EDITORIAL_GUARD '+json.dumps(report))
+          if missing or dangling or unindexed or errors or differences: raise SystemExit('Release blocked: reconcile inventory before deployment')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: portal-release-inventory
+          path: release-inventory/
+          retention-days: 7
+          if-no-files-found: error

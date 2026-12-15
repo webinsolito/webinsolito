@@ -15,7 +15,7 @@ const groups={
  'hardware':['Hardware e accessori','Hardware and accessories','aggiornare-bios-uefi-sicurezza compatibilita-componenti-pc controllare-salute-ssd-hard-disk controllare-telefono-ricondizionato riconoscere-caricabatterie-pericoloso verificare-capacita-chiavetta-usb-scheda-sd'],
  'network':['Internet e reti','Internet and networking','diagnosi-ricezione-rete-mobile roaming-estero-sim-esim configurare-rete-wifi-mesh-verificare-copertura connessione-internet-riserva-hotspot-failover diagnosticare-fibra-lenta-ethernet filtrare-pubblicita-tracciamenti-rete-pihole ottimizzare-wifi-casa-canali-interferenze rete-iot-separata-domotica-wifi-vlan riconoscere-dispositivi-sconosciuti-rete-casa ridurre-ping-lag-gaming-online verificare-sicurezza-router-casa vpn-personale-wireguard-casa'],
  'social':['Social e messaggistica','Social and messaging','recuperare-chat-whatsapp-backup trasferire-whatsapp-android-iphone whatsapp-cambiare-numero-senza-perdere-chat whatsapp-controllare-dispositivi-collegati'],
- 'ai':['Intelligenza artificiale e produttività','AI and productivity','ai-offline-locale-ollama generare-immagini-ai-pc-comfyui restaurare-vecchie-foto-ai-real-esrgan tradurre-video-ai-sottotitoli-ollama trascrivere-audio-video-sottotitoli-whisper dieci-siti-utili-weekend home-assistant-domotica-senza-abbonamento vecchio-pc-server-multimediale-jellyfin']
+ 'ai':['Intelligenza artificiale e produttività','AI and productivity','ai-offline-locale-ollama generare-immagini-ai-pc-comfyui restaurare-vecchie-foto-ai-real-esrgan tradurre-video-ai-sottotitoli-ollama trascrivere-audio-video-sottotitoli-whisper dieci-siti-utili-weekend home-assistant-domotica-senza-abbonamento vecchio-pc-server-multimediale-jellyfin assistente-ai-locale-file-anythingllm automatizzare-attivita-n8n-ollama confrontare-chatgpt-claude-gemini-test creare-pubblicare-sito-gratis-ai-cloudflare verificare-allucinazioni-intelligenza-artificiale']
 };
 const bySlug=new Map();for(const [id,g] of Object.entries(groups))for(const s of g[2].split(' ')){assert(!bySlug.has(s),s);bySlug.set(s,id);}
 const titles={
@@ -154,6 +154,6 @@ const known=new Set(pages.map(p=>p.canonical));
 for(const p of pages)for(const m of p.html.matchAll(/href="(\/(?:guide|en\/guides)\/[^/#?]+\/)(?:#[^"]*)?"/g))if(!known.has(m[1])&&!m[1].endsWith('/scheda/'))summary.missingInternal.push({from:p.canonical,to:m[1]});
 summary.missingInternal=[...new Map(summary.missingInternal.map(x=>[x.from+' '+x.to,x])).values()];
 await fs.writeFile('guide-editorial-report.json',JSON.stringify(summary,null,2));
-assert(summary.articles.it>=116&&summary.articles.en>=98,'Unexpected guide loss');
+assert(summary.articles.it>=121&&summary.articles.en>=107,'Unexpected guide loss');
 assert(!summary.markdownRemaining.length,'Unconverted tables: '+summary.markdownRemaining.join(', '));
 console.log('GUIDE EDITORIAL '+JSON.stringify({...summary,externalLinks:summary.externalLinks.length,missingDates:summary.missingDates.length}));
