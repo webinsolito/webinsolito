@@ -1,0 +1,34 @@
+name: Portal guide editorial candidate QA
+on:
+  push:
+    branches: [candidate/portal-editorial-20261215]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  editorial:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Transform isolated guide copy and check inventory
+        working-directory: portal/current
+        run: |
+          mkdir -p editorial-preview/en
+          cp -a guide assets editorial-preview/
+          cp -a en/guides editorial-preview/en/
+          node --check assets/guide-editorial.js
+          node guide-editorial.mjs editorial-preview
+          node -e "const r=require('./guide-editorial-report.json');if(r.articles.it<116||r.articles.en<98||r.markdownRemaining.length||r.missingCategory.length)process.exit(1);console.log(JSON.stringify({articles:r.articles,tables:r.tables,missingDates:r.missingDates.length,missingInternal:r.missingInternal.length,external:r.externalLinks.length}))"
+      - name: Upload audit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: guide-editorial-report
+          path: portal/current/guide-editorial-report.json
+          if-no-files-found: warn
