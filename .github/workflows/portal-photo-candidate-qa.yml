@@ -36,6 +36,7 @@ on:
       - candidate/portal-glare-review-guide69-20261214
       - candidate/portal-heic-stream-guide69-20261214
       - candidate/portal-reconcile-guide69-20261214
+      - candidate/portal-workspace-responsive-20261215
     paths:
       - 'portal/**'
       - '.github/workflows/portal-photo-candidate-qa.yml'
@@ -132,6 +133,17 @@ jobs:
           git diff --exit-code FETCH_HEAD HEAD -- portal/current/guide portal/current/en/guides portal/current/search-index.json portal/current/sitemap.xml
           git fetch --no-tags --depth=1 origin 9d6dbd5d2fa14e81e0597dea93edc977ffbada91
           git diff --exit-code FETCH_HEAD HEAD -- portal/backups
+      - name: Verify workspace-only changes and preserve release sources
+        if: github.ref_name == 'candidate/portal-workspace-responsive-20261215'
+        run: |
+          git fetch --no-tags --depth=1 origin 2f7a698429dbcea612861f76f4124d5afeb8b2fa
+          git diff --name-only FETCH_HEAD HEAD | while IFS= read -r path; do
+            case "$path" in
+              .github/workflows/portal-photo-candidate-qa.yml|portal/current/assets/style.css|portal/current/browser-test.mjs) ;;
+              *) echo "Unexpected changed path: $path"; exit 1 ;;
+            esac
+          done
+          node --check portal/current/browser-test.mjs
       - name: Photo geometry regression
         # Verify exact byte preservation for losslessly compressed page streams.
         # Verify the extended visual comparison report with cumulative regressions.
