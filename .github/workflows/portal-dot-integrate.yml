@@ -1,0 +1,137 @@
+name: Reconcile recovered Dot guides (candidate only)
+on:
+  push:
+    branches:
+      - candidate/portal-dot-recovery-20261215
+    paths:
+      - '.github/workflows/portal-dot-integrate.yml'
+permissions:
+  contents: read
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: dot-editorial-recovery
+          run-id: 49495897577
+          github-token: ${{ github.token }}
+          path: recovered
+      - name: Validate recovered files and merge only missing editorial pages
+        run: |
+          python3 - <<'PY'
+          import hashlib,json,pathlib,re,xml.etree.ElementTree as ET
+          from html.parser import HTMLParser
+          from urllib.parse import urlsplit
+          root=pathlib.Path('portal/current')
+          src=pathlib.Path('recovered')
+          sha=lambda b:hashlib.sha256(b).hexdigest()
+          assert sha((src/'report.json').read_bytes())=='1822236a3097089978db5063cd9636f5113b38d32989db28a879a19beecb170f','Wrong recovery report'
+          r=json.loads((src/'report.json').read_bytes())
+          assert r['counts']=={'identical':162,'changed':0,'missing':52,'error':0}
+          assert r['local_only']==['/guide/scheda/']
+          allowed=re.compile(r'^/(?:guide|en/guides)/[a-z0-9][a-z0-9-]{0,150}/$')
+          class Audit(HTMLParser):
+              def __init__(self): super().__init__(); self.links=set();self.scripts=[]
+              def handle_starttag(self,tag,attrs):
+                  a=dict(attrs)
+                  assert tag not in {'iframe','object','embed','base','form'},tag
+                  assert not any(k.lower().startswith('on') for k in a),'event handler'
+                  if tag=='script':
+                      assert a.get('src') in {'/assets/ui.js','/assets/app.js','/assets/catalog.js','/assets/guide-search.js'},a
+                      self.scripts.append(a['src'])
+                  if tag=='a' and 'href' in a:
+                      href=a['href']; assert urlsplit(href).scheme in {'','https','http','mailto'},href
+                      self.links.add(href)
+          def audit(data):
+              p=Audit();p.feed(data.decode('utf-8'));return p
+          recovered=set()
+          for f in r['files']:
+              path=f['path'];assert allowed.fullmatch(path),path
+              dest=root/path.strip('/')/'index.html'
+              if f['state']=='identical':
+                  assert sha(dest.read_bytes())==f['remote_sha256'],path
+              else:
+                  assert f['state']=='missing' and not dest.exists(),path
+                  data=(src/'pages'/path.strip('/')/'index.html').read_bytes()
+                  assert sha(data)==f['remote_sha256'],path
+                  audit(data)
+                  dest.parent.mkdir(parents=True,exist_ok=True)
+                  dest.write_bytes(data);recovered.add(path)
+          assert recovered==set(r['remote_only'])
+          assert (root/'guide/scheda/index.html').is_file()
+          for target,remote in [('guide/index.html','index-guide.html'),('en/guides/index.html','index-en-guides.html')]:
+              dest=root/target;data=(src/remote).read_bytes()
+              key='/guide/' if target.startswith('guide/') else '/en/guides/'
+              assert sha(data)==r['indexes'][key]['sha256']
+              old=audit(dest.read_bytes());new=audit(data)
+              missing={p for p in old.links-new.links if not p.startswith('#')}
+              assert not missing,('Existing index links missing',target,sorted(missing))
+              assert all(p in new.links for p in recovered if p.startswith(key))
+              dest.write_bytes(data)
+          dest=root/'search-index.json'
+          data=(src/'index-search-index.json').read_bytes()
+          assert sha(data)==r['indexes']['/search-index.json']['sha256']
+          old=json.loads(dest.read_bytes());new=json.loads(data)
+          seen={x['href'] for x in old}
+          for x in new:
+              if x['href'] in recovered and x['href'] not in seen:
+                  old.append(x);seen.add(x['href'])
+          assert recovered<=seen,sorted(recovered-seen)
+          dest.write_text(json.dumps(old,ensure_ascii=False,separators=(',',':'))+'\n',encoding='utf-8')
+          dest=root/'sitemap.xml'
+          data=(src/'index-sitemap.xml').read_bytes()
+          assert sha(data)==r['indexes']['/sitemap.xml']['sha256']
+          old=dest.read_text();new=ET.fromstring(data)
+          locs={e.text for e in new.iter() if e.tag.rsplit('}',1)[-1]=='loc'}
+          additions=[]
+          for path in sorted(recovered):
+              url='https://webinsolito.vercel.app'+path
+              assert url in locs,path
+              if '<loc>'+url+'</loc>' not in old: additions.append('<url><loc>'+url+'</loc></url>')
+          assert old.count('</urlset>')==1
+          old=old.replace('</urlset>',''.join(additions)+'</urlset>')
+          ET.fromstring(old);dest.write_text(old,encoding='utf-8')
+          print('INTEGRATED',len(recovered),'new pages; preserved all original pages and index links')
+          PY
+      - name: Commit candidate locally and check protected paths
+        id: candidate
+        run: |
+          git add portal/current/guide portal/current/en/guides portal/current/search-index.json portal/current/sitemap.xml
+          git diff --cached --name-status
+          git diff --cached --name-only | while IFS= read -r path; do
+            case "$path" in
+              portal/current/guide/*|portal/current/en/guides/*|portal/current/search-index.json|portal/current/sitemap.xml) ;;
+              *) exit 1 ;;
+            esac
+          done
+          test "$(git diff --cached --name-only | wc -l)" -eq 56
+          git config user.name "WebInsolito editorial QA"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git commit -m "Reconcile 26 recovered Dot guides in Italian and English"
+          echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - name: Install existing portal dependencies
+        working-directory: portal/current
+        run: npm install --no-audit --no-fund
+      - name: Build and verify combined editorial and tool candidate
+        working-directory: portal/current
+        run: npm run build
+      - name: Push only verified candidate, never production
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CANDIDATE_COMMIT: ${{ steps.candidate.outputs.commit }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$CANDIDATE_COMMIT"
+          test "$GITHUB_REF_NAME" = "candidate/portal-dot-recovery-20261215"
+          askpass="$(mktemp)"
+          trap 'rm -f "$askpass"' EXIT
+          printf '%s\n' '#!/bin/sh' 'case "$1" in *Username*) echo x-access-token;; *) printf "%s\\n" "$GH_TOKEN";; esac' > "$askpass"
+          chmod 700 "$askpass"
+          GIT_ASKPASS="$askpass" GIT_TERMINAL_PROMPT=0 git push "https://github.com/$GITHUB_REPOSITORY.git" "HEAD:refs/heads/$GITHUB_REF_NAME"
