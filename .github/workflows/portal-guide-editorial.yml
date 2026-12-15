@@ -20,15 +20,47 @@ jobs:
         working-directory: portal/current
         run: |
           mkdir -p editorial-preview/en
-          cp -a guide assets editorial-preview/
+          cp -a guide assets search-index.json editorial-preview/
           cp -a en/guides editorial-preview/en/
           node --check assets/guide-editorial.js
           node guide-editorial.mjs editorial-preview
           node -e "const r=require('./guide-editorial-report.json');if(r.articles.it<116||r.articles.en<98||r.markdownRemaining.length||r.missingCategory.length)process.exit(1);console.log(JSON.stringify({articles:r.articles,tables:r.tables,missingDates:r.missingDates.length,missingInternal:r.missingInternal.length,external:r.externalLinks.length}))"
+      - name: Install existing browser dependencies
+        working-directory: portal/current
+        run: npm install --no-audit --no-fund --ignore-scripts
+      - name: Verify responsive catalog and all articles in Chromium
+        working-directory: portal/current
+        run: node guide-editorial-browser.mjs
       - name: Upload audit report
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: guide-editorial-report
-          path: portal/current/guide-editorial-report.json
+          path: |
+            portal/current/guide-editorial-report.json
+            portal/current/guide-browser-report.json
+            portal/current/editorial-screenshots
+          if-no-files-found: warn
+  external-links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build link inventory
+        working-directory: portal/current
+        run: |
+          mkdir -p editorial-preview/en
+          cp -a guide assets search-index.json editorial-preview/
+          cp -a en/guides editorial-preview/en/
+          node guide-editorial.mjs editorial-preview
+      - name: Check external links without credentials
+        working-directory: portal/current
+        run: python3 guide-editorial-links.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: guide-link-report
+          path: portal/current/guide-link-report.json
           if-no-files-found: warn

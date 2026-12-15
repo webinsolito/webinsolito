@@ -26,13 +26,13 @@
  const synonyms={wifi:'wi fi wireless rete',password:'credenziali accesso',hackerato:'compromesso rubato',memoria:'spazio archiviazione ram',foto:'immagini fotografie',lento:'lenta rallentamento prestazioni',internet:'connessione rete',backup:'copia ripristino',truffa:'frode phishing falso',telefono:'smartphone cellulare',pc:'computer windows'};
  const stop=new Set('come cosa fare per il lo la un una di da con su e a non mi si in the to how do my a is'.split(' '));
  let bodies={},pending=null,loaded=false;
- const load=()=>pending??=(fetch('/assets/guide-text-'+(en?'en':'it')+'.json').then(r=>{if(!r.ok)throw Error('index');return r.json()}).then(x=>{bodies=x;loaded=true;render()}).catch(()=>{pending=null;render(true)}));
+ const load=()=>pending??=(fetch('/assets/guide-text-'+(en?'en':'it')+'.json').then(r=>{if(!r.ok)throw Error('index');return r.json()}).then(x=>{bodies=Object.fromEntries(Object.entries(x).map(([k,v])=>[k,norm(v)]));loaded=true;render()}).catch(()=>{pending=null;render(true)}));
  const legacy={telefono:['phone','social'],truffe:['fraud'],account:['accounts'],computer:['windows','hardware','backup','network','ai']};
  let legacyCats=legacy[location.hash.replace('#argomento-','')]||null;
  if(legacyCats?.length===1)cat.value=legacyCats[0];
  function render(failed=false){
   const q=norm(field.value),words=q.split(' ').filter(x=>x&&!stop.has(x)),f=read(favKey),recent=read(recentKey);
-  const scored=cards.map(a=>{const r=map.get(a.getAttribute('href'));const h=norm(r.title),d=norm(r.desc+' '+(categories[r.cat]||'')),b=norm(bodies[r.href]||'');let score=0,matched=0;
+  const scored=cards.map(a=>{const r=map.get(a.getAttribute('href'));const h=norm(r.title),d=norm(r.desc+' '+(categories[r.cat]||'')),b=bodies[r.href]||'';let score=0,matched=0;
    for(const w of words){const variants=[w,...(synonyms[w]||'').split(' ').filter(Boolean)];const hit=variants.some(x=>h.includes(x))?9:variants.some(x=>d.includes(x))?5:variants.some(x=>b.includes(x))?1:0;if(hit){matched++;score+=hit}}
    if(q&&h.includes(q))score+=15;
    const ok=(!cat.value||r.cat===cat.value)&&(!legacyCats||legacyCats.includes(r.cat))&&(!dev.value||r.devices.includes(dev.value))&&(!level.value||r.level===level.value)&&(mode==='all'||(mode==='fav'?f:recent).includes(r.href))&&(!words.length||matched>=Math.max(1,Math.ceil(words.length*.6)));
