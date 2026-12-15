@@ -5,8 +5,8 @@ Percorso italiano	Titolo	Traduzione rilevata nei metadati	Stato revisione	Priori
 /guide/creare-pubblicare-sito-gratis-ai-cloudflare/	Creare e pubblicare un sito gratis con l’IA: da due file a Cloudflare Pages	/en/guides/build-publish-free-ai-assisted-website-cloudflare/	da leggere e verificare	ordinaria
 /guide/trascrivere-audio-video-sottotitoli-whisper/	Trascrivere audio e creare sottotitoli gratis con whisper.cpp	/en/guides/transcribe-audio-video-and-create-subtitles-whisper/	ritirata e verificata il 15 dicembre 2026; sorgenti archiviati	contenuto specialistico
 /guide/restaurare-vecchie-foto-ai-real-esrgan/	Restaurare vecchie foto con l’IA senza perdere l’originale	/en/guides/restore-old-photos-with-ai-real-esrgan/	ritirata e verificata il 15 dicembre 2026; sorgenti archiviati	contenuto specialistico
-/guide/tradurre-video-ai-sottotitoli-ollama/	Tradurre un video con l’IA: sottotitoli in un’altra lingua senza rifare l’audio	/en/guides/translate-video-with-ai-subtitles-ollama/	da leggere e verificare	ordinaria
-/guide/ai-offline-locale-ollama/	Come usare un’IA offline sul PC con Ollama	/en/guides/run-ai-offline-locally-with-ollama/	da leggere e verificare	ordinaria
+/guide/tradurre-video-ai-sottotitoli-ollama/	Tradurre un video con l’IA: sottotitoli in un’altra lingua senza rifare l’audio	/en/guides/translate-video-with-ai-subtitles-ollama/	candidata al ritiro pubblico; sorgenti archiviati	contenuto specialistico
+/guide/ai-offline-locale-ollama/	Come usare un’IA offline sul PC con Ollama	/en/guides/run-ai-offline-locally-with-ollama/	candidata al ritiro pubblico; sorgenti archiviati	contenuto specialistico
 /guide/sincronizzare-file-syncthing-senza-cloud/	Come sincronizzare file tra due PC senza cloud con Syncthing	/en/guides/sync-files-with-syncthing-without-cloud/	ritirata e verificata il 15 dicembre 2026; sorgenti archiviati	contenuto specialistico
 /guide/connessione-internet-riserva-hotspot-failover/	Se cade Internet: prepara un hotspot e prova il failover prima del guasto	/en/guides/backup-internet-mobile-hotspot-wan-failover/	da leggere e verificare	ordinaria
 /guide/verificare-sicurezza-router-casa/	Verifica la sicurezza del router di casa: controlli utili e modifiche reversibili	/en/guides/check-home-router-security/	da leggere e verificare	ordinaria
@@ -73,7 +73,7 @@ Percorso italiano	Titolo	Traduzione rilevata nei metadati	Stato revisione	Priori
 /guide/truffe-subito-facebook-marketplace/	Truffe su Subito e Facebook Marketplace: prima verifica chi sta pagando chi	/en/guides/avoid-subito-facebook-marketplace-scams/	da leggere e verificare	prevenire perdite o accessi
 /guide/telefono-si-surriscalda-diagnosi/	Lo smartphone si surriscalda? Come trovare la causa senza rischiare	/en/guides/diagnose-phone-overheating/	da leggere e verificare	ordinaria
 /guide/registrare-audio-pulito-smartphone/	Come registrare una voce pulita con lo smartphone, anche senza microfono esterno	/en/guides/record-clear-audio-on-phone/	da leggere e verificare	ordinaria
-/guide/notifiche-android-in-ritardo/	Notifiche Android in ritardo o assenti: cosa controllare	/en/guides/fix-delayed-android-notifications/	candidata IT/EN: percorsi rapidi, sintassi e SEO; fonti Google e Samsung ricontrollate	ordinaria
+/guide/notifiche-android-in-ritardo/	Notifiche Android in ritardo o assenti: cosa controllare	/en/guides/fix-delayed-android-notifications/	pubblicata e verificata IT/EN il 15 dicembre 2026	ordinaria
 /guide/smartphone-come-computer-desktop/	Smartphone come PC: quando puoi lavorare davvero con monitor e tastiera	/en/guides/use-phone-as-desktop-computer/	da leggere e verificare	ordinaria
 /guide/risolvere-carplay-android-auto/	CarPlay e Android Auto non si collegano: come capire dove si ferma la connessione	/en/guides/fix-carplay-android-auto-connection/	da leggere e verificare	ordinaria
 /guide/recuperare-chat-whatsapp-backup/	Come recuperare le chat WhatsApp: backup, ripristino e limiti	/en/guides/recover-whatsapp-chats-from-backup/	da leggere e verificare	prevenire perdite o accessi
@@ -91,8 +91,8 @@ Percorso italiano	Titolo	Traduzione rilevata nei metadati	Stato revisione	Priori
 /guide/riconoscere-spyware-smartphone/	Sospetti uno spyware sul telefono? Prima fai i controlli in sicurezza	/en/guides/check-phone-for-spyware-safely/	da leggere e verificare	ordinaria
 /guide/diagnosi-batteria-smartphone/	Batteria del telefono che si scarica in fretta: come capire perché	/en/guides/diagnose-phone-battery-drain/	da leggere e verificare	ordinaria
 /guide/recuperare-foto-cancellate-smartphone/	Foto cancellate da iPhone e Android: cosa puoi recuperare	/en/guides/recover-deleted-phone-photos/	pubblicata e verificata IT/EN il 15 dicembre 2026	prevenire perdite o accessi
-/guide/windows-11-avvio-lento-app/	Windows 11 lento dopo il PIN? Controlla le app di avvio		da leggere e verificare	prevenire perdite o accessi
-/guide/bloccare-pop-up-safari/	Safari apre schede da solo? Come bloccare i pop-up	/en/guides/block-pop-ups-in-safari/	candidata IT/EN: riscrittura mirata, verifica pratica suggerita e prima traduzione; fonti Apple ricontrollate	ordinaria
+/guide/windows-11-avvio-lento-app/	Windows 11 lento dopo il PIN? Controlla le app di avvio	/en/guides/windows-11-slow-after-sign-in/	candidata IT/EN: percorsi prima e dopo il PIN, passaggi reversibili, prima traduzione; fonte Microsoft ricontrollata	prevenire perdite o accessi
+/guide/bloccare-pop-up-safari/	Safari apre schede da solo? Come bloccare i pop-up	/en/guides/block-pop-ups-in-safari/	pubblicata e verificata IT/EN il 15 dicembre 2026	ordinaria
 /guide/foto-icloud-non-si-sincronizzano/	Foto di iCloud non si sincronizzano? Cosa controllare su iPhone	/en/guides/fix-icloud-photos-not-syncing/	pubblicata e verificata IT/EN il 15 dicembre 2026	ordinaria
 /guide/gmail-inoltro-filtri-sospetti/	Gmail: come controllare inoltri e filtri sospetti		da leggere e verificare	ordinaria
 /guide/whatsapp-cambiare-numero-senza-perdere-chat/	WhatsApp: come cambiare numero senza perdere le chat		da leggere e verificare	ordinaria
