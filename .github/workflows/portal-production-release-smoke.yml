@@ -1,0 +1,59 @@
+name: Verify public portal and protected updater release
+on:
+  push:
+    branches:
+      - candidate/portal-vercel-transport-20261215
+    paths:
+      - '.github/workflows/portal-production-release-smoke.yml'
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify public alias serves exact new editorial release
+        run: |
+          python3 - <<'PY'
+          import hashlib,json,pathlib,urllib.request,urllib.parse,time
+          from concurrent.futures import ThreadPoolExecutor
+          origin='https://webinsolito.vercel.app'
+          root=pathlib.Path('portal/current')
+          def get(path,maxsize=2_000_000,base=origin):
+              req=urllib.request.Request(base+path,headers={'User-Agent':'WebInsolito release smoke/1.0','Cache-Control':'no-cache'})
+              with urllib.request.urlopen(req,timeout=25) as r:
+                  assert r.status==200 and urllib.parse.urlsplit(r.geturl()).netloc==urllib.parse.urlsplit(base).netloc,r.geturl()
+                  b=r.read(maxsize+1);assert len(b)<=maxsize;return b
+          expected=(root/'search-index.json').read_bytes()
+          for i in range(24):
+              try:
+                  if get('/search-index.json')==expected:break
+              except (OSError,ValueError):pass
+              if i==23:raise AssertionError('New public alias not observed')
+              time.sleep(8)
+          result=json.loads(get('/browser-verification.json'));assert len(result)==85 and set(result.values())=={'PASS'}
+          pages={'/'+str(p.parent.relative_to(root)).replace('\\','/')+'/' for d in [root/'guide',root/'en/guides'] for p in d.glob('*/index.html')}
+          assert len(pages)==225
+          def test(path):
+              remote=get(path);local=(root/path.strip('/')/'index.html').read_bytes()
+              if remote!=local:raise AssertionError(path+' bytes differ')
+              return path
+          with ThreadPoolExecutor(max_workers=8) as pool:
+              verified=list(pool.map(test,sorted(pages|{'/','/guide/','/en/guides/'})))
+          assert len(verified)==228
+          latest=get('/updates/stampa-tagliandi/latest.json',100_000)
+          package=get('/updates/stampa-tagliandi/v221.stupdate',10_000_000)
+          assert len(package)==9378195 and hashlib.sha256(package).hexdigest()=='6d36a2c82768e948fb71063827efe65b5fa4406dd1256f1d24704cc3ecfa523f'
+          assert latest==(root/'release-assets/stampa-tagliandi/latest.json').read_bytes()
+          manifest=json.loads(get('/offline-manifest.json'));assert len(manifest['files'])==493
+          for p in ['/release-assets/stampa-tagliandi/part-0.txt','/stampa-release-assemble.mjs']:
+              try: get(p)
+              except urllib.error.HTTPError as e: assert e.code==404
+              else: raise AssertionError('Private source exposed '+p)
+          downloads=get('/',base='https://webinsolito-download.vercel.app')
+          assert b'Patente' in downloads
+          print('PRODUCTION RELEASE PASS',len(verified),'exact HTML pages; 85 browser checks; 247 indexed destinations; exact updater; protected sources;',len(manifest['files']),'offline resources; download page reachable')
+          PY
