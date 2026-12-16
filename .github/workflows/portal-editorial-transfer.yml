@@ -1,0 +1,60 @@
+name: Export verified portal source for preview
+on:
+  push:
+    branches:
+      - editorial/antifrode-lot17-20261216
+    paths:
+      - '.github/workflows/portal-editorial-transfer.yml'
+permissions:
+  contents: read
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Produce exact manifest and transport chunks without changing portal sources
+        run: |
+          test "$(git rev-parse HEAD:portal/current)" = "$(git rev-parse HEAD~1:portal/current)"
+          python3 - <<'PY'
+          import hashlib, json, pathlib, subprocess
+          base=pathlib.Path('portal/current')
+          out=pathlib.Path('docs/editorial-transfer');out.mkdir(parents=True,exist_ok=True)
+          manifest=[]; batch=[]; chunks=[]; total=0
+          def write():
+              global batch,total
+              if not batch:return
+              name=f'editorial-{len(chunks):02d}.json'
+              (out/name).write_text(json.dumps(batch,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
+              chunks.append(name);batch=[];total=0
+          for raw in subprocess.check_output(['git','ls-files','-z','portal/current']).split(b'\x00'):
+              if not raw: continue
+              p=pathlib.Path(raw.decode());assert p.is_file() and not p.is_symlink()
+              b=p.read_bytes();rel=p.relative_to(base).as_posix()
+              manifest.append({'file':'src/'+rel,'sha':hashlib.sha1(b).hexdigest(),'size':len(b),'blob':hashlib.sha1(('blob '+str(len(b))+'\x00').encode()+b).hexdigest()})
+              if (rel.startswith(('guide/','en/guides/')) or rel in ('search-index.json','sitemap.xml','stampa-release-assemble.mjs','vercel.json') or rel.endswith('/integrity.json') or rel.endswith('/latest.json')):
+                  item={'file':'src/'+rel,'data':b.decode('utf-8'),'encoding':'utf-8'}
+                  est=len(json.dumps(item,ensure_ascii=False).encode())
+                  if total+est>320000:write()
+                  batch.append(item);total+=est
+          write()
+          (out/'manifest.json').write_text(json.dumps({'sourceTree':subprocess.check_output(['git','rev-parse','HEAD:portal/current'],text=True).strip(),'files':manifest,'chunks':chunks},separators=(',',':')))
+          print('VERIFIED SOURCE EXPORT',len(manifest),'files',len(chunks),'chunks')
+          PY
+      - name: Commit only transport inventory to candidate
+        run: |
+          test "$GITHUB_REF_NAME" = editorial/antifrode-lot17-20261216
+          git add docs/editorial-transfer
+          git diff --cached --name-only | while IFS= read -r p; do
+            case "$p" in docs/editorial-transfer/*) ;; *) exit 1 ;; esac
+          done
+          if ! git diff --cached --quiet; then
+            git config user.name "WebInsolito candidate QA"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git commit -m "Export exact verified portal manifest for API preview"
+            git push origin HEAD:refs/heads/editorial/antifrode-lot17-20261216
+          fi
