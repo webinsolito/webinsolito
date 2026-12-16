@@ -42,5 +42,22 @@ try{
   await page.goto(base+u);const img=page.locator('.wi-guide-screen img');assert.equal(await img.count(),1);await img.scrollIntoViewIfNeeded();const src=await img.getAttribute('src');assert(src.endsWith('.png'),u);const res=await page.request.get(base+src);assert.equal(res.status(),200,u+' '+src);assert.equal(res.headers()['content-type'],'image/png');const bytes=await res.body();assert.equal(bytes.subarray(0,8).toString('hex'),'89504e470d0a1a0a');await page.waitForFunction(()=>{const x=document.querySelector('.wi-guide-screen img');return x?.complete&&x.naturalWidth>0},{},{timeout:10000});await img.evaluate(x=>x.decode());console.log('PASS rendered '+u+' '+src);
  }console.log('PASS six authentic screenshot references');
 
+
+ await page.setViewportSize({width:390,height:844});
+ for(const s of [{path:'/en/tools/lab/',select:'#op',desc:'#lab-desc',fields:'#lab-fields',ops:9},{path:'/en/tools/studio/',select:'#studio-op',desc:'#studio-desc',fields:'#studio-fields',ops:15}]){
+  await page.goto(base+s.path);await page.locator(s.desc).waitFor({state:'visible'});
+  await page.waitForFunction(sel=>document.querySelector(sel)?.textContent.trim().length>0,s.desc);
+  const values=await page.locator(s.select+' option').evaluateAll(a=>a.map(x=>x.value));
+  assert.equal(values.length,s.ops);
+  for(const v of values){await page.locator(s.select).selectOption(v);assert((await page.locator(s.desc).textContent()).trim().length>15);assert(await page.locator(s.fields+' input,'+s.fields+' textarea').count()>0);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),s.path+' '+v);}
+  console.log('PASS '+s.ops+' English operation forms '+s.path);
+ }
+ await page.goto(base+'/en/tools/lab/?op=qr');await page.locator('#qr-text').fill('WEBINSOLITO ENGLISH TEST');await page.locator('#run').click();await page.locator('canvas.wi-qr-preview').waitFor();
+ const qr=page.locator('.wi-download').last();await qr.waitFor();assert.match(await qr.textContent(),/Download QR PNG/);
+ assert.equal(await page.locator('.wi-operation-progress').getAttribute('data-state'),'done');
+ await page.goto(base+'/en/tools/lab/?op=verifica');await page.locator('#files').setInputFiles({name:'abc.txt',mimeType:'text/plain',buffer:Buffer.from('abc')});await page.locator('#expected').fill('ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad');await page.locator('#run').click();await page.getByText('— matches',{exact:false}).waitFor();console.log('PASS English QR and SHA256 operations');
+ await page.goto(base+'/en/tools/studio/?op=etichette');await page.locator('#label-text').fill('ENGLISH TEST');await page.locator('#count').fill('4');await page.locator('#studio-run').click();await page.locator('.wi-download').last().waitFor({timeout:20000});assert.match(await page.locator('.wi-download').last().textContent(),/Download/);
+ console.log('PASS English label generation');
+
 }finally{if(browser)await browser.close();await new Promise(r=>server.close(r));await fs.writeFile('editorial-browser-report.json',JSON.stringify({passed,expected:urls.length*2,errors},null,2))}
 assert.equal(errors.length,0,JSON.stringify(errors));console.log('PASS '+passed+' real browser guide navigations');
