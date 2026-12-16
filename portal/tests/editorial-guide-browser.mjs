@@ -6,13 +6,13 @@ import {chromium as pw} from '../current/node_modules/playwright-core/index.mjs'
 import chromium from '../current/node_modules/@sparticuz/chromium/build/index.js';
 const rows=(await fs.readFile('../../docs/webinsolito-registro-revisione.tsv','utf8')).trim().split('\n').slice(1).map(l=>l.split('\t'));
 const urls=rows.filter(r=>!r[3].startsWith('ritirata')).flatMap(r=>[r[0],r[2]]);
-const mime={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.mjs':'text/javascript','.woff2':'font/woff2','.svg':'image/svg+xml','.json':'application/json','.webp':'image/webp','.jpg':'image/jpeg'};
+const mime={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.mjs':'text/javascript','.woff2':'font/woff2','.svg':'image/svg+xml','.json':'application/json','.webp':'image/webp','.jpg':'image/jpeg','.png':'image/png'};
 const server=http.createServer(async(req,res)=>{try{let u=new URL(req.url,'http://localhost').pathname;let f=path.join('public',u);if(u.endsWith('/'))f=path.join(f,'index.html');const b=await fs.readFile(f);res.writeHead(200,{'Content-Type':mime[path.extname(f)]||'application/octet-stream'});res.end(b)}catch{res.writeHead(404);res.end('Not found')}});
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
 let browser;const errors=[];let passed=0;
 try{
- browser=await pw.launch({executablePath:await chromium.executablePath(),args:[...chromium.args,'--disable-dev-shm-usage','--no-sandbox'],headless:true});
- const page=await browser.newPage();
+ browser=await pw.launch({executablePath:await chromium.executablePath(),args:[...chromium.args.filter(a=>!a.includes('imagesEnabled=false')),'--disable-dev-shm-usage','--no-sandbox'],headless:true});
+ const page=await browser.newPage({serviceWorkers:'block'});
  await page.route('**/*',r=>r.request().url().startsWith('http://127.0.0.1:')?r.continue():r.abort());
  for(const width of [390,1280]){
   await page.setViewportSize({width,height:844});
@@ -39,7 +39,7 @@ try{
   console.log('PASS '+s.lang+' mobile category search, favorites and persisted local feedback');
  }
  for(const u of ['/guide/download/','/guide/verificare-qr-code-prima-di-aprirlo/','/guide/rimuovere-gps-metadati-foto/','/en/guides/download/','/en/guides/check-qr-code-destination-before-opening/','/en/guides/remove-gps-photo-metadata-before-sharing/']){
-  await page.goto(base+u);const img=page.locator('.wi-guide-screen img');assert.equal(await img.count(),1);await img.scrollIntoViewIfNeeded();await img.evaluate(x=>x.decode());assert(await img.evaluate(x=>x.naturalWidth>0));
+  await page.goto(base+u);const img=page.locator('.wi-guide-screen img');assert.equal(await img.count(),1);await img.scrollIntoViewIfNeeded();const src=await img.getAttribute('src');assert(src.endsWith('.png'),u);const res=await page.request.get(base+src);assert.equal(res.status(),200,u+' '+src);assert.equal(res.headers()['content-type'],'image/png');const bytes=await res.body();assert.equal(bytes.subarray(0,8).toString('hex'),'89504e470d0a1a0a');await page.waitForFunction(()=>{const x=document.querySelector('.wi-guide-screen img');return x?.complete&&x.naturalWidth>0},{},{timeout:10000});await img.evaluate(x=>x.decode());console.log('PASS rendered '+u+' '+src);
  }console.log('PASS six authentic screenshot references');
 
 }finally{if(browser)await browser.close();await new Promise(r=>server.close(r));await fs.writeFile('editorial-browser-report.json',JSON.stringify({passed,expected:urls.length*2,errors},null,2))}
