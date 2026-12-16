@@ -19,9 +19,28 @@ try{
   for(const u of urls){try{
     const r=await page.goto('http://127.0.0.1:'+server.address().port+u,{waitUntil:'domcontentloaded',timeout:15000});
     assert.equal(r.status(),200);
-    const x=await page.evaluate(()=>({h1:document.querySelectorAll('h1').length,title:document.title,w:document.documentElement.scrollWidth,viewport:innerWidth}));
-    assert(x.h1===1&&x.title&&x.w<=x.viewport+2,JSON.stringify(x));passed++;
+    const x=await page.evaluate(()=>({h1:document.querySelectorAll('h1').length,title:document.title,w:document.documentElement.scrollWidth,viewport:innerWidth,meta:document.querySelectorAll('[data-wi-editorial]').length,votes:document.querySelectorAll('[data-wi-vote]').length,social:!!document.querySelector('meta[property="og:image"]')}));
+    assert(x.h1===1&&x.title&&x.w<=x.viewport+2&&x.meta===1&&x.votes===2&&x.social,JSON.stringify(x));passed++;
   }catch(e){errors.push({u,width,error:e.message});}}
  }
+
+ const base='http://127.0.0.1:'+server.address().port;
+ for(const s of [{url:'/guide/',lang:'it',query:'foto sparite',path:'/guide/foto-icloud-non-si-sincronizzano/'},{url:'/en/guides/',lang:'en',query:'forgot password',path:'/en/guides/recover-account-without-old-phone-or-authenticator/'}]){
+  await page.setViewportSize({width:320,height:800});await page.goto(base+s.url);
+  await page.locator('#guide-search-input').waitFor({state:'visible'});
+  assert.equal(await page.locator('[data-guide-category]').count(),106);
+  await page.locator('[data-topic="account"]').click();assert((await page.locator('[data-guide-category]:visible').count())>0);
+  await page.locator('#guide-search-input').fill(s.query);assert.equal(await page.locator('[data-guide-category]:visible').first().getAttribute('href'),s.path);
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'mobile guide list overflow');
+  await page.goto(base+s.path);await page.locator('[data-wi-favorite]').click();assert.equal(await page.locator('[data-wi-favorite]').getAttribute('aria-pressed'),'true');
+  await page.locator('[data-wi-vote="yes"]').click();await page.reload();
+  assert.equal(await page.locator('[data-wi-vote="yes"]').getAttribute('aria-pressed'),'true');assert.equal(await page.locator('[data-wi-favorite]').getAttribute('aria-pressed'),'true');
+  await page.goto(base+(s.lang==='en'?'/en/favorites/':'/preferiti/'));assert(await page.locator('#wi-favorites-list a').count()>0);
+  console.log('PASS '+s.lang+' mobile category search, favorites and persisted local feedback');
+ }
+ for(const u of ['/guide/download/','/guide/verificare-qr-code-prima-di-aprirlo/','/guide/rimuovere-gps-metadati-foto/','/en/guides/download/','/en/guides/check-qr-code-destination-before-opening/','/en/guides/remove-gps-photo-metadata-before-sharing/']){
+  await page.goto(base+u);const img=page.locator('.wi-guide-screen img');assert.equal(await img.count(),1);await img.scrollIntoViewIfNeeded();await img.evaluate(x=>x.decode());assert(await img.evaluate(x=>x.naturalWidth>0));
+ }console.log('PASS six authentic screenshot references');
+
 }finally{if(browser)await browser.close();await new Promise(r=>server.close(r));await fs.writeFile('editorial-browser-report.json',JSON.stringify({passed,expected:urls.length*2,errors},null,2))}
 assert.equal(errors.length,0,JSON.stringify(errors));console.log('PASS '+passed+' real browser guide navigations');

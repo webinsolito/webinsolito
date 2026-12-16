@@ -8,6 +8,11 @@ on:
       - 'portal/tests/editorial-*.mjs'
       - 'portal/tests/editorial-release-inventory.py'
       - 'portal/current/assets/problem-search.js'
+      - 'portal/current/editorial-*.mjs'
+      - 'portal/current/editorial-metadata.json'
+      - 'portal/current/assets/editorial-reader.js'
+      - 'portal/current/guide/index.html'
+      - 'portal/current/en/guides/index.html'
   workflow_dispatch:
 permissions:
   contents: read
@@ -70,5 +75,6 @@ jobs:
             portal/current/public/offline-manifest.json
             portal/current/editorial-updater-report.json
             portal/current/editorial-browser-report.json
+            portal/current/public/assets/guide-screens/
           retention-days: 7
           if-no-files-found: warn
