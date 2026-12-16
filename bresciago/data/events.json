@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-16T02:36:57.885190+00:00",
-  "count": 56,
+  "generated_at": "2026-12-16T17:32:42.435915+00:00",
+  "count": 57,
   "sources": [
     {
       "name": "Comune di Brescia",
@@ -13,8 +13,8 @@
     {
       "name": "Visit Brescia",
       "ok": true,
-      "links": 56,
-      "events": 56,
+      "links": 57,
+      "events": 57,
       "errors": 0
     }
   ],
@@ -693,6 +693,21 @@
       "note": "Una sfida estrema in semi-autosufficienza, tra i paesaggi innevati dei parchi dello Stelvio e dell’Adamello: ogni anno torna la Grande Corsa Bianca!",
       "source": "Visit Brescia",
       "image": "https://www.visitbrescia.it/wp-content/uploads/La-Grande-Corsa-Bianca.jpg"
+    },
+    {
+      "id": "auto-a6e37845e8975e",
+      "title": "Maniva di Luna 2027",
+      "date": "2027-01-23",
+      "end_date": "2027-01-23",
+      "time": "14:00",
+      "place": "Chalet Maniva (partenza e arrivo) Passo Maniva, Località Maniva 6 , Bagolino",
+      "area": "Brescia e provincia",
+      "cat": "Altro",
+      "price": null,
+      "url": "https://www.visitbrescia.it/eventi/maniva-di-luna/",
+      "note": "Ogni anno torna Maniva di Luna, la tradizionale passeggiata serale tra i paesaggi innevati della Valle Trompia! Scopri di più",
+      "source": "Visit Brescia",
+      "image": "https://www.visitbrescia.it/wp-content/uploads/Maniva-di-Luna.jpg"
     },
     {
       "id": "auto-25ab27c79a6375",
