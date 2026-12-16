@@ -5,6 +5,8 @@ on:
       - editorial/antifrode-lot17-20261216
     paths:
       - '.github/workflows/portal-editorial-candidate-gate.yml'
+      - 'portal/tests/editorial-*.mjs'
+      - 'portal/tests/editorial-release-inventory.py'
   workflow_dispatch:
 permissions:
   contents: read
