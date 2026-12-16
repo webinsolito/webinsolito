@@ -7,6 +7,7 @@ on:
       - '.github/workflows/portal-editorial-candidate-gate.yml'
       - 'portal/tests/editorial-*.mjs'
       - 'portal/tests/editorial-release-inventory.py'
+      - 'portal/current/assets/problem-search.js'
   workflow_dispatch:
 permissions:
   contents: read
@@ -28,6 +29,9 @@ jobs:
         working-directory: portal/current
         run: |
           node ../../portal/tests/editorial-updater-preserve.mjs
+      - name: Realistic bilingual problem search tests
+        working-directory: portal/current
+        run: node ../tests/editorial-problem-search.mjs
       - name: Install existing dependencies and execute full portal browser gate
         working-directory: portal/current
         run: |
