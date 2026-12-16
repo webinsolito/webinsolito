@@ -1,0 +1,43 @@
+name: Final visitor experience QA
+on:
+  push:
+    branches: [editorial/final-visitor-experience-20261216]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Search relevance regression
+        working-directory: portal/current
+        run: node ../tests/editorial-search.test.mjs
+      - name: Full existing browser build
+        working-directory: portal/current
+        run: |
+          npm install --no-audit --no-fund
+          npm run build
+      - name: Bilingual inventory and offline integrity
+        run: python3 portal/tests/editorial-release-inventory.py
+      - name: All guide pages in desktop and mobile browsers
+        working-directory: portal/current
+        run: node ../tests/editorial-guide-browser.mjs
+      - name: Public updater preservation
+        working-directory: portal/current
+        run: node ../tests/editorial-updater-preserve.mjs --verify-output
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: final-visitor-experience
+          path: |
+            portal/current/public/browser-verification.json
+            portal/current/editorial-browser-report.json
+            portal/current/editorial-updater-report.json
+          retention-days: 7
