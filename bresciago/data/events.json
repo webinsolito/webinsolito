@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-15T02:35:49.083448+00:00",
-  "count": 57,
+  "generated_at": "2026-12-16T02:36:57.885190+00:00",
+  "count": 56,
   "sources": [
     {
       "name": "Comune di Brescia",
@@ -13,8 +13,8 @@
     {
       "name": "Visit Brescia",
       "ok": true,
-      "links": 57,
-      "events": 57,
+      "links": 56,
+      "events": 56,
       "errors": 0
     }
   ],
@@ -798,21 +798,6 @@
       "note": "Un evento a misura di runners tra i più suggestivi scorci cittadini: ogni anno torna la BAM - Brescia Art Marathon!",
       "source": "Visit Brescia",
       "image": "https://www.visitbrescia.it/wp-content/uploads/BAM-Brescia-Art-Marathon.webp"
-    },
-    {
-      "id": "auto-c9bb07eaa76a62",
-      "title": "Monte Isola Run the Island 2027",
-      "date": "2027-03-20",
-      "end_date": "2027-03-21",
-      "time": "",
-      "place": "Monte Isola Monte Isola",
-      "area": "Brescia e provincia",
-      "cat": "Sport",
-      "price": null,
-      "url": "https://www.visitbrescia.it/eventi/monte-isola-run-the-island/",
-      "note": "Due giorni di corsa in uno dei luoghi più iconici del lago d'Iseo: il 20 e 21 marzo 2027 arriva Monte Isola Run the Island! Scopri di più",
-      "source": "Visit Brescia",
-      "image": "https://www.visitbrescia.it/wp-content/uploads/Monte-Isola-Run-the-Island-2.jpeg"
     },
     {
       "id": "auto-cd590d0637aa86",
