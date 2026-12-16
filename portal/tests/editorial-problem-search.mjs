@@ -1,0 +1,7 @@
+import fs from 'node:fs/promises';import vm from 'node:vm';import assert from 'node:assert/strict';
+const context={};vm.createContext(context);vm.runInContext(await fs.readFile('assets/problem-search.js','utf8'),context);
+const {rank}=context.WIProblemSearch,rows=JSON.parse(await fs.readFile('search-index.json','utf8'));
+const cases=[['come liberare spazio iphone','it','liberare-spazio-iphone'],['pdf troppo grande','it','op=pdf-img-opt'],['convertire heic in jpg','it','op=heic'],['mi hanno rubato instagram','it','instagram-hackerato'],['pc lento','it','windows-11-avvio-lento'],['password dimenticata','it','recuperare-account-senza-numero'],['foto sparite','it','foto-icloud-non-si'],['forgot password','en','recover-account-without-old-phone'],['iphone storage full','en','free-iphone-space'],['instagram hacked','en','recover-hacked-instagram'],['password generator','en','/en/tools/password/'],['image converter','en','/en/tools/image/'],["merge pdf","en","/en/tools/lab/?op=unisci"],["QR code generator","en","/en/tools/lab/?op=qr"],["compress pdf","en","/en/tools/studio/?op=pdf-img-opt"],["convert heic to jpg","en","/en/tools/studio/?op=heic"]];
+for(const [q,lang,target] of cases){const r=rank(rows,q,lang);assert(r[0]?.href.includes(target),q+': '+r[0]?.href);assert(r.every(x=>x.href.startsWith('/en/')===(lang==='en')),q+' language');console.log('PASS',q,r[0].href)}
+for(const q of ['firma digitale','non riesco ad aprire whatsapp',''])assert.equal(rank(rows,q,'it').length,0,q);
+console.log('PASS 19 problem-search cases');

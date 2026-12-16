@@ -1,0 +1,80 @@
+name: Editorial release candidate verification
+on:
+  push:
+    branches:
+      - editorial/antifrode-lot17-20261216
+    paths:
+      - '.github/workflows/portal-editorial-candidate-gate.yml'
+      - 'portal/tests/editorial-*.mjs'
+      - 'portal/tests/editorial-release-inventory.py'
+      - 'portal/current/assets/problem-search.js'
+      - 'portal/current/editorial-*.mjs'
+      - 'portal/current/editorial-metadata.json'
+      - 'portal/current/assets/editorial-reader.js'
+      - 'portal/current/guide/index.html'
+      - 'portal/current/en/guides/index.html'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.ref_name == 'editorial/antifrode-lot17-20261216'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Recover exact publicly served updater files and verify signatures
+        working-directory: portal/current
+        run: |
+          node ../../portal/tests/editorial-updater-preserve.mjs
+      - name: Realistic bilingual problem search tests
+        working-directory: portal/current
+        run: node ../tests/editorial-problem-search.mjs
+      - name: Install existing dependencies and execute full portal browser gate
+        working-directory: portal/current
+        run: |
+          npm install --no-audit --no-fund
+          npm run build
+      - name: Check bilingual inventory, retired pages, links and offline manifest
+        run: python3 portal/tests/editorial-release-inventory.py
+      - name: Real browser navigation on every registered guide
+        working-directory: portal/current
+        run: node ../tests/editorial-guide-browser.mjs
+      - name: Verify updater bytes again against unchanged public production
+        working-directory: portal/current
+        run: node ../../portal/tests/editorial-updater-preserve.mjs --verify-output
+      - name: Save verified recovery only on candidate branch
+        run: |
+          test "$GITHUB_REF_NAME" = editorial/antifrode-lot17-20261216
+          git add portal/current/release-assets/stampa-tagliandi-v236 portal/current/release-assets/stampa-tagliandi-v237 portal/current/stampa-release-assemble.mjs portal/current/vercel.json
+          git diff --cached --name-only | while IFS= read -r p; do
+            case "$p" in
+              portal/current/release-assets/stampa-tagliandi-v236/*|portal/current/release-assets/stampa-tagliandi-v237/*|portal/current/stampa-release-assemble.mjs|portal/current/vercel.json) ;;
+              *) exit 1 ;;
+            esac
+          done
+          if ! git diff --cached --quiet; then
+            git config user.name "WebInsolito candidate QA"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git commit -m "Preserve exact signed live Stampa Tagliandi updates after candidate QA"
+            git push origin HEAD:refs/heads/editorial/antifrode-lot17-20261216
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: editorial-candidate-verification
+          path: |
+            portal/current/public/browser-verification.json
+            portal/current/public/offline-manifest.json
+            portal/current/editorial-updater-report.json
+            portal/current/editorial-browser-report.json
+            portal/current/public/assets/guide-screens/
+          retention-days: 7
+          if-no-files-found: warn

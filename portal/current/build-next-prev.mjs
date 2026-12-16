@@ -7,6 +7,8 @@ await build({stdin:{contents:"export {heicTo,isHeic} from 'heic-to/csp';",resolv
 await fs.mkdir('public/assets/vendor/licenses',{recursive:true});for(const f of await fs.readdir('node_modules/heic-to'))if(/^licen[cs]e/i.test(f))await fs.copyFile('node_modules/heic-to/'+f,'public/assets/vendor/licenses/heic-to-'+f);
 await build({entryPoints:['studio-source.js'],bundle:true,format:'esm',platform:'browser',target:'es2022',minify:true,outdir:'public/assets',entryNames:'studio',chunkNames:'chunks/[name]-[hash]',splitting:true,external:['/assets/vendor/pdf.mjs','/assets/vendor/heic.js']});
 for(const f of ['studio-source.js','photo-geometry.mjs','build-next.mjs','build-next-libs.mjs','build-next-prev.mjs','browser-test.mjs'])await fs.rm('public/'+f,{force:true});
+await import('./editorial-studio-en.mjs');
+await import('./editorial-capture.mjs');
 async function walk(dir){let a=[];for(const x of await fs.readdir(dir,{withFileTypes:true})){const p=path.join(dir,x.name);if(x.isDirectory())a.push(...await walk(p));else a.push(p)}return a}
 const files=[];
 for(const p of (await walk('public')).sort()){

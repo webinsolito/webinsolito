@@ -1,0 +1,19 @@
+{
+  "version": 236,
+  "bytes": 9591187,
+  "sha256": "ef7652347ae95a6df136d10ab4ad5f2a72706a124c132ef80fb6074969a64d4b",
+  "payloadSha256": "7e463b7825417e3f649b17fdef4000aab599499518b557db6926804aa7731548",
+  "parts": [
+    "part-0.txt",
+    "part-1.txt",
+    "part-2.txt",
+    "part-3.txt",
+    "part-4.txt",
+    "part-5.txt",
+    "part-6.txt",
+    "part-7.txt",
+    "part-8.txt",
+    "part-9.txt",
+    "part-10.txt"
+  ]
+}

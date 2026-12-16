@@ -1,0 +1,11 @@
+(()=>{'use strict';const box=document.querySelector('[data-wi-editorial]');if(!box)return;const en=document.documentElement.lang==='en',route=location.pathname,key='wi-favorites-v1',voteKey='wi-guide-feedback-v1';
+function read(k,fallback){try{const x=JSON.parse(localStorage.getItem(k)||'null');return x??fallback}catch{return fallback}}
+const fav=box.querySelector('[data-wi-favorite]'),status=box.querySelector('[data-wi-fav-status]');
+function favorites(){const a=read(key,[]);return Array.isArray(a)?a.filter(x=>x&&typeof x.path==='string'&&typeof x.title==='string'):[]}
+function render(){const on=favorites().some(x=>x.path===route);fav.setAttribute('aria-pressed',String(on));fav.textContent=on?(en?'★ Saved':'★ Nei preferiti'):(en?'☆ Save guide':'☆ Salva guida')}
+fav.addEventListener('click',()=>{try{const a=favorites(),on=a.some(x=>x.path===route);localStorage.setItem(key,JSON.stringify((on?a.filter(x=>x.path!==route):[{path:route,title:document.querySelector('h1').textContent.trim()},...a]).slice(0,100)));render();status.textContent=en?'Saved on this device.':'Preferiti aggiornati su questo dispositivo.'}catch{status.textContent=en?'Local storage unavailable.':'Archivio locale non disponibile.'}});render();
+const votes=[...document.querySelectorAll('[data-wi-vote]')],out=document.querySelector('[data-wi-vote-status]');
+function loadVotes(){const x=read(voteKey,{});return x&&typeof x==='object'&&!Array.isArray(x)?x:{}}
+function renderVote(){const v=loadVotes()[route];for(const b of votes)b.setAttribute('aria-pressed',String(b.dataset.wiVote===v));}
+for(const b of votes)b.addEventListener('click',()=>{try{const v=loadVotes();v[route]=b.dataset.wiVote;localStorage.setItem(voteKey,JSON.stringify(v));renderVote();out.textContent=en?'Your choice is saved only on this device; it is not sent to us.':'La scelta è salvata solo su questo dispositivo: non viene inviata alla redazione.'}catch{out.textContent=en?'Local storage unavailable.':'Archivio locale non disponibile.'}});renderVote();
+})();
