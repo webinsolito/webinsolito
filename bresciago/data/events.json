@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-17T19:57:35.471315+00:00",
-  "count": 57,
+  "generated_at": "2026-12-18T13:18:15.205325+00:00",
+  "count": 59,
   "sources": [
     {
       "name": "Comune di Brescia",
@@ -13,8 +13,8 @@
     {
       "name": "Visit Brescia",
       "ok": true,
-      "links": 57,
-      "events": 57,
+      "links": 59,
+      "events": 59,
       "errors": 0
     }
   ],
@@ -170,21 +170,6 @@
       "image": "https://www.visitbrescia.it/wp-content/uploads/CorrixBrescia.jpeg"
     },
     {
-      "id": "auto-ea71ce9d8969de",
-      "title": "Festival Rinascimento Culturale 2026",
-      "date": "2026-10-22",
-      "end_date": "2026-12-17",
-      "time": "",
-      "place": "Brescia e provincia Varie location",
-      "area": "Brescia e provincia",
-      "cat": "Cultura",
-      "price": null,
-      "url": "https://www.visitbrescia.it/eventi/festival-rinascimento-culturale/",
-      "note": "La rivoluzione del sapere torna a Brescia e provincia con il Festival Rinascimento Culturale! Scopri di più",
-      "source": "Visit Brescia",
-      "image": "https://www.visitbrescia.it/wp-content/uploads/festival-rinascimento-culturale.jpg"
-    },
-    {
       "id": "auto-7dad297853f71c",
       "title": "Mostra \"Tesori. Il grande romanzo dei musei bresciani. 1826 | 2026\"",
       "date": "2026-11-04",
@@ -264,7 +249,7 @@
       "title": "Buon Natale Brescia 2026",
       "date": "2026-11-21",
       "end_date": "2027-01-10",
-      "time": "18:00",
+      "time": "21:00",
       "place": "Brescia Varie location , Brescia",
       "area": "Brescia e provincia",
       "cat": "Altro",
@@ -650,6 +635,36 @@
       "image": "https://www.visitbrescia.it/wp-content/uploads/Capodanno-in-Piazza-Loggia-1.jpg"
     },
     {
+      "id": "auto-e08d29b833041f",
+      "title": "Ciaspolata al chiaro di luna a Montecampione 2027",
+      "date": "2027-01-02",
+      "end_date": "2027-01-02",
+      "time": "",
+      "place": "Montecampione Plan di Montecampione 1800 , Montecampione",
+      "area": "Brescia e provincia",
+      "cat": "Altro",
+      "price": null,
+      "url": "https://www.visitbrescia.it/eventi/ciaspolata-montecampione/",
+      "note": "Ogni anno in inverno a Montecampione arriva la ciaspolata serale con cena in rifugio: scopri di più!",
+      "source": "Visit Brescia",
+      "image": "https://www.visitbrescia.it/wp-content/uploads/Ciaspolata-notturna-Montecampione.png"
+    },
+    {
+      "id": "auto-b62e6d00011fe8",
+      "title": "La Giornata della Montagna 2027",
+      "date": "2027-01-02",
+      "end_date": "2027-01-02",
+      "time": "",
+      "place": "Casa del Parco Adamello (ritrovo) Via Roma, 70 , Cevo",
+      "area": "Brescia e provincia",
+      "cat": "Altro",
+      "price": null,
+      "url": "https://www.visitbrescia.it/eventi/giornata-montagna-cevo/",
+      "note": "Un appuntamento speciale immersi nella natura incontaminata della Valsaviore: ogni anno a Cevo arriva la Giornata della Montagna!",
+      "source": "Visit Brescia",
+      "image": "https://www.visitbrescia.it/wp-content/uploads/Giornata-della-montagna-Cevo.png"
+    },
+    {
       "id": "auto-98f910bdef8c63",
       "title": "Paradice Music 2027",
       "date": "2027-01-09",
@@ -843,6 +858,21 @@
       "note": "L'Adamello Ski Raid è la gara di sci alpinismo internazionale a squadre sulle più belle montagne dell'Alta Valle Camonica e del Trentino. Scopri di più",
       "source": "Visit Brescia",
       "image": "https://www.visitbrescia.it/wp-content/uploads/adamello-ski-raid.jpg"
+    },
+    {
+      "id": "auto-c93e29538c6dc9",
+      "title": "Colnago Lake Cycling Festival 2027",
+      "date": "2027-04-09",
+      "end_date": "2027-04-11",
+      "time": "19:30",
+      "place": "Desenzano del Garda Centro , Desenzano del Garda",
+      "area": "Brescia e provincia",
+      "cat": "Sport",
+      "price": null,
+      "url": "https://www.visitbrescia.it/eventi/colnago-cycling-festival/",
+      "note": "Tre giorni di eventi legati al mondo bike, con intrattenimento e svago per tutti: ogni anno a Desenzano del Garda torna Colnago Cycling Festival!",
+      "source": "Visit Brescia",
+      "image": "https://www.visitbrescia.it/wp-content/uploads/colnago-desenzano.jpg"
     },
     {
       "id": "auto-ad8912c4e460ef",
