@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-19T19:16:55.564924+00:00",
-  "count": 59,
+  "generated_at": "2026-12-20T12:51:01.392944+00:00",
+  "count": 56,
   "sources": [
     {
       "name": "Comune di Brescia",
@@ -13,8 +13,8 @@
     {
       "name": "Visit Brescia",
       "ok": true,
-      "links": 59,
-      "events": 59,
+      "links": 56,
+      "events": 56,
       "errors": 0
     }
   ],
@@ -440,21 +440,6 @@
       "image": "https://www.visitbrescia.it/wp-content/uploads/Carlo-Crivelli-La-Madonna-col-Bambino.jpeg"
     },
     {
-      "id": "auto-3406616ee7b960",
-      "title": "Camminata gastronomica di Natale a Cevo 2026",
-      "date": "2026-12-19",
-      "end_date": "2026-12-19",
-      "time": "",
-      "place": "Cevo Spazio feste (ritrovo) , Cevo",
-      "area": "Brescia e provincia",
-      "cat": "Cibo",
-      "price": null,
-      "url": "https://www.visitbrescia.it/eventi/camminata-gastronomica-natale-cevo/",
-      "note": "Un itinerario gastronomico di 5 km tra sapori, natura e scorci unici: ogni anno a dicembre a Cevo torna la Camminata di Natale!",
-      "source": "Visit Brescia",
-      "image": "https://www.visitbrescia.it/wp-content/uploads/Camminata-di-Natale-a-Cevo.jpg"
-    },
-    {
       "id": "auto-3235b429e82d6d",
       "title": "Eventi natalizi a Ponte di Legno 2026/2027",
       "date": "2026-12-19",
@@ -468,36 +453,6 @@
       "note": "La magia delle feste accende l'alta Valle Camonica di un'atmosfera speciale: fino al 6 gennaio 2027 a Ponte di Legno arrivano i Mercatini di Natale e il Villaggio di Babbo Natale!",
       "source": "Visit Brescia",
       "image": "https://www.visitbrescia.it/wp-content/uploads/Mercatini-Natale-a-Ponte-di-Legno-scaled.jpeg"
-    },
-    {
-      "id": "auto-bbedd40d96a5c1",
-      "title": "Festival Viator 2026",
-      "date": "2026-12-19",
-      "end_date": "2026-12-19",
-      "time": "",
-      "place": "Sala delle Tele Via Edmondo De Amicis, 1 , Calvisano",
-      "area": "Brescia e provincia",
-      "cat": "Altro",
-      "price": null,
-      "url": "https://www.visitbrescia.it/eventi/festival-viator/",
-      "note": "Ogni anno a novembre e dicembre in provincia di Brescia torna il Festival Viator. Menti, cuori e corpi sulle Vie Francigene del sud: scopri di più!",
-      "source": "Visit Brescia",
-      "image": "https://www.visitbrescia.it/wp-content/uploads/Festival-Viator.jpg"
-    },
-    {
-      "id": "auto-90cf2c6a260335",
-      "title": "La Strada Winter 2026/2027",
-      "date": "2026-12-19",
-      "end_date": "2026-12-19",
-      "time": "",
-      "place": "Brescia Varie location , Brescia",
-      "area": "Brescia e provincia",
-      "cat": "Cultura",
-      "price": null,
-      "url": "https://www.visitbrescia.it/eventi/la-strada-winter/",
-      "note": "Con La Strada Winter ogni anno in programma a Brescia performance di teatro da strada, circo contemporaneo, clown e molto altro. Clicca qui!",
-      "source": "Visit Brescia",
-      "image": "https://www.visitbrescia.it/wp-content/uploads/strada-winter-festival-brescia.jpg"
     },
     {
       "id": "auto-90a9ce1573b998",
