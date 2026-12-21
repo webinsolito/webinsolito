@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-20T19:34:14.796572+00:00",
-  "count": 56,
+  "generated_at": "2026-12-21T16:07:53.583389+00:00",
+  "count": 57,
   "sources": [
     {
       "name": "Comune di Brescia",
@@ -13,8 +13,8 @@
     {
       "name": "Visit Brescia",
       "ok": true,
-      "links": 56,
-      "events": 56,
+      "links": 57,
+      "events": 57,
       "errors": 0
     }
   ],
@@ -48,21 +48,6 @@
       "note": "Il Castello di Padernello apre le porte al pubblico con il nuovo calendario di visite guidate! Scegli l'orario e prenota la tua visita",
       "source": "Visit Brescia",
       "image": "https://www.visitbrescia.it/wp-content/uploads/padernello_castello-di-padernello_castello_fossato_borgo-san-giacomo_brescia_lombardia_ph_virginio-gilberti-scaled.jpg"
-    },
-    {
-      "id": "auto-c11b343538c055",
-      "title": "Passeggiando tra i capolavori | Visite guidate ai Musei Civici di Brescia 2026",
-      "date": "2026-01-07",
-      "end_date": "2026-12-20",
-      "time": "11:00",
-      "place": "Musei Civici di Brescia Brescia",
-      "area": "Brescia e provincia",
-      "cat": "Cultura",
-      "price": null,
-      "url": "https://www.visitbrescia.it/eventi/visite-guidate-musei-civici-brescia/",
-      "note": "Ogni anno da gennaio a dicembre torna l'iniziativa Passeggiando tra i capolavori | Visite guidate ai Musei Civici di Brescia: scopri di più!",
-      "source": "Visit Brescia",
-      "image": "https://www.visitbrescia.it/wp-content/uploads/Capitolium-Brixia.-Parco-Archeologico-di-Brescia-Romana.jpg"
     },
     {
       "id": "auto-b87f072928d709",
@@ -249,7 +234,7 @@
       "title": "Buon Natale Brescia 2026",
       "date": "2026-11-21",
       "end_date": "2027-01-10",
-      "time": "21:00",
+      "time": "20:30",
       "place": "Brescia Varie location , Brescia",
       "area": "Brescia e provincia",
       "cat": "Altro",
@@ -455,36 +440,6 @@
       "image": "https://www.visitbrescia.it/wp-content/uploads/Mercatini-Natale-a-Ponte-di-Legno-scaled.jpeg"
     },
     {
-      "id": "auto-90a9ce1573b998",
-      "title": "Natale con Gusto 2026",
-      "date": "2026-12-19",
-      "end_date": "2026-12-20",
-      "time": "",
-      "place": "Iseo Centro storico e lungolago , Iseo",
-      "area": "Brescia e provincia",
-      "cat": "Cibo",
-      "price": null,
-      "url": "https://www.visitbrescia.it/eventi/natale-con-gusto-iseo/",
-      "note": "Iseo ospita ogni anno Natale con Gusto, il festival dei sapori ricco di prelibatezze enogastronomiche e artigianato di qualità: scopri di più!",
-      "source": "Visit Brescia",
-      "image": "https://www.visitbrescia.it/wp-content/uploads/Iseo-a-Natale.jpg"
-    },
-    {
-      "id": "auto-0e973f1eb60957",
-      "title": "Limonaie d'inverno e Mercato delle Qualità 2026",
-      "date": "2026-12-19",
-      "end_date": "2026-12-20",
-      "time": "10:30",
-      "place": "Chiostro di San Francesco Via Roma, 45 , Gargnano",
-      "area": "Brescia e provincia",
-      "cat": "Mercatini",
-      "price": null,
-      "url": "https://www.visitbrescia.it/eventi/tour-limonaie-inverno-gargnano/",
-      "note": "Ogni anno da novembre a gennaio a Gargnano tornano i tour guidati \"Limonaie d'inverno\": scopri di più!",
-      "source": "Visit Brescia",
-      "image": "https://www.visitbrescia.it/wp-content/uploads/Limonaie-inverno-Gargnano.jpg"
-    },
-    {
       "id": "auto-6d34cc9b05cc2d",
       "title": "Natale con Brescia Musei 2026",
       "date": "2026-12-19",
@@ -500,42 +455,12 @@
       "image": "https://www.visitbrescia.it/wp-content/uploads/santa-giulia-brescia.jpg"
     },
     {
-      "id": "auto-eb6fffefa409b2",
-      "title": "Mercantico a Lonato del Garda 2026",
-      "date": "2026-12-20",
-      "end_date": "2026-12-20",
-      "time": "",
-      "place": "Lonato del Garda Piazza Martiri della Libertà, 7-11 , Lonato",
-      "area": "Brescia e provincia",
-      "cat": "Mercatini",
-      "price": null,
-      "url": "https://www.visitbrescia.it/eventi/mercantico-lonato-garda/",
-      "note": "Antiquariato, modernariato, hobbistica e collezionismo: a Lonato del Garda ogni terza domenica del mese arriva Mercantico!",
-      "source": "Visit Brescia",
-      "image": "https://www.visitbrescia.it/wp-content/uploads/lonato-mercantico-1.jpg"
-    },
-    {
-      "id": "auto-f7cd4ef939b93d",
-      "title": "Mercato della Terra al Castello di Padernello",
-      "date": "2026-12-20",
-      "end_date": "2026-12-20",
-      "time": "",
-      "place": "Castello di Padernello Via Cavour 1, Padernello , Borgo San Giacomo",
-      "area": "Brescia e provincia",
-      "cat": "Cibo",
-      "price": null,
-      "url": "https://www.visitbrescia.it/eventi/mercato-della-terra-padernello/",
-      "note": "Ogni terza domenica del mese al Castello di Padernello torna l'appuntamento con il cibo buono, pulito e giusto di Slow Food. Scopri di più!",
-      "source": "Visit Brescia",
-      "image": "https://www.visitbrescia.it/wp-content/uploads/004-Virginio-Gilberti-e1593527566978.jpg"
-    },
-    {
       "id": "auto-54992d2aa9bb3e",
       "title": "Winter Camp per bambini e ragazzi 2026/2027",
       "date": "2026-12-23",
       "end_date": "2027-01-05",
       "time": "",
-      "place": "Museo di Santa Giulia, Pinacoteca Tosio Martinengo, AmbienteParco Brescia",
+      "place": "Museo di Santa Giulia, Pinacoteca Tosio Martinengo Brescia",
       "area": "Brescia e provincia",
       "cat": "Famiglia",
       "price": null,
@@ -560,6 +485,36 @@
       "image": "https://www.visitbrescia.it/wp-content/uploads/Ciaspulenta-Saviore-dell-Adamello.jpg"
     },
     {
+      "id": "auto-904fee77467857",
+      "title": "Festival Viator 2026",
+      "date": "2026-12-27",
+      "end_date": "2026-12-27",
+      "time": "",
+      "place": "Sala delle Tele Via Edmondo De Amicis, 1 , Calvisano",
+      "area": "Brescia e provincia",
+      "cat": "Altro",
+      "price": null,
+      "url": "https://www.visitbrescia.it/eventi/festival-viator/",
+      "note": "Ogni anno a novembre e dicembre in provincia di Brescia torna il Festival Viator. Menti, cuori e corpi sulle Vie Francigene del sud: scopri di più!",
+      "source": "Visit Brescia",
+      "image": "https://www.visitbrescia.it/wp-content/uploads/Festival-Viator.jpg"
+    },
+    {
+      "id": "auto-eccabe6ef69485",
+      "title": "Valle dei Segni Winter Tour 2027",
+      "date": "2026-12-27",
+      "end_date": "2027-03-20",
+      "time": "",
+      "place": "Valle Camonica Varie location , Valle Camonica",
+      "area": "Brescia e provincia",
+      "cat": "Altro",
+      "price": null,
+      "url": "https://www.visitbrescia.it/eventi/valle-dei-segni-winter-tour/",
+      "note": "Ciaspolate, fiaccolate e raduni scialpinistici tra alcuni dei più suggestivi scenari della Valle Camonica: ogni anno torna il Valle dei Segni Winter Tour!",
+      "source": "Visit Brescia",
+      "image": "https://www.visitbrescia.it/wp-content/uploads/fiaccolata-volano-cimbergo-e1736333144992-1024x683-1.jpg"
+    },
+    {
       "id": "auto-4d0169b515781e",
       "title": "Fiaccolate dei maestri di sci 2026/2027",
       "date": "2026-12-28",
@@ -579,7 +534,7 @@
       "title": "Capodanno a Brescia e provincia 2027",
       "date": "2026-12-31",
       "end_date": "2027-01-01",
-      "time": "19:00",
+      "time": "22:30",
       "place": "Varie location Brescia e provincia",
       "area": "Brescia e provincia",
       "cat": "Altro",
@@ -618,6 +573,21 @@
       "note": "Un appuntamento speciale immersi nella natura incontaminata della Valsaviore: ogni anno a Cevo arriva la Giornata della Montagna!",
       "source": "Visit Brescia",
       "image": "https://www.visitbrescia.it/wp-content/uploads/Giornata-della-montagna-Cevo.png"
+    },
+    {
+      "id": "auto-c60dd90a410d78",
+      "title": "La Strada Winter 2026/2027",
+      "date": "2027-01-09",
+      "end_date": "2027-01-09",
+      "time": "",
+      "place": "Brescia Varie location , Brescia",
+      "area": "Brescia e provincia",
+      "cat": "Cultura",
+      "price": null,
+      "url": "https://www.visitbrescia.it/eventi/la-strada-winter/",
+      "note": "Con La Strada Winter ogni anno in programma a Brescia performance di teatro da strada, circo contemporaneo, clown e molto altro. Clicca qui!",
+      "source": "Visit Brescia",
+      "image": "https://www.visitbrescia.it/wp-content/uploads/strada-winter-festival-brescia.jpg"
     },
     {
       "id": "auto-98f910bdef8c63",
@@ -677,7 +647,22 @@
       "url": "https://www.visitbrescia.it/eventi/maniva-di-luna/",
       "note": "Ogni anno torna Maniva di Luna, la tradizionale passeggiata serale tra i paesaggi innevati della Valle Trompia! Scopri di più",
       "source": "Visit Brescia",
-      "image": "https://www.visitbrescia.it/wp-content/uploads/Maniva-di-Luna.jpg"
+      "image": "https://www.visitbrescia.it/wp-content/uploads/Maniva-di-Luna-1-scaled.jpg"
+    },
+    {
+      "id": "auto-93e14a6e55fac3",
+      "title": "Caspogustando 2027",
+      "date": "2027-02-06",
+      "end_date": "2027-02-06",
+      "time": "",
+      "place": "Loc. Val Sozzine Ponte di Legno",
+      "area": "Brescia e provincia",
+      "cat": "Cibo",
+      "price": null,
+      "url": "https://www.visitbrescia.it/eventi/caspogustando/",
+      "note": "Passeggiare tra avvolgenti sapori e magnifici scenari della Val Sozzine: ogni anno a Ponte di Legno arriva la camminata gastronomica Caspogustando!",
+      "source": "Visit Brescia",
+      "image": "https://www.visitbrescia.it/wp-content/uploads/Caspogustando.jpg"
     },
     {
       "id": "auto-25ab27c79a6375",
@@ -770,6 +755,21 @@
       "image": "https://www.visitbrescia.it/wp-content/uploads/magnifica-salodium.jpg"
     },
     {
+      "id": "auto-1be124f08c1a62",
+      "title": "Mercantico a Lonato del Garda 2026",
+      "date": "2027-02-21",
+      "end_date": "2027-02-21",
+      "time": "",
+      "place": "Lonato del Garda Piazza Martiri della Libertà, 7-11 , Lonato",
+      "area": "Brescia e provincia",
+      "cat": "Mercatini",
+      "price": null,
+      "url": "https://www.visitbrescia.it/eventi/mercantico-lonato-garda/",
+      "note": "Antiquariato, modernariato, hobbistica e collezionismo: a Lonato del Garda ogni terza domenica del mese arriva Mercantico!",
+      "source": "Visit Brescia",
+      "image": "https://www.visitbrescia.it/wp-content/uploads/lonato-mercantico-1.jpg"
+    },
+    {
       "id": "auto-acc97bf1d19991",
       "title": "Brescia Art Marathon 2027",
       "date": "2027-03-14",
@@ -830,9 +830,24 @@
       "image": "https://www.visitbrescia.it/wp-content/uploads/colnago-desenzano.jpg"
     },
     {
-      "id": "auto-ad8912c4e460ef",
+      "id": "auto-abd85dbddafb5b",
+      "title": "Triathlon Sprint Città di Salò 2027",
+      "date": "2027-05-23",
+      "end_date": "2027-05-23",
+      "time": "",
+      "place": "Salò",
+      "area": "Brescia e provincia",
+      "cat": "Altro",
+      "price": null,
+      "url": "https://www.visitbrescia.it/eventi/triathlon-sprint-salo/",
+      "note": "Una sfida spettacolare nel fascino del golfo salodiano: ogni anno in primavera torna Triathlon Sprint Città di Salò!",
+      "source": "Visit Brescia",
+      "image": "https://www.visitbrescia.it/wp-content/uploads/Triathlon-Sprint-Citta-di-Salo.jpg"
+    },
+    {
+      "id": "auto-1ecc4882f62303",
       "title": "1000 Miglia 2027",
-      "date": "2027-05-22",
+      "date": "2027-05-24",
       "end_date": "2027-05-29",
       "time": "",
       "place": "Centro storico di Brescia Brescia",
