@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-26T19:40:39.430914+00:00",
-  "count": 57,
+  "generated_at": "2026-12-27T13:56:01.410708+00:00",
+  "count": 56,
   "sources": [
     {
       "name": "Comune di Brescia",
@@ -13,8 +13,8 @@
     {
       "name": "Visit Brescia",
       "ok": true,
-      "links": 57,
-      "events": 57,
+      "links": 56,
+      "events": 56,
       "errors": 0
     }
   ],
@@ -48,21 +48,6 @@
       "note": "Il Castello di Padernello apre le porte al pubblico con il nuovo calendario di visite guidate! Scegli l'orario e prenota la tua visita",
       "source": "Visit Brescia",
       "image": "https://www.visitbrescia.it/wp-content/uploads/padernello_castello-di-padernello_castello_fossato_borgo-san-giacomo_brescia_lombardia_ph_virginio-gilberti-scaled.jpg"
-    },
-    {
-      "id": "auto-b87f072928d709",
-      "title": "Suoni e Sapori del Garda 2026",
-      "date": "2026-06-02",
-      "end_date": "2026-12-26",
-      "time": "",
-      "place": "Lago di Garda Varie location , Lago di Garda",
-      "area": "Brescia e provincia",
-      "cat": "Cibo",
-      "price": null,
-      "url": "https://www.visitbrescia.it/eventi/suoni-e-sapori-del-garda/",
-      "note": "Suoni e Sapori del Garda: la rassegna che conduce alla scoperta di meravigliosi luoghi del sacro e della spiritualità del lago di Garda. Scopri di più!",
-      "source": "Visit Brescia",
-      "image": "https://www.visitbrescia.it/wp-content/uploads/suoni-e-sapori-del-garda.jpg"
     },
     {
       "id": "auto-d6e78a1a8a5949",
