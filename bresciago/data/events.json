@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-27T19:59:51.390400+00:00",
-  "count": 56,
+  "generated_at": "2026-12-28T17:13:25.203826+00:00",
+  "count": 53,
   "sources": [
     {
       "name": "Comune di Brescia",
@@ -13,8 +13,8 @@
     {
       "name": "Visit Brescia",
       "ok": true,
-      "links": 56,
-      "events": 56,
+      "links": 53,
+      "events": 53,
       "errors": 0
     }
   ],
@@ -108,21 +108,6 @@
       "note": "Al Castello di Brescia una nuova mostra fotografica con le opere di Cristina Mittermeier tra natura, ecosistemi e culture del mondo. Scopri!",
       "source": "Visit Brescia",
       "image": "https://www.visitbrescia.it/wp-content/uploads/mostra-la-grande-saggezza-brescia_PH-Marco-de-Luca.jpg"
-    },
-    {
-      "id": "auto-3473e8d81423aa",
-      "title": "Aperture del Caffè del Teatro Grande 2026",
-      "date": "2026-09-12",
-      "end_date": "2026-12-27",
-      "time": "",
-      "place": "Caffè del Teatro Grande - Berlucchi Corso Zanardelli, 9/A , Brescia",
-      "area": "Brescia e provincia",
-      "cat": "Cultura",
-      "price": null,
-      "url": "https://www.visitbrescia.it/eventi/caffe-teatro-grande/",
-      "note": "Colazione o aperitivo tra le sale affrescate del Ridotto del Teatro Grande? Scopri di più su orari e aperture del Caffè Berlucchi!",
-      "source": "Visit Brescia",
-      "image": "https://www.visitbrescia.it/wp-content/uploads/ridotto-teatro-grande-caffe.jpg"
     },
     {
       "id": "auto-467c635d149016",
@@ -453,36 +438,6 @@
       "note": "Winter Camp a Brescia: proposte per bambini e ragazzi durante le feste natalizie. Scopri di più",
       "source": "Visit Brescia",
       "image": "https://www.visitbrescia.it/wp-content/uploads/camp-e-laboratori.jpg"
-    },
-    {
-      "id": "auto-0101ebd9b11ffb",
-      "title": "Ciaspulenta 2026",
-      "date": "2026-12-27",
-      "end_date": "2026-12-27",
-      "time": "",
-      "place": "Palestra comunale (ritrovo) Via San Marco, 19 , Saviore dell'Adamello",
-      "area": "Brescia e provincia",
-      "cat": "Altro",
-      "price": null,
-      "url": "https://www.visitbrescia.it/eventi/ciaspulenta/",
-      "note": "Ogni fine anno a Saviore dell'Adamello torna Ciaspulenta, la camminata non competitiva con cena che anima il cuore della Valsaviore!",
-      "source": "Visit Brescia",
-      "image": "https://www.visitbrescia.it/wp-content/uploads/Ciaspulenta-Saviore-dell-Adamello.jpg"
-    },
-    {
-      "id": "auto-904fee77467857",
-      "title": "Festival Viator 2026",
-      "date": "2026-12-27",
-      "end_date": "2026-12-27",
-      "time": "",
-      "place": "Sala delle Tele Via Edmondo De Amicis, 1 , Calvisano",
-      "area": "Brescia e provincia",
-      "cat": "Altro",
-      "price": null,
-      "url": "https://www.visitbrescia.it/eventi/festival-viator/",
-      "note": "Ogni anno a novembre e dicembre in provincia di Brescia torna il Festival Viator. Menti, cuori e corpi sulle Vie Francigene del sud: scopri di più!",
-      "source": "Visit Brescia",
-      "image": "https://www.visitbrescia.it/wp-content/uploads/Festival-Viator.jpg"
     },
     {
       "id": "auto-eccabe6ef69485",
