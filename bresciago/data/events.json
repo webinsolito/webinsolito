@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-31T21:31:54.867948+00:00",
-  "count": 53,
+  "generated_at": "2027-01-01T15:20:44.166478+00:00",
+  "count": 50,
   "sources": [
     {
       "name": "Comune di Brescia",
@@ -13,57 +13,12 @@
     {
       "name": "Visit Brescia",
       "ok": true,
-      "links": 53,
-      "events": 53,
+      "links": 50,
+      "events": 50,
       "errors": 0
     }
   ],
   "events": [
-    {
-      "id": "auto-385bda7778eca0",
-      "title": "\"Aperti per Voi\" con il Touring Club Italiano",
-      "date": "2026-01-01",
-      "end_date": "2026-12-31",
-      "time": "",
-      "place": "Brescia Varie location , Brescia",
-      "area": "Brescia e provincia",
-      "cat": "Cultura",
-      "price": null,
-      "url": "https://www.visitbrescia.it/eventi/luoghi-aperti-touring-club-italiano/",
-      "note": "Luoghi d'arte e di cultura aperti e visitabili tutto l'anno con Aperti per Voi, l'iniziativa curata dal Touring Club Italiano e dai tanti volontari sul territorio. Scopri i luoghi aperti!",
-      "source": "Visit Brescia",
-      "image": "https://www.visitbrescia.it/wp-content/uploads/chiesa-carita-brescia.jpg"
-    },
-    {
-      "id": "auto-c8f34e222cd8a5",
-      "title": "Visite guidate al Castello di Padernello 2026",
-      "date": "2026-01-06",
-      "end_date": "2026-12-31",
-      "time": "",
-      "place": "Castello di Padernello Via Cavour 1, Padernello , Borgo San Giacomo",
-      "area": "Brescia e provincia",
-      "cat": "Cultura",
-      "price": null,
-      "url": "https://www.visitbrescia.it/eventi/visite-guidate-castello-padernello/",
-      "note": "Il Castello di Padernello apre le porte al pubblico con il nuovo calendario di visite guidate! Scegli l'orario e prenota la tua visita",
-      "source": "Visit Brescia",
-      "image": "https://www.visitbrescia.it/wp-content/uploads/padernello_castello-di-padernello_castello_fossato_borgo-san-giacomo_brescia_lombardia_ph_virginio-gilberti-scaled.jpg"
-    },
-    {
-      "id": "auto-d6e78a1a8a5949",
-      "title": "Visite guidate alla Miniera Ferrominers di Malonno 2026",
-      "date": "2026-06-06",
-      "end_date": "2026-12-31",
-      "time": "",
-      "place": "Miniere Ferrominers Località Radello , Malonno",
-      "area": "Brescia e provincia",
-      "cat": "Cultura",
-      "price": null,
-      "url": "https://www.visitbrescia.it/eventi/apertura-miniera-ferrominers-malonno/",
-      "note": "Avventura, storia e incanto nel cuore della Valle dei Segni: prenota la tua visita guidata alla Miniera Ferrominers di Malonno!",
-      "source": "Visit Brescia",
-      "image": "https://www.visitbrescia.it/wp-content/uploads/miniera-ferrominers-malonno-1024x683.jpg"
-    },
     {
       "id": "auto-36e053d9fc3c40",
       "title": "Visite guidate alla Miniera Marzoli 2026",
