@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generated_at": "2027-01-01T21:49:05.228081+00:00",
-  "count": 50,
+  "generated_at": "2027-01-02T14:00:21.429161+00:00",
+  "count": 48,
   "sources": [
     {
       "name": "Comune di Brescia",
@@ -13,27 +13,12 @@
     {
       "name": "Visit Brescia",
       "ok": true,
-      "links": 50,
-      "events": 50,
+      "links": 48,
+      "events": 48,
       "errors": 0
     }
   ],
   "events": [
-    {
-      "id": "auto-36e053d9fc3c40",
-      "title": "Visite guidate alla Miniera Marzoli 2026",
-      "date": "2026-06-06",
-      "end_date": "2027-01-01",
-      "time": "",
-      "place": "Miniera Marzoli Via Miniera , Pezzaze",
-      "area": "Brescia e provincia",
-      "cat": "Altro",
-      "price": null,
-      "url": "https://www.visitbrescia.it/eventi/visite-guidate-miniera-marzoli/",
-      "note": "Un'avventura entusiasmante nel cuore della montagna: scopri di più sulle visite guidate alla Miniera Marzoli di Pezzaze!",
-      "source": "Visit Brescia",
-      "image": "https://www.visitbrescia.it/wp-content/uploads/Visite-guidate-alla-Miniera-Marzoli.png"
-    },
     {
       "id": "auto-506c9d3f799b29",
       "title": "Mostra \"Franca Ghitti. Una storia di Altri Alfabeti\"",
@@ -423,21 +408,6 @@
       "note": "Vivi la magia delle fiaccolate notturne dei maestri di sci sulle più belle piste da sci del comprensorio Pontedilegno-Tonale: scopri di più!",
       "source": "Visit Brescia",
       "image": "https://www.visitbrescia.it/wp-content/uploads/fiaccolata-capodanno-paradiso.jpg"
-    },
-    {
-      "id": "auto-6a6c217292b858",
-      "title": "Capodanno a Brescia e provincia 2027",
-      "date": "2026-12-31",
-      "end_date": "2027-01-01",
-      "time": "22:30",
-      "place": "Varie location Brescia e provincia",
-      "area": "Brescia e provincia",
-      "cat": "Altro",
-      "price": null,
-      "url": "https://www.visitbrescia.it/eventi/capodanno/",
-      "note": "Il Capodanno a Brescia e provincia si festeggia alla grande! Scopri le tante iniziative ed opportunità di svago per la notte più lunga",
-      "source": "Visit Brescia",
-      "image": "https://www.visitbrescia.it/wp-content/uploads/Capodanno-in-Piazza-Loggia-1.jpg"
     },
     {
       "id": "auto-e08d29b833041f",
